@@ -72,6 +72,7 @@ async function universe() {
       let cryptoSet = null; try { const [o, b] = await Promise.all([J('https://www.okx.com/api/v5/market/tickers?instType=SPOT').catch(() => ({ data: [] })), J('https://api.bitget.com/api/v2/spot/market/tickers').catch(() => ({ data: [] }))]); cryptoSet = new Set([...o.data.filter(x => x.instId.endsWith('-USDT')).map(x => x.instId.replace('-', '')), ...b.data.map(x => x.symbol)]); if (cryptoSet.size < 100) cryptoSet = null; } catch (e) { }
       const rows = d.data.filter(x => x.instId.endsWith('-USDT-SWAP')).map(x => ({ sym: x.instId.split('-')[0] + 'USDT', usd: +x.volCcy24h * +x.last })).filter(x => !ex.has(x.sym) && !isMetal(x.sym)).sort((a, b) => b.usd - a.usd);
       const stocks = cryptoSet ? rows.filter(r => !cryptoSet.has(r.sym)) : []; const cryptos = cryptoSet ? rows.filter(r => cryptoSet.has(r.sym)) : rows;
+      S.allCryptos = cryptos.map(r => ({ sym: r.sym, usd: Math.round(r.usd) }));   /* v137f: full OKX crypto perp list (volume-sorted) for the MOM arm */
       cryptos.slice(0, U.cryptoTop || 60).forEach(r => add(r.sym, 'crypto')); if (cls.includes('stock')) stocks.slice(0, U.stockTop || 20).forEach(r => add(r.sym, 'stock'));
       S.universeInfo = { cryptoListed: cryptos.length, stocksListed: stocks.length, cryptoTop: U.cryptoTop || 60, minVolUSD: Math.round((cryptos[Math.min(cryptos.length, U.cryptoTop || 60) - 1] || { usd: 0 }).usd) }; }
     catch (e) { S.errors.push('universe tickers: ' + (e.message || e)); }
@@ -346,15 +347,18 @@ async function momentumArm(U) {
   if (day !== (M.weekday == null ? 1 : M.weekday) || S.mom.lastKey === key) return;
   const closes = btc.slice(0, btc.length - 1).map(b => b.c); let e = closes[0]; const m = 2 / 201; for (const c of closes) e = c * m + e * (1 - m);
   const regimeOk = last.c > e; const look = M.lookbackDays || 30, top = M.top || 3, slA = M.slAtr || 2, hold = M.holdDays || 7;
-  const syms = U.filter(u => u.cls === 'crypto').map(u => u.sym).slice(0, M.maxUniverse || 60); const rows = [];
-  await Promise.all(syms.map(async sym => { try { const k = await klinesAny(sym, '1D', look + 20); if (!k || k.length < look + 3) return; const L = k[k.length - 2]; if (L.t !== last.t) return; const i = k.length - 2; rows.push({ sym, k, i, ret: L.c / k[i - look].c - 1 }); } catch (e) { } }));
+  /* v137f: universe = ALL OKX crypto perps with 24h turnover ≥ minVolUSD (default $2M — only excludes illiquid pump coins; set 0 for literally all) + precious metals (XAU/XAG) */
+  const minVol = M.minVolUSD == null ? 2e6 : M.minVolUSD; const all = (S.allCryptos || []).filter(r => r.usd >= minVol).map(r => r.sym);
+  const base = all.length ? all : U.filter(u => u.cls === 'crypto').map(u => u.sym); const metals = M.includeMetals === false ? [] : (CFG.universe && CFG.universe.metals) || ['XAUUSDT', 'XAGUSDT'];
+  const syms = Array.from(new Set([].concat(base, metals))).slice(0, M.maxUniverse || 400); const rows = [];
+  const q = syms.slice(); await Promise.all(Array.from({ length: 8 }, async () => { while (q.length) { const sym = q.shift(); try { const k = await klinesAny(sym, '1D', look + 20); if (!k || k.length < look + 3) continue; const L = k[k.length - 2]; if (L.t !== last.t) continue; const i = k.length - 2; rows.push({ sym, k, i, ret: L.c / k[i - look].c - 1 }); } catch (e) { } } }));
   rows.sort((a, b) => b.ret - a.ret); const picks = rows.slice(0, top);
-  S.mom.lastKey = key; S.mom.lastRun = { at: new Date().toISOString(), bar: key, btcAboveEma200: regimeOk, ranked: rows.length, picks: picks.map(x => ({ sym: x.sym, ret30d: +(x.ret * 100).toFixed(1) })) };
+  S.mom.lastKey = key; S.mom.lastRun = { at: new Date().toISOString(), bar: key, btcAboveEma200: regimeOk, universe: syms.length, minVolUSD: minVol, ranked: rows.length, picks: picks.map(x => ({ sym: x.sym, ret30d: +(x.ret * 100).toFixed(1) })) };
   S.mom.history = (S.mom.history || []).concat([S.mom.lastRun]).slice(-26);
   if (!regimeOk) { log(`MOM ${key}: BTC below EMA200 → no longs (top: ${picks.map(x => x.sym).join(',')})`); return; }
   for (const x of picks) {
     const A = atrAt(x.k, x.i); if (!(A > 0)) continue; const entry = x.k[x.i].c, stop = +(entry - slA * A).toPrecision(8); const R = entry - stop;
-    const alert = { sym: x.sym, cls: 'crypto', tf: '1D', strategy: 'MOM', side: 'LONG', barTime: new Date(x.k[x.i].t).toISOString(), entry, stop, t1: +(entry + R).toPrecision(8), t2: +(entry + 2 * R).toPrecision(8), rr: null, status: 'SIGNAL_MOM', src: 'okx',
+    const alert = { sym: x.sym, cls: isMetal(x.sym) ? 'metal' : 'crypto', tf: '1D', strategy: 'MOM', side: 'LONG', barTime: new Date(x.k[x.i].t).toISOString(), entry, stop, t1: +(entry + R).toPrecision(8), t2: +(entry + 2 * R).toPrecision(8), rr: null, status: 'SIGNAL_MOM', src: 'okx',
       reasons: [`top-${top} momentum ${look}d: +${(x.ret * 100).toFixed(1)}%`, 'BTC > EMA200 (1D)', `SL ${slA}×ATR, exit next Monday close`], warns: ['time-exit arm: no profit targets; T1/T2 shown for reference only'], invalidation: `daily close below ${stop} or ${hold} days elapsed` };
     sigRecord(alert, null, null, { expiresAt: new Date(x.k[x.i].t + (hold + 1) * 864e5).toISOString(), hold: `${hold} days (exit next Monday close)`, exitRule: 'time', ret30d: +(x.ret * 100).toFixed(1) });
   }
