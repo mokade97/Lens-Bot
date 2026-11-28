@@ -305,7 +305,19 @@ function sigStatusMap(status) {
   if (status === 'REJECTED_AI') return { setupValid: true, publishPolicy: 'REJECTED_AI', paperResult: 'N_A' };
   if (status === 'DEFERRED_AI') return { setupValid: true, publishPolicy: 'PENDING', paperResult: 'N_A' };
   if (status === 'ALERT_ONLY_SHADOW') return { setupValid: true, publishPolicy: 'SHADOW', paperResult: 'N_A' };
+  if (status === 'SIGNAL_MOM') return { setupValid: true, publishPolicy: 'ACTIVE', paperResult: 'SIGNAL_ONLY' };
   const m = /^ALERT_ONLY_(.+)$/.exec(status || ''); return { setupValid: true, publishPolicy: 'ACTIVE', paperResult: m ? m[1] : 'N_A' };
+}
+/* v137e sizing — every signal is sized on its own (independent of other open signals): risk$ = account × riskPct, notional = risk$ / SL%,
+   leverage = smallest isolated leverage so margin ≤ account × marginCap (default 50 %), capped at maxLev (default 5). Leverage never changes R;
+   it only keeps margin usable and liquidation (≈1/lev − 0.5 %) far beyond the stop. */
+function sizing(entry, stop, riskUSDOverride) {
+  const acct = +CFG.account || 1000, riskPct = +CFG.riskPct || 1; const LR = CFG.levRule || {}; const maxLev = LR.maxLev || 5, cap = LR.marginCap || 0.5;
+  if (!(entry > 0) || !(stop > 0) || entry === stop) return null;
+  const slPct = Math.abs(entry - stop) / entry * 100; const riskUSD = +(riskUSDOverride || acct * riskPct / 100).toFixed(2);
+  const notional = +(riskUSD / (slPct / 100)).toFixed(2); const lev = Math.max(1, Math.min(maxLev, Math.ceil(notional / (acct * cap)))); const margin = +(notional / lev).toFixed(2);
+  const liqPct = +((1 / lev - 0.005) * 100).toFixed(1);
+  return { acct, riskPct: +(riskUSD / acct * 100).toFixed(2), riskUSD, slPct: +slPct.toFixed(2), notional, lev, margin, liqPct, qty: +(notional / entry).toPrecision(6) };
 }
 function sigRecord(alert, cnd, p, extra) {
   try {
@@ -314,7 +326,7 @@ function sigRecord(alert, cnd, p, extra) {
     const rec = Object.assign({ v: SIG_V, id, ts: new Date().toISOString(), sym: alert.sym, cls: alert.cls, tf: alert.tf, side: alert.side, strategy: alert.strategy, stratVer: (CFG.strategyVersion && CFG.strategyVersion[alert.strategy]) || alert.strategy + '@' + (CFG.botVersion || 'v135'),
       barClose: new Date(barT + tfms).toISOString(), expiresAt: new Date(barT + 2 * tfms).toISOString(),   /* valid until the NEXT candle of this timeframe closes */
       entry: alert.entry || null, entryZone: alert.entry && R ? [+(alert.entry - 0.25 * R).toPrecision(8), +(alert.entry + 0.25 * R).toPrecision(8)] : null, stop: alert.stop || null, t1: alert.t1 || null, t2: alert.t2 || null, rr: alert.rr || null, invalidation: alert.invalidation || (alert.stop ? 'close beyond stop ' + alert.stop : ''),
-      src: alert.src || null, status: alert.status, why: (alert.reasons || []).slice(0, 4), warns: (alert.warns || []).slice(0, 4), htf: alert.htf || null, quad: alert.quad || null, lab: alert.lab && alert.lab.mine || null, ai: alert.aiDecision ? { decision: alert.aiDecision, confidence: alert.confidence ?? null, mode: alert.aiMode || null, size: alert.aiSize || null, counterparty: alert.aiCounterparty || null } : null, chase: alert.chase || 0, volF: alert.volF ? { fc: alert.volF.fc, ratio: alert.volF.ratio, hot: alert.volF.hot } : null, flow: alert.fs ? { funding: alert.fs.funding, lsRatio: alert.fs.lsRatio, oiChg1hPct: alert.fs.oiChg1hPct, taker1h: alert.fs.taker1h } : null }, st, extra || {});
+      src: alert.src || null, status: alert.status, why: (alert.reasons || []).slice(0, 4), warns: (alert.warns || []).slice(0, 4), htf: alert.htf || null, quad: alert.quad || null, lab: alert.lab && alert.lab.mine || null, ai: alert.aiDecision ? { decision: alert.aiDecision, confidence: alert.confidence ?? null, mode: alert.aiMode || null, size: alert.aiSize || null, counterparty: alert.aiCounterparty || null } : null, chase: alert.chase || 0, volF: alert.volF ? { fc: alert.volF.fc, ratio: alert.volF.ratio, hot: alert.volF.hot } : null, flow: alert.fs ? { funding: alert.fs.funding, lsRatio: alert.fs.lsRatio, oiChg1hPct: alert.fs.oiChg1hPct, taker1h: alert.fs.taker1h } : null, sizing: sizing(alert.entry, alert.stop, alert.riskUSD) }, st, extra || {});
     const i = S.signals.findIndex(x => x.id === id); if (i >= 0) S.signals[i] = Object.assign(S.signals[i], rec, { ts: S.signals[i].ts, updatedAt: rec.ts }); else S.signals.unshift(rec);
     if (rec.publishPolicy === 'ACTIVE') FUN.published++; if (rec.publishPolicy === 'SHADOW') FUN.shadowOnly++; if (rec.publishPolicy === 'REJECTED' && alert.status === 'REJECTED_RULES') FUN.rulesRejected++; if (rec.publishPolicy === 'REJECTED_AI') FUN.aiRejected++; if (rec.paperResult === 'OPENED') FUN.paperOpened++; if (rec.publishPolicy === 'ACTIVE' && rec.paperResult !== 'OPENED') FUN.activeNotOpened++;
     if (rec.publishPolicy === 'ACTIVE' && !S.signals.some(x => x.id === id && x.pushed)) { rec.pushed = true; pushQueue.push(rec); }
@@ -323,6 +335,31 @@ function sigRecord(alert, cnd, p, extra) {
 /* per-run decision funnel — published so the app can explain an EMPTY result ("scanned, nothing valid" ≠ "data stale" ≠ "market not covered") */
 const FUN = { pairs: 0, dataOk: 0, dataFail: 0, noPacket: 0, rawNoms: 0, chaseShadow: 0, seenSkipped: 0, cooldownSkipped: 0, candidates: 0, deepPicked: 0, deepDataFail: 0, labRejected: 0, rulesRejected: 0, htfRejected: 0, shadowOnly: 0, aiRejected: 0, published: 0, activeNotOpened: 0, paperOpened: 0, timeSkipped: 0, retried: 0, shadowDeferred: 0 };
 const pushQueue = [];
+/* v137e MOM — cross-sectional momentum, signal-only arm (no paper position). Backtest 20 symbols 2021-26 (BACKTEST_v137d_comboB.md):
+   +0.04R/trade, PF 1.11, t 0.8 (IS +0.15, OOS −0.01) — weak evidence; approved by the owner as a published signal next to ICHI SHORT.
+   Rule: at the close of each Monday daily bar (= Tuesday 00:00 UTC) rank the crypto universe by 30-day return; if BTC close > EMA200(1D),
+   publish LONG on the top-3: entry = close, SL = close − 2×ATR(14), exit = next Monday close or SL (no targets). */
+async function momentumArm(U) {
+  const M = CFG.momentum || {}; if (M.enabled === false) return; S.mom = S.mom || { lastKey: null, history: [] };
+  const btc = await klinesAny('BTCUSDT', '1D', 260); if (!btc || btc.length < 210) return;
+  const last = btc[btc.length - 2]; const day = new Date(last.t).getUTCDay(); const key = new Date(last.t).toISOString().slice(0, 10);
+  if (day !== (M.weekday == null ? 1 : M.weekday) || S.mom.lastKey === key) return;
+  const closes = btc.slice(0, btc.length - 1).map(b => b.c); let e = closes[0]; const m = 2 / 201; for (const c of closes) e = c * m + e * (1 - m);
+  const regimeOk = last.c > e; const look = M.lookbackDays || 30, top = M.top || 3, slA = M.slAtr || 2, hold = M.holdDays || 7;
+  const syms = U.filter(u => u.cls === 'crypto').map(u => u.sym).slice(0, M.maxUniverse || 60); const rows = [];
+  await Promise.all(syms.map(async sym => { try { const k = await klinesAny(sym, '1D', look + 20); if (!k || k.length < look + 3) return; const L = k[k.length - 2]; if (L.t !== last.t) return; const i = k.length - 2; rows.push({ sym, k, i, ret: L.c / k[i - look].c - 1 }); } catch (e) { } }));
+  rows.sort((a, b) => b.ret - a.ret); const picks = rows.slice(0, top);
+  S.mom.lastKey = key; S.mom.lastRun = { at: new Date().toISOString(), bar: key, btcAboveEma200: regimeOk, ranked: rows.length, picks: picks.map(x => ({ sym: x.sym, ret30d: +(x.ret * 100).toFixed(1) })) };
+  S.mom.history = (S.mom.history || []).concat([S.mom.lastRun]).slice(-26);
+  if (!regimeOk) { log(`MOM ${key}: BTC below EMA200 → no longs (top: ${picks.map(x => x.sym).join(',')})`); return; }
+  for (const x of picks) {
+    const A = atrAt(x.k, x.i); if (!(A > 0)) continue; const entry = x.k[x.i].c, stop = +(entry - slA * A).toPrecision(8); const R = entry - stop;
+    const alert = { sym: x.sym, cls: 'crypto', tf: '1D', strategy: 'MOM', side: 'LONG', barTime: new Date(x.k[x.i].t).toISOString(), entry, stop, t1: +(entry + R).toPrecision(8), t2: +(entry + 2 * R).toPrecision(8), rr: null, status: 'SIGNAL_MOM', src: 'okx',
+      reasons: [`top-${top} momentum ${look}d: +${(x.ret * 100).toFixed(1)}%`, 'BTC > EMA200 (1D)', `SL ${slA}×ATR, exit next Monday close`], warns: ['time-exit arm: no profit targets; T1/T2 shown for reference only'], invalidation: `daily close below ${stop} or ${hold} days elapsed` };
+    sigRecord(alert, null, null, { expiresAt: new Date(x.k[x.i].t + (hold + 1) * 864e5).toISOString(), hold: `${hold} days (exit next Monday close)`, exitRule: 'time', ret30d: +(x.ret * 100).toFixed(1) });
+  }
+  log(`MOM ${key}: published ${picks.map(x => x.sym + ' ' + (x.ret * 100).toFixed(0) + '%').join(', ')}`);
+}
 /* optional bot-side push for ACTIVE signals (works while the app is closed): env TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID, or config.push.telegram {token,chatId}. Off unless configured. */
 async function pushSignals() {
   const tg = (CFG.push && CFG.push.telegram) || {}; const token = process.env.TELEGRAM_BOT_TOKEN || tg.token, chat = process.env.TELEGRAM_CHAT_ID || tg.chatId; if (!token || !chat || !pushQueue.length) return;
@@ -330,18 +367,13 @@ async function pushSignals() {
   const acct = CFG.account || 1000, riskPct = CFG.riskPct || 1;
   for (const r of pushQueue.splice(0, 10)) {
     try {
-      const riskUSD = r.riskUSD || +(acct * riskPct / 100).toFixed(2);
-      const effRiskPct = +(riskUSD / acct * 100).toFixed(2);
-      const rawSlPct = r.entry ? (Math.abs(r.entry - r.stop) / r.entry * 100) : 5;
-      const slDistPct = Math.max(0.5, rawSlPct);
-      const lev = Math.max(1, Math.min(5, Math.round((effRiskPct / slDistPct) * 2)));
-      const notional = r.notionalUSD || +(riskUSD / (slDistPct / 100)).toFixed(2);
-      const margin = +(notional / lev).toFixed(2);
+      const z = r.sizing || sizing(r.entry, r.stop, r.riskUSD) || { acct, riskPct, riskUSD: +(acct * riskPct / 100).toFixed(2), slPct: 0, lev: 1, margin: 0, notional: 0, liqPct: 99.5 };
+      const riskUSD = z.riskUSD, effRiskPct = z.riskPct, slDistPct = z.slPct, lev = z.lev, margin = z.margin, notional = z.notional;
       const icon = r.side === 'LONG' ? '🟢' : '🔴';
       const exp = r.expiresAt ? r.expiresAt.slice(0, 16) + 'Z' : '—';
       const warnLine = (r.warns && r.warns.length) ? `\n⚠️ ${r.warns.slice(0, 2).join(' · ')}` : '';
       const whyLine = (r.why && r.why.length) ? `\n📌 ${r.why.slice(0, 3).join(' · ')}` : '';
-      const txt = `${icon} #${r.sym} ${r.tf} ${r.side} (${r.strategy})\n💰 Entry: ${r.entry}  🛑 SL: ${r.stop}\n🎯 T1: ${r.t1}  T2: ${r.t2}  R:R ${r.rr}\n💼 Account: $${acct} | Risk: ${effRiskPct}% ($${riskUSD})\n⚡ Leverage: ${lev}x isolated (SL ${slDistPct.toFixed(1)}% → liq. far beyond SL) | Margin: $${margin} | Size: $${notional}\npaper: ${r.paperResult} | exp: ${exp}${warnLine}${whyLine}`;
+      const txt = `${icon} #${r.sym} ${r.tf} ${r.side} (${r.strategy})\n💰 Entry: ${r.entry}  🛑 SL: ${r.stop}\n🎯 T1: ${r.t1}  T2: ${r.t2}  R:R ${r.rr}\n💼 Account: $${acct} | Risk: ${effRiskPct}% ($${riskUSD})\n⚡ Leverage: ${lev}x isolated | Margin: $${margin} | Size: $${notional}${z.qty ? ' (' + z.qty + ' ' + r.sym.replace(/USDT$/, '') + ')' : ''}\n🛡 SL ${slDistPct}% · liquidation ≈ ${z.liqPct}% away${r.hold ? '\n⏱ Hold: ' + r.hold : ''}\npaper: ${r.paperResult} | exp: ${exp}${warnLine}${whyLine}`;
       const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text: txt }) });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) S.errors.push('telegram: ' + (data.description || res.status));
@@ -482,6 +514,7 @@ async function main() {
   S.alerts = S.alerts.slice(0, CFG.keepAlerts); S.closed = S.closed.slice(0, CFG.keepClosed);
   const cutoff = Date.now() - 14 * 864e5; Object.keys(S.seen).forEach(k => { if (S.seen[k] < cutoff) delete S.seen[k]; }); if (S.pending) Object.keys(S.pending).forEach(k => { const t = Date.parse(k.split('|')[3]); if (!(t > Date.now() - 3 * 864e5)) delete S.pending[k]; });
   { const now = Date.now(); S.signals.forEach(x => { if (x.publishPolicy === 'ACTIVE' && Date.parse(x.expiresAt) < now) x.expired = true; }); S.signals = S.signals.filter(x => now - Date.parse(x.ts) < 7 * 864e5).slice(0, CFG.keepSignals || 300); Object.keys(S.retry).forEach(k => { const t = Date.parse(k.split('|')[4]); if (!(t > now - 3 * 864e5)) delete S.retry[k]; }); }
+  try { await momentumArm(U); } catch (e) { S.errors.push('mom: ' + (e.message || e)); }
   try { await pushSignals(); } catch (e) { }
   S.funnel = Object.assign({ at: new Date().toISOString() }, FUN); S.funnelHistory = (S.funnelHistory || []).concat([S.funnel]).slice(-48);
   S.coverage = { classes: (CFG.universe && CFG.universe.classes) || ['crypto', 'metal', 'forex'], shadowClasses: CFG.shadowClasses || [], timeframes: CFG.timeframes, shadowTimeframes: CFG.shadowTimeframes || [], paperStrategies: CFG.liveStrategies || null, labStrategies: CFG.labStrategiesByTf || CFG.labStrategies || ['ICHI'], liveSides: CFG.liveSides || null, aiMode: CFG.aiMode || 'shadow', paperTrade: CFG.paperTrade !== false, realOrders: !!(CFG.live && CFG.live.enabled), maxExtAtr: CFG.maxExtAtr ?? null, maxShadowDeep: CFG.maxShadowDeep == null ? 2 : CFG.maxShadowDeep, sizing: { account: CFG.account, riskPct: CFG.riskPct, note: 'v136 #253: single account contract — the app offers one-tap sync to these values; sizes in the app are computed from the app account' }, note: 'ACTIVE signals come only from classes/timeframes/strategies/sides NOT listed as shadow; everything else is watch-only by policy, not by data.' };
@@ -496,7 +529,7 @@ async function main() {
   S.equityR = +(S.closed.reduce((s, x) => s + x.rr, 0)).toFixed(2); S.equityUSD = +(S.closed.reduce((s, x) => s + x.rr * (x.riskUSD || 0), 0)).toFixed(2);
   S.config = { symbols: U.map(x => x.sym), universe: Object.assign({}, S.universeInfo || {}, { total: U.length, crypto: U.filter(x => x.cls === 'crypto').length, metal: U.filter(x => x.cls === 'metal').length, forex: U.filter(x => x.cls === 'forex').length, stock: U.filter(x => x.cls === 'stock').length }), scan: S.scan, timeframes: CFG.timeframes, minScore: CFG.minScore, account: CFG.account, riskPct: CFG.riskPct, maxOpen: CFG.maxOpen, rails: { maxSameDirCrypto: CFG.maxSameDirCrypto ?? null, fill: S.fillStats ? { n: S.fillStats.n, avgSlipPct: +(S.fillStats.sumSlip / S.fillStats.n).toFixed(3), worstSlipPct: +S.fillStats.worst.toFixed(3) } : null, maxOpenRiskPct: CFG.maxOpenRiskPct ?? null, dailyLossR: CFG.dailyLossR ?? null, weeklyLossR: CFG.weeklyLossR ?? null, maxNotionalMult: CFG.maxNotionalMult ?? null, minNotionalUSD: CFG.minNotionalUSD ?? null, maxOpenByTf: CFG.maxOpenByTf || null, exposure: openExposure(), loss: lossWindows(), hits: S.railHits || {} }, judge: CFG.useGemini && (desk.geminiKeys().length || process.env.OPENROUTER_API_KEY) ? (CFG.roundtable ? 'roundtable:' : '') + CFG.geminiModel : 'rules-only', llmToday: S.llm ? S.llm.calls : 0, keys: desk.geminiKeys().length, models: CFG.geminiModels || [CFG.geminiModel], openrouterModels: CFG.openrouterModels || [], slots: S.llm && S.llm.slots ? Object.keys(S.llm.slots).length : 0, slotsExhausted: S.llm && S.llm.slots ? Object.values(S.llm.slots).filter(k => k.exhausted).length : 0, active: S.llm && S.llm.active || null, slotTable: S.llm && S.llm.slots ? Object.entries(S.llm.slots).map(([id, x]) => ({ id, calls: x.calls, errors: x.errors, exhausted: !!x.exhausted, reason: x.reason || null, lastErr: x.lastErr || null, cooling: !!(x.cooldownUntil && x.cooldownUntil > Date.now()) })) : [], llmRaw: S.llm && S.llm.raw || [], llmBudget: (() => { try { return desk.makeLLM(CFG, S).remaining(); } catch (e) { return null; } })(), requireAI: CFG.requireAI !== false, paperTrade: CFG.paperTrade !== false, maxExtAtr: CFG.maxExtAtr || null, deferred: S.alerts.filter(a => a.status === 'DEFERRED_AI').length, liveBook: { timeframes: CFG.timeframes, shadowTimeframes: CFG.shadowTimeframes || [], shadowClasses: CFG.shadowClasses || [], liveStrategies: CFG.liveStrategies || null, sideSizeMult: CFG.sideSizeMult || null, q4Size: CFG.q4Size != null ? CFG.q4Size : 0.5, cooldownBars: CFG.cooldownBars != null ? CFG.cooldownBars : 6, cooldownSkipped: S.cooldownSkipped || 0, aiTextStripped: S.aiTextStripped || 0 } };
   fs.writeFileSync(STATE_FILE, JSON.stringify(S, null, 1));
-  const pub = { v: 2, lastRun: S.lastRun, signals: S.signals.slice(0, 80), funnel: S.funnel, funnelHistory: (S.funnelHistory || []).slice(-12), coverage: S.coverage, durationSec: S.durationSec, dataSrc, config: S.config, equityR: S.equityR, equityUSD: S.equityUSD, stats: S.stats, shadowStats: S.shadowStats, judgeReport: S.judgeReport, filterReport: S.filterReport, live: S.live || null, altExits: S.altExits, halted: S.halted || null, flags: S.flags || null, shadowIndep: S.shadowIndep, reconcile: S.reconcile, shadow: S.shadow.slice(0, 60), shadowClosed: S.shadowClosed.slice(0, 60), positions: S.positions, alerts: S.alerts.slice(0, 40), closed: S.closed.slice(0, 60), errors: S.errors.slice(0, 10) };
+  const pub = { v: 2, lastRun: S.lastRun, signals: S.signals.slice(0, 80), mom: S.mom ? { lastRun: S.mom.lastRun, history: (S.mom.history || []).slice(-8) } : null, funnel: S.funnel, funnelHistory: (S.funnelHistory || []).slice(-12), coverage: S.coverage, durationSec: S.durationSec, dataSrc, config: S.config, equityR: S.equityR, equityUSD: S.equityUSD, stats: S.stats, shadowStats: S.shadowStats, judgeReport: S.judgeReport, filterReport: S.filterReport, live: S.live || null, altExits: S.altExits, halted: S.halted || null, flags: S.flags || null, shadowIndep: S.shadowIndep, reconcile: S.reconcile, shadow: S.shadow.slice(0, 60), shadowClosed: S.shadowClosed.slice(0, 60), positions: S.positions, alerts: S.alerts.slice(0, 40), closed: S.closed.slice(0, 60), errors: S.errors.slice(0, 10) };
   fs.mkdirSync(path.join(ROOT, 'public'), { recursive: true }); fs.writeFileSync(path.join(ROOT, 'public', 'bot.json'), JSON.stringify(pub));
   if (skippedForTime) log('time budget reached — deferred', skippedForTime, 'candidates to next run'); S.scan && (S.scan.timeSkipped = skippedForTime);
   log(`done in ${S.durationSec}s · open ${S.positions.length} · closed ${S.closed.length} · new alerts ${newAlerts.length} · equity ${S.equityR}R · src ${dataSrc} · errors ${S.errors.length}`);
