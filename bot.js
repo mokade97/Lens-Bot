@@ -326,9 +326,27 @@ const pushQueue = [];
 /* optional bot-side push for ACTIVE signals (works while the app is closed): env TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID, or config.push.telegram {token,chatId}. Off unless configured. */
 async function pushSignals() {
   const tg = (CFG.push && CFG.push.telegram) || {}; const token = process.env.TELEGRAM_BOT_TOKEN || tg.token, chat = process.env.TELEGRAM_CHAT_ID || tg.chatId; if (!token || !chat || !pushQueue.length) return;
-  for (const r of pushQueue.slice(0, 10)) { const txt = `🎯 ${r.sym} ${r.tf} ${r.side} (${r.strategy})\nentry ${r.entry}  stop ${r.stop}\nT1 ${r.t1}  T2 ${r.t2}  R ${r.rr}\npaper: ${r.paperResult}\nexpires ${r.expiresAt.slice(0, 16)}Z\n${(r.why || []).join(' · ')}`.slice(0, 900);
-    try { await fetch(`https://api.telegram.org/bot${token}/sendMessage`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text: txt }) }); } catch (e) { S.errors.push('telegram: ' + (e.message || e)); } }
-}
+  /* v137d: account/risk come from the same CFG fields the app's Lens card uses (account, riskPct); leverage per skill.txt = margin mechanics only */
+  const acct = CFG.account || 1000, riskPct = CFG.riskPct || 1;
+  for (const r of pushQueue.splice(0, 10)) {
+    try {
+      const riskUSD = r.riskUSD || +(acct * riskPct / 100).toFixed(2);
+      const effRiskPct = +(riskUSD / acct * 100).toFixed(2);
+      const rawSlPct = r.entry ? (Math.abs(r.entry - r.stop) / r.entry * 100) : 5;
+      const slDistPct = Math.max(0.5, rawSlPct);
+      const lev = Math.max(1, Math.min(5, Math.round((effRiskPct / slDistPct) * 2)));
+      const notional = r.notionalUSD || +(riskUSD / (slDistPct / 100)).toFixed(2);
+      const margin = +(notional / lev).toFixed(2);
+      const icon = r.side === 'LONG' ? '🟢' : '🔴';
+      const exp = r.expiresAt ? r.expiresAt.slice(0, 16) + 'Z' : '—';
+      const warnLine = (r.warns && r.warns.length) ? `\n⚠️ ${r.warns.slice(0, 2).join(' · ')}` : '';
+      const whyLine = (r.why && r.why.length) ? `\n📌 ${r.why.slice(0, 3).join(' · ')}` : '';
+      const txt = `${icon} #${r.sym} ${r.tf} ${r.side} (${r.strategy})\n💰 Entry: ${r.entry}  🛑 SL: ${r.stop}\n🎯 T1: ${r.t1}  T2: ${r.t2}  R:R ${r.rr}\n💼 Account: $${acct} | Risk: ${effRiskPct}% ($${riskUSD})\n⚡ Leverage: ${lev}x isolated (SL ${slDistPct.toFixed(1)}% → liq. far beyond SL) | Margin: $${margin} | Size: $${notional}\npaper: ${r.paperResult} | exp: ${exp}${warnLine}${whyLine}`;
+      const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text: txt }) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) S.errors.push('telegram: ' + (data.description || res.status));
+    } catch (e) { S.errors.push('telegram: ' + (e.message || e)); }
+  }}
 
 /* v111b: phase-B nomination as a pure function (testable): klines → candidate cards. ctx = { extendedN } counters. */
 /* v136 #250: ONE policy predicate (shared by phase C pick, the publish policy and — via bot.json coverage — the app's policy badge). Returns the Persian reason a card is watch-only, or null when it may become ACTIVE. */

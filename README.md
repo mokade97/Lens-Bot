@@ -184,3 +184,9 @@ The no-model cousin of "TimesFM sizes down when tomorrow's vol runs hot" (Gemini
 
 ## v137c — حذف mm-lab
 آزمایشگاه مارکت‌میکینگ (`mm-lab/`) پس از ۵ روز شبیه‌سازی (۲۳–۲۸ نوامبر، BTC/ETH/DOGE، میکر ۰٫۰۲٪) حذف شد: هر ۶ واحد زیان‌ده (ADAPTIVE −۳۰/−۳۳/−۲۴$، FIXED −۱۸/−۶۲/−۳۹$ با توقف حد ضرر روزانه)؛ درآمد اسپرد کمتر از کارمزد + انتخاب نامطلوب. ⚠️ گام «Fetch mm-lab report» و `public/mm.json` در `.github/workflows/bot.yml` را مالک باید حذف کند (توکن اجازهٔ ویرایش workflow ندارد؛ تا آن زمان این گام بی‌ضرر «mm-lab unreachable» چاپ می‌کند).
+
+## v137d — پیام تلگرام کامل + skill ادغام‌شده
+- `pushSignals()`: پیام شامل حساب/ریسک مؤثر (از `account`/`riskPct` همان کانفیگ)، SL٪، اهرم ایزوله طبق فرمول skill (`clamp(round(risk%/SL%×2),1,5)` — فقط برای دور بودن لیکوئید از SL)، مارجین و حجم؛ هشدارها و دلایل؛ چک پاسخ API؛ `splice` صف؛ محافظ SL صفر.
+- `skill.txt`: `<method>` بازسازی، `<evidence>` کامل (مدل خروج، مین‌ریورژن منفی، همبستگی تریگرهای روندی)، `<curriculum>`، `<signal_protocol>`.
+- `config.json` تغییر نکرد: TEP/VAB داخل موتور کاغذی (خروج ۴۰ کندلی) همان استراتژی بک‌تست‌شده نیستند؛ تصمیم پس از `tests/combo_b.js`.
+- بک‌تست Combo B (۲۰ نماد، ۵ سال، اهرم/مارجین): `BACKTEST_v137d_comboB.md` — رد شد؛ ICHI SHORT 4H تنها بازوی دارای شواهد (n690، +0.245R، PF 1.48، هر ۵ سال مثبت).
