@@ -181,3 +181,6 @@ The no-model cousin of "TimesFM sizes down when tomorrow's vol runs hot" (Gemini
 ## v137b — #262 Triple RSI rejected · #263 judge `counterparty`
 - `BACKTEST_v137b_trirsi.md`: QuantifiedStrategies' Triple RSI on 20 crypto perps, 1D and 4H, walk-forward — negative in every cell except one sign-flipping one. Stays in `lens.STRATS` (lab card) only.
 - Judge JSON gains `counterparty` ("who is on the other side and why") — the one useful Jane-Street-style question from the Gemini-TradingAgents threads. Recorded on signals as `ai.counterparty`; no gating.
+
+## v137c — رلهٔ دادهٔ عمومی در mm-lab
+`mm.js` روی همان پورت ۸۷۸۷ مسیر `GET /u?u=<URL>` را اضافه کرد: فقط GET، فقط هاست‌های دادهٔ عمومی (Ourbit/OKX/Bybit/Bitget/Gate/Binance)، مسیرهای private/order/account رد می‌شوند. Worker اپ Market-Analyzer برای Ourbit از این رله استفاده می‌کند چون WAF اوربیت Workers را بلاک می‌کند. بعد از `git pull`، پروسهٔ mm را ری‌استارت کنید.
