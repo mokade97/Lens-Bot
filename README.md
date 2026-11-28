@@ -198,3 +198,6 @@ The no-model cousin of "TimesFM sizes down when tomorrow's vol runs hot" (Gemini
 
 ## v137f — جهان MOM = همهٔ پرپ‌های کریپتو OKX + فلزات
 `momentum.minVolUSD` (پیش‌فرض ۲ میلیون دلار گردش ۲۴ساعته؛ ۰ = واقعاً همه) + `includeMetals` (XAU/XAG). OKX ۵۴۲ پرپ USDT دارد؛ ≥۲M ≈ ۱۳۰، ≥۱۰M ≈ ۵۴. هشدار: بک‌تست MOM روی ۲۰ نماد بزرگ بود؛ در کوین‌های کوچک «بازده ۳۰ روزه» اغلب پامپ است و برگشت می‌خورد — فیلتر حجم برای همین است. `bot.json.mom.lastRun.universe` اندازهٔ جهان هر هفته را نشان می‌دهد.
+
+## v137g — بازوی سایهٔ سیگنال AI (فقط گزارش)
+هر بار که کندل روزانه بسته می‌شود، AI با همان `skill.txt` و بخش `<signal_protocol>` روی حداکثر ۸ کاندید (۳ برتر MOM + ۳ پرحجم‌ترین + XAU/XAG) سیگنال خودش را می‌سازد (side/score/stop؛ tp1=1.5R؛ افق ۲–۷ روز). هر پاسخ ثبت و سپس با کندل‌های واقعی ۱ساعته تسویه می‌شود (SL = −1.05R، T1 = +1.5R، انقضا = بسته‌شدن با قیمت بازار). خروجی در `bot.json.aiShadow` {lastRun, stats{all,long,short,score80,verdict}, open, closed}. هرگز به تلگرام نمی‌رود و پوزیشن نمی‌سازد. پس از `aiShadow.minN=25` نمونه، `verdict` می‌گوید CANDIDATE یا NOT BETTER. اگر بودجهٔ LLM زیر ۳۰٪ باشد آن روز رد می‌شود.
