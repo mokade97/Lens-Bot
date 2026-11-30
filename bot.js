@@ -502,7 +502,9 @@ async function main() {
       /* v135 #245 BUG FIX: the candidate key used to be written to `seen` BEFORE the deep data arrived — a transient data failure burned the setup for 14 days. Now: seen is set only once a packet exists; failures are retried up to CFG.maxDataRetries (default 3) runs. */
       const k = await klinesAny(sym, tf, 1000); if (!k) { S.errors.push(sym + ' ' + tf + ': no deep data'); FUN.deepDataFail++; S.retry[cnd.barKey] = (S.retry[cnd.barKey] || 0) + 1; if (S.retry[cnd.barKey] >= (CFG.maxDataRetries || 3)) S.seen[cnd.barKey] = Date.now(); else FUN.retried++; continue; }
       const htf = lens.HTF[tf]; const hk = htf !== tf ? await klinesAny(sym, htf, 120) : null;
-      const p = lens.packet(sym, tf, k, hk, hk ? htf : 'N/A'); if (!p) { FUN.noPacket++; continue; }
+      /* v150: pair candles (two-stage SMT) + OKX open interest for packet.v149 — best effort, never blocks the packet */
+      let cx = {}; try { if (globalThis.lens2 && lens2.fetchContext && !isForex(sym)) { globalThis.klinesAny = globalThis.klinesAny || klinesAny; cx = await lens2.fetchContext(sym, tf, k); } } catch (e) { }
+      const p = lens.packet(sym, tf, k, hk, hk ? htf : 'N/A', cx); if (!p) { FUN.noPacket++; continue; }
       S.seen[cnd.barKey] = Date.now(); delete S.retry[cnd.barKey];
       let sweep = null; try { sweep = lens.sweepSignals(k.slice(0, k.length - 1), lens.series(k, null).atr).live; } catch (e) { }
       p.sweep_choch_fvg_live = sweep; p.asset_class = cls;
