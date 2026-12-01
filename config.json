@@ -61,11 +61,10 @@
  "slipPct": 0.2,
  "fundPer8h": 0.01,
  "useGemini": true,
- "geminiModel": "gemini-3.5-flash-lite",
+ "geminiModel": "gemini-3-flash",
  "geminiModels": [
-  "gemini-3.5-flash-lite",
-  "gemini-3.1-flash-lite",
-  "gemini-3.6-flash"
+  "gemini-3-flash",
+  "gemini-3-pro"
  ],
  "requireAI": true,
  "aiMode": "shadow",
@@ -221,5 +220,11 @@
   "minBudgetFrac": 0.3,
   "minN": 25,
   "_": "v137g report-only: AI (skill signal_protocol) generates its own daily signals, settled on real 1H candles; never sent to Telegram"
- }
+ },
+ "geminiBase": "https://d.mokada.ir:8443/bridge",
+ "modelBudget": {
+  "gemini-3-flash": 350,
+  "gemini-3-pro": 150
+ },
+ "_geminiBaseNote": "v159 #365: AI calls go through ma-bridge (Gemini CLI, Login with Google, 1000 req/day) — GEMINI_API_KEY secret must hold the bridge token; delete geminiBase to go back to the public API"
 }
