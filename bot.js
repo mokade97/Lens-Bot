@@ -260,7 +260,18 @@ async function corrMult(sym, side) {
 }
 function wR(x) { const base = (CFG.account || 100) * (CFG.riskPct || 1) / 100; return x.rr * (x.riskUSD > 0 ? x.riskUSD / base : 1); }
 function openExposure() { const risk = +S.positions.reduce((q, x) => q + (x.riskUSD || 0), 0).toFixed(2); const notional = +S.positions.reduce((q, x) => q + (x.notionalUSD || 0), 0).toFixed(2); return { risk, notional, n: S.positions.length }; }
-function riskRail(riskUSD, notionalUSD, cls, side, key) {
+/* v159.3 #369 (riskkit-style correlation limit): symbols in the same correlation cluster + same direction share one risk budget.
+   Static clusters (trailing-60d ρ>0.7 among OKX majors is the norm inside each): BTC-beta L1s, ETH-beta/L2+DeFi, SOL-beta/meme, metals. Cap = CFG.clusterMaxR (default 2 R) of open risk per cluster&side. */
+const CLUSTERS = { btc: ['BTCUSDT', 'LTCUSDT', 'BCHUSDT', 'XRPUSDT', 'ADAUSDT', 'DOTUSDT', 'ATOMUSDT', 'LINKUSDT', 'AVAXUSDT', 'NEARUSDT', 'TRXUSDT', 'XLMUSDT'],
+  eth: ['ETHUSDT', 'ARBUSDT', 'OPUSDT', 'UNIUSDT', 'AAVEUSDT', 'MKRUSDT', 'LDOUSDT', 'ENSUSDT', 'CRVUSDT', 'STXUSDT'],
+  sol: ['SOLUSDT', 'DOGEUSDT', 'SHIBUSDT', 'PEPEUSDT', 'WIFUSDT', 'BONKUSDT', 'SUIUSDT', 'APTUSDT', 'SEIUSDT', 'TIAUSDT', 'JUPUSDT', 'RENDERUSDT', 'INJUSDT'],
+  metal: ['XAUUSDT', 'XAGUSDT'] };
+function clusterOf(sym) { for (const [k, arr] of Object.entries(CLUSTERS)) if (arr.includes(sym)) return k; return /USDT$/.test(sym || '') ? 'alt' : 'other'; }
+function clusterHeat(sym, side, riskUSD) { const cap = CFG.clusterMaxR != null ? CFG.clusterMaxR : 2; const unit = (CFG.account || 1000) * (CFG.riskPct || 1) / 100; const cl = clusterOf(sym);
+  const open = S.positions.filter(x => x.side === side && clusterOf(x.sym) === cl).reduce((q, x) => q + (x.riskUSD || 0), 0) / unit; const next = open + (riskUSD || 0) / unit;
+  return next > cap ? { status: 'ALERT_ONLY_CLUSTER', why: `v159 #369 correlation cap: cluster ${cl} ${side} would hold ${next.toFixed(2)}R open (cap ${cap}R)`, cluster: cl, openR: +open.toFixed(2) } : null; }
+function riskRail(riskUSD, notionalUSD, cls, side, key, sym) {
+  if (sym && CFG.clusterMaxR !== false) { const ch = clusterHeat(sym, side, riskUSD); if (ch) return ch; }
   if (key && S.drift && S.drift.paused && S.drift.paused[key]) return { status: 'ALERT_ONLY_DRIFT', why: `v158 #359 drift kill-switch: ${key} paused — ${S.drift.paused[key].why}; resume manually (CFG.driftResume)` };
   const A = CFG.account || 1000; const lw = lossWindows(); const ex = openExposure();
   // v109 directional heat: correlated crypto positions in the same direction are one bet → cap their count (hedged by an opposite crypto position: each opposite one frees a slot)
@@ -578,7 +589,7 @@ async function main() {
           /* v129: judgeShadow — also ask the judge about shadow-only cards (faster n≥judgeMinN for the scorecard) while ≥ judgeShadowMinBudgetFrac of today's LLM budget remains */
           if (CFG.judgeShadow) { try { const remS = desk.makeLLM(CFG, S).remaining(); if (remS.frac >= (CFG.judgeShadowMinBudgetFrac != null ? CFG.judgeShadowMinBudgetFrac : 0.5)) { dS = await judge(p, side, rc, bt); if (dS && dS.decision && dS.decision !== 'DEFER') { alert.aiDecision = dS.decision; alert.aiAgrees = dS.decision === side; alert.confidence = dS.confidence; alert.pT1 = dS.p_t1; alert.judge = (dS.judge || 'judge') + ' (shadow)'; } else dS = null; } } catch (e) { dS = null; } }
           shadowRecord(alert, 'SHADOW_ONLY', dS); S.alerts.unshift(alert); sigRecord(alert, cnd, p); newAlerts.push(alert); S.lastCard = S.lastCard || {}; S.lastCard[sym + '|' + tf + '|' + strategy] = { t: Date.parse(p.time), side }; log('SHADOW', sym, tf, side, strategy, why); continue; } }
-      const rail = riskRail(alert.riskUSD, alert.notionalUSD, cls, side, strategy + '|' + tf); if (rail) alert.rail = rail;
+      const rail = riskRail(alert.riskUSD, alert.notionalUSD, cls, side, strategy + '|' + tf, sym); if (rail) alert.rail = rail;
       const blocked = !!rail || S.positions.some(x => x.sym === sym) || S.positions.length >= CFG.maxOpen || (CFG.maxOpenByTf && CFG.maxOpenByTf[tf] != null && S.positions.filter(x => x.tf === tf).length >= CFG.maxOpenByTf[tf]); const rem0 = desk.makeLLM(CFG, S).remaining();
       if (blocked && rem0.frac < (CFG.blockedMinBudgetFrac != null ? CFG.blockedMinBudgetFrac : 0.4)) { alert.status = rail ? rail.status : S.positions.some(x => x.sym === sym) ? 'ALERT_ONLY_BUSY' : 'ALERT_ONLY_CAP'; alert.aiMode = 'shadow'; alert.aiDecision = null; alert.aiAgrees = null; alert.judge = 'skipped:budget-reserve'; alert.reasons = ['AI صدا زده نشد — سقف/مشغول و بودجهٔ AI زیر ' + Math.round(100 * (CFG.blockedMinBudgetFrac != null ? CFG.blockedMinBudgetFrac : 0.4)) + '٪ (رزرو برای ستاپ‌های قابل‌معامله)']; alert.concerns = rc.warns; shadowRecord(alert, 'AI_UNAVAILABLE'); S.alerts.unshift(alert); sigRecord(alert, cnd, p); newAlerts.push(alert); S.llmReserved = (S.llmReserved || 0) + 1; log('ALERT', sym, tf, side, alert.status, 'no-AI (budget reserve)'); continue; }
       const rem = rem0; const useRT = CFG.roundtable && rem.frac >= (CFG.roundtableMinBudgetFrac != null ? CFG.roundtableMinBudgetFrac : 0.4);   // ration: full roundtable while ≥40% of today's AI budget is left, otherwise single-call judge
@@ -645,4 +656,4 @@ async function main() {
   log(`done in ${S.durationSec}s · open ${S.positions.length} · closed ${S.closed.length} · new alerts ${newAlerts.length} · equity ${S.equityR}R · src ${dataSrc} · errors ${S.errors.length}`);
   if (S.errors.length) console.log(S.errors.join('\n'));
 }
-if (require.main === module) main(); else module.exports = { CFG, S, PRIO, TFMS, FUN, shadowWhy, harRv, sigRecord, sigStatusMap, nominate, ruleCheck, manage, lossWindows, riskRail, wR, costsOf, shadowRecord, stats, lens, setupScore, filterReport, dayGate, dayGateReport, calibration, calibMult, driftGuard };
+if (require.main === module) main(); else module.exports = { CFG, S, PRIO, TFMS, FUN, shadowWhy, harRv, sigRecord, sigStatusMap, nominate, ruleCheck, manage, lossWindows, riskRail, clusterOf, clusterHeat, CLUSTERS, wR, costsOf, shadowRecord, stats, lens, setupScore, filterReport, dayGate, dayGateReport, calibration, calibMult, driftGuard };
