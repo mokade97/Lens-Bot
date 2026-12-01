@@ -646,6 +646,17 @@ async function fetchContext(sym,tf,k){const out={};try{const KA=(typeof window!=
   try{const per={'5m':'5m','15m':'15m','1H':'1H','4H':'4H','1D':'1D'}[tf];if(per&&k&&k.length){const u=`https://www.okx.com/api/v5/rubik/stat/contracts/open-interest-history?instId=${base}-USDT-SWAP&period=${per}&limit=100`;let j=null;try{const r=await fetch(u);j=await r.json();}catch(e){/* rubik endpoints send no CORS headers -> use the owner's relay (allow-listed okx.com) */const px=((typeof localStorage!=='undefined'&&localStorage.getItem('fc_proxy'))||'https://192.3.36.26:8443').replace(/\/+$/,'');const r=await fetch(px+'/?u='+encodeURIComponent(u));j=await r.json();}if(j&&j.data&&j.data.length){const m=new Map(j.data.map(x=>[+x[0],+x[3]]));let hit=0;k.forEach(b=>{const v=m.get(b.t);if(v!=null){b.oi=v;hit++;}});out.oiBars=hit;}}}catch(e){}}catch(e){}return out;}
 
 /* v158 #360: mandatory counter-thesis — every trade object carries the rival explanation, what would confirm it and what it does to the plan. The skill may not issue a verdict without reading it. */
+/* v158.2 #363: origin pullback vs post-break pullback — after the last BOS there are two candidate entry levels: the LAST PULLBACK BEFORE the break (origin, usually untouched) and the FIRST PULLBACK AFTER it (the retest the crowd waits for). The unfilled one is the level. */
+function entryLevel(k,L,A){try{if(!A||L<60)return null;const from=Math.max(5,L-200);const n=3;const ph=[],pl=[];for(let i=from;i<=L-n;i++){let H=true,Lo=true;for(let j=i-n;j<=i+n;j++){if(j===i)continue;if(k[j].h>=k[i].h)H=false;if(k[j].l<=k[i].l)Lo=false;}if(H)ph.push({p:k[i].h,i});if(Lo)pl.push({p:k[i].l,i});}
+  if(ph.length<2||pl.length<2)return null;let bos=null;
+  for(let i=L;i>from+n;i--){const hs=ph.filter(x=>x.i+n<i),ls=pl.filter(x=>x.i+n<i);if(!hs.length||!ls.length)continue;const lh=hs[hs.length-1],ll=ls[ls.length-1];
+    if(k[i].c>lh.p&&k[i-1].c<=lh.p){bos={dir:'UP',i,level:lh.p,ref:lh};break;}if(k[i].c<ll.p&&k[i-1].c>=ll.p){bos={dir:'DOWN',i,level:ll.p,ref:ll};break;}}
+  if(!bos||L-bos.i>120)return null;const up=bos.dir==='UP';const pre=(up?pl:ph).filter(x=>x.i<bos.i);const origin=pre.length?pre[pre.length-1]:null;if(!origin)return null;
+  const post=(up?pl:ph).filter(x=>x.i>bos.i&&x.i+n<=L);const pb=post.length?post[0]:null;
+  const tested=(lvl,fromI)=>{for(let j=fromI;j<=L;j++){if(up?k[j].l<=lvl+0.1*A:k[j].h>=lvl-0.1*A)return true;}return false;};
+  const oT=tested(origin.p,bos.i+1);const pT=pb?tested(pb.p,pb.i+n+1):null;const r6=x=>+x.toFixed(6);const px=k[L].c;
+  const pref=!oT?'ORIGIN':(pb&&!pT)?'POST_BREAK':'NONE';
+  return {direction:up?'LONG':'SHORT',bos:{bars_ago:L-bos.i,level:r6(bos.level)},origin:{price:r6(origin.p),bars_ago:L-origin.i,tested:oT,distance_atr:+(((px-origin.p)*(up?1:-1))/A).toFixed(2)},post_break:pb?{price:r6(pb.p),bars_ago:L-pb.i,tested:pT,distance_atr:+(((px-pb.p)*(up?1:-1))/A).toFixed(2)}:null,preferred:pref,stop_hint:pref==='ORIGIN'?r6(up?origin.p-0.5*A:origin.p+0.5*A):pref==='POST_BREAK'?r6(up?pb.p-0.5*A:pb.p+0.5*A):null,note:pref==='ORIGIN'?'the pullback before the break is still unfilled — that is the level; the first post-break retest is where the crowd enters and gets swept':pref==='POST_BREAK'?'origin already filled; the first post-break pullback is still untouched — second-best level':'both candidate levels already filled — wait for a new break of structure, do not chase'};}catch(e){return null;}}
 function counterThesis(p,x,k,L,A){try{const tr=p.trade;const side=tr&&tr.side;if(!side)return null;const LG=side==='LONG';const lm=x.liquidity_map||{};const ls=lm.last_sweep;const rect=x.rectangle;const al=x.liq_ladder&&x.liq_ladder.alignment;const vc=x.vol_climax;const dv=x.divergence;const hb=p.daily_bias&&p.daily_bias.bias;
   const thesis=(x.setup_stack&&x.setup_stack.summary)||(p.regime&&p.regime.stack?`${side} continuation in ${p.regime.stack} stack`:`${side} setup`);
   const lvl=tr.stop;const confirms=[];const weak=[];
@@ -685,9 +696,10 @@ function extras(p,k,L,A,S,ctx){const x={};const tfMs=ctx.tfMs||36e5;const lv=ctx
   x.setup_grade=setupGrade(p,x,tfMs);
   x.setup_stack=setupStack(p,x);
   x.counter_thesis=counterThesis(p,x,k,L,A);/* v158 #360 */
+  x.entry_level=entryLevel(k,L,A);/* v158.2 #363 */
   x.evidence=evidenceTiers();
   x.engine='lens2/v158';return x;}
-window.lens2={extras,counterThesis,rectangle,turtleSoup3,volClimax,divergenceTypes,htfComposition,crtEntryObj,setupGrade,smt,oiContext,evidence149,evidenceAcross,fetchContext,profile,crt,liquidityMap,zonesPlus,cisd,sessionTools,expectedMove,setupStack,breakoutConfirm,emaCross,chopBox,valueMigration,po3,tdfi,secondaryDelta,ladder,EVIDENCE};
+window.lens2={extras,counterThesis,entryLevel,rectangle,turtleSoup3,volClimax,divergenceTypes,htfComposition,crtEntryObj,setupGrade,smt,oiContext,evidence149,evidenceAcross,fetchContext,profile,crt,liquidityMap,zonesPlus,cisd,sessionTools,expectedMove,setupStack,breakoutConfirm,emaCross,chopBox,valueMigration,po3,tdfi,secondaryDelta,ladder,EVIDENCE};
 })();
 
 module.exports=window.lens;
