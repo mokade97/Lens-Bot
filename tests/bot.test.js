@@ -169,3 +169,8 @@ console.log('\nv136b flow snapshot (REST, shadow-only)');
 { const fr = bot.filterReport([{ side: 'LONG', rr: 1, closedAt: '2026-01-01', of: { deltaDivAgainst: false } }, { side: 'LONG', rr: -1, closedAt: '2026-01-02', of: { deltaDivAgainst: true } }, { side: 'SHORT', rr: 1, closedAt: '2026-01-03', of: { deltaDivAgainst: null } }]);
   const a = fr.allTime['orderflow: no delta/price divergence against'];
   ok('filterReport: deltaDiv arm — kept=1 win, dropped=1 loss, null skipped', a && a.all.n === 2 && a.kept.n === 1 && a.kept.avg > 0 && a.dropped.n === 1, JSON.stringify(a)); }
+
+{ const b = bot.bufferMult; ok('bufferMult: inside ±10% band keeps the previous multiplier, outside it moves, first value passes through', b(1.0, 1.05) === 1.0 && b(1.0, 1.2) === 1.2 && b(null, 0.8) === 0.8 && b(0.5, 0.56, 0.1) === 0.56 && b(0.5, 0.54, 0.1) === 0.5); }
+
+{ const H = bot.corrHeat([{ riskUSD: 10, rho: 0.9 }, { riskUSD: 10, rho: 0.5 }, { riskUSD: 10, rho: -0.4 }], 10, 10, 2); const H2 = bot.corrHeat([{ riskUSD: 10, rho: 0.2 }], 10, 10, 3);
+  ok('corrHeat: Σ risk×ρ⁺ (negative ρ ignored) + candidate vs cap → scale to fit', Math.abs(H.openR - 1.4) < 1e-9 && H.exceeded && Math.abs(H.scale - 0.6) < 1e-9 && !H2.exceeded && H2.scale === 1, H); }
