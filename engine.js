@@ -79,6 +79,8 @@ function minTRL(rs,srRef=0,conf=0.95){const M=moments(rs);if(!M)return null;cons
 function breakevenCost(tr){if(!tr||!tr.length)return null;const avgR=mean(tr.map(x=>x.rr));const k=mean(tr.map(x=>x.R&&x.entry?x.entry/x.R:0));if(!k)return null;return {avgR,extraPct:avgR/k*100};}
 /* OOS decay: ratio of second-half avg R to first-half avg R (1 = holds, <0.5 = decays, <0 = flips) */
 function oosDecay(tr,halfIdx){const a=tr.filter(x=>x.i<halfIdx).map(x=>x.rr),b=tr.filter(x=>x.i>=halfIdx).map(x=>x.rr);if(a.length<5||b.length<5)return null;const ma=mean(a),mb=mean(b);return {isAvg:ma,oosAvg:mb,ratio:ma>0?mb/ma:null,isN:a.length,oosN:b.length};}
+/* Harvey–Liu haircut Sharpe (Bonferroni): p-value of the per-trade SR t-stat multiplied by #trials, mapped back to a Sharpe */
+function haircutSharpe(rs,nTrials=1){const M=moments(rs);if(!M)return null;const sr=M.mean/M.sd;const t=sr*Math.sqrt(M.n);const p=Math.min(1,2*(1-normCdf(Math.abs(t))));const pAdj=Math.min(1,p*Math.max(1,nTrials));const tAdj=pAdj>=1?0:normInv(1-pAdj/2);const srH=Math.sign(sr)*tAdj/Math.sqrt(M.n);return {sr,srHaircut:srH,haircutPct:sr?Math.max(0,Math.min(100,100*(1-srH/sr))):0,p,pAdj,nTrials};}
 /* Wilson score interval for a proportion */
 function wilson(k,n,z=1.96){if(!n)return {lo:0,hi:0,p:0};const p=k/n,d=1+z*z/n,c=p+z*z/(2*n),h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n));return {p,lo:Math.max(0,(c-h)/d),hi:Math.min(1,(c+h)/d)};}
 /* honest-signals style lift: pattern avgR vs a baseline of entries at the same bars but with no pattern (shuffled sides) — caller supplies both arrays */
@@ -89,7 +91,7 @@ const NY_HOL={'2025-01-01':1,'2025-01-09':1,'2025-01-20':1,'2025-02-17':1,'2025-
  '2027-01-01':1,'2027-01-18':1,'2027-02-15':1,'2027-03-26':1,'2027-05-31':1,'2027-06-18':1,'2027-07-05':1,'2027-09-06':1,'2027-11-25':1,'2027-12-24':1};
 const NY_EARLY={'2025-07-03':1,'2025-11-28':1,'2025-12-24':1,'2026-11-27':1,'2026-12-24':1,'2027-11-26':1};
 function nyCalendar(day,wd){const wk=wd?/^(Sat|Sun)/.test(wd):false;if(wk)return {open:false,reason:'weekend'};if(NY_HOL[day])return {open:false,reason:'holiday'};if(NY_EARLY[day])return {open:true,early:true,closeMin:13*60,reason:'early_close_13:00'};return {open:true,closeMin:16*60};}
-const api={normCdf,normInv,moments,psr,dsr,expectedMaxSR,minTRL,breakevenCost,oosDecay,wilson,lift,nyCalendar,NY_HOL,NY_EARLY,volParkinson,volGarmanKlass,volYangZhang,pctRank,nelderMead,garch11,garchForecast,garchSigmaSeries,garchStop,tStat,clusteredT,pFromT,bhSelect,fdrVariants,kellyBinary,kellyCont,kellyFromTrades,plantedEdgeTest};
+const api={haircutSharpe,normCdf,normInv,moments,psr,dsr,expectedMaxSR,minTRL,breakevenCost,oosDecay,wilson,lift,nyCalendar,NY_HOL,NY_EARLY,volParkinson,volGarmanKlass,volYangZhang,pctRank,nelderMead,garch11,garchForecast,garchSigmaSeries,garchStop,tStat,clusteredT,pFromT,bhSelect,fdrVariants,kellyBinary,kellyCont,kellyFromTrades,plantedEdgeTest};
 if(typeof window!=='undefined')window.quant=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })();
 
