@@ -360,7 +360,7 @@ function strategyLab(k,htfK,opts={}){if(!k||k.length<120)return null;const S=opt
 function backtest(k,htfK,opts={}){const maxBars=opts.maxBars||40,minScore=opts.minScore||THR;const costPct=opts.costPct!=null?opts.costPct:+(localStorage.getItem('fc_stfee')||0.1)+ +(localStorage.getItem('fc_stslip')||0.2);const fundBar=opts.fundPerBar!=null?opts.fundPerBar:(({'15m':0.25,'1H':1,'4H':4,'1D':24})[opts.tf]||4)/8*0.01;if(!k||k.length<120)return null;const S=series(k,htfK);const trades=[];const start=Math.max(60,Math.min(220,k.length-80));
   for(let i=start;i<k.length-2;i++){const q=scoreAt(k,S,i);let side=null;if(q.event==='LONG_SETUP'||(opts.loose&&q.ls>=minScore&&q.ss<minScore))side='LONG';else if(q.event==='SHORT_SETUP'||(opts.loose&&q.ss>=minScore&&q.ls<minScore))side='SHORT';if(!side)continue;
     if(trades.length&&i<=trades[trades.length-1].exitI)continue; // one trade at a time
-    const A=S.atr[i];if(!A)continue;const entry=k[i].c;const R=1.5*A;const sl=side==='LONG'?entry-R:entry+R,t1=side==='LONG'?entry+1.5*R:entry-1.5*R,t2=side==='LONG'?entry+3*R:entry-3*R;
+    const A=S.atr[i];if(!A)continue;const entry=opts.nextOpen?k[i+1].o*(1+(side==='LONG'?1:-1)*(opts.entrySlipPct||0)/100):k[i].c;/* v158 #362: entry at the NEXT bar open (+slip) — the close that produced the signal is not tradeable */const R=1.5*A;const sl=side==='LONG'?entry-R:entry+R,t1=side==='LONG'?entry+1.5*R:entry-1.5*R,t2=side==='LONG'?entry+3*R:entry-3*R;
     let out='TIMEOUT',rr=0,t1hit=false,exitI=Math.min(k.length-2,i+maxBars),mae=0;
     for(let j=i+1;j<=Math.min(k.length-2,i+maxBars);j++){const b=k[j];const hitSL=side==='LONG'?b.l<=sl:b.h>=sl;const hitT1=side==='LONG'?b.h>=t1:b.l<=t1;const hitT2=side==='LONG'?b.h>=t2:b.l<=t2;mae=Math.max(mae,side==='LONG'?(entry-b.l)/R:(b.h-entry)/R);
       if(hitSL){out=t1hit?'T1_THEN_SL':'SL';rr=t1hit?0.25:-1;exitI=j;break;} // after T1: assume half closed at T1 (+0.75R) and stop moved to breakeven? keep conservative: half at 1.5R, half at -1R => +0.25R
@@ -369,7 +369,8 @@ function backtest(k,htfK,opts={}){const maxBars=opts.maxBars||40,minScore=opts.m
     const costR=entry*((costPct+fundBar*(exitI-i))/100)/R;rr-=costR;
     trades.push({i,t:k[i].t,side,entry,sl,t1,t2,out,rr:+rr.toFixed(2),t1hit,bars:exitI-i,exitI,score:side==='LONG'?q.ls:q.ss,regime:q.stack,hb:q.hb});}
   const agg=arr=>{const n=arr.length;if(!n)return {n:0};const wins=arr.filter(x=>x.rr>0).length;const sum=arr.reduce((s,x)=>s+x.rr,0);let eq=0,peak=0,dd=0,streak=0,maxStreak=0;arr.forEach(x=>{eq+=x.rr;peak=Math.max(peak,eq);dd=Math.max(dd,peak-eq);streak=x.rr<=0?streak+1:0;maxStreak=Math.max(maxStreak,streak);});
-    return {n,win_rate:Math.round(100*wins/n),t1_rate:Math.round(100*arr.filter(x=>x.t1hit||x.out==='T2').length/n),t2_rate:Math.round(100*arr.filter(x=>x.out==='T2').length/n),sl_rate:Math.round(100*arr.filter(x=>x.out==='SL').length/n),avg_r:+(sum/n).toFixed(2),total_r:+sum.toFixed(2),profit_factor:(()=>{const g=arr.filter(x=>x.rr>0).reduce((s,x)=>s+x.rr,0),l=-arr.filter(x=>x.rr<0).reduce((s,x)=>s+x.rr,0);return l?+(g/l).toFixed(2):null;})(),max_dd_r:+dd.toFixed(2),max_loss_streak:maxStreak,avg_bars:Math.round(arr.reduce((s,x)=>s+x.bars,0)/n)};};
+    const evOf=f=>{const g=arr.filter(f);return g.length?{p:+(g.length/n).toFixed(2),avg_r:+(g.reduce((s,x)=>s+x.rr,0)/g.length).toFixed(2)}:{p:0,avg_r:null};};const ev={tp:evOf(x=>x.out==='T2'),sl:evOf(x=>x.out==='SL'||x.out==='T1_THEN_SL'),time:evOf(x=>x.out==='TIMEOUT')};/* v158 #362: EV = Σ p·avgR over the three exits; a negative time-exit is a hidden cost */
+    return {n,ev,win_rate:Math.round(100*wins/n),t1_rate:Math.round(100*arr.filter(x=>x.t1hit||x.out==='T2').length/n),t2_rate:Math.round(100*arr.filter(x=>x.out==='T2').length/n),sl_rate:Math.round(100*arr.filter(x=>x.out==='SL').length/n),avg_r:+(sum/n).toFixed(2),total_r:+sum.toFixed(2),profit_factor:(()=>{const g=arr.filter(x=>x.rr>0).reduce((s,x)=>s+x.rr,0),l=-arr.filter(x=>x.rr<0).reduce((s,x)=>s+x.rr,0);return l?+(g/l).toFixed(2):null;})(),max_dd_r:+dd.toFixed(2),max_loss_streak:maxStreak,avg_bars:Math.round(arr.reduce((s,x)=>s+x.bars,0)/n)};};
   /* v148 #293 honesty label: first half (in-sample) vs second half (out-of-sample); OVERFIT when OOS avgR < 0.5 x IS avgR (IS positive) */
   const half=start+Math.floor((k.length-2-start)/2);const isT=trades.filter(x=>x.i<half),oosT=trades.filter(x=>x.i>=half);const isA=agg(isT),oosA=agg(oosT);const overfit=isA.n>=10&&oosA.n>=5&&isA.avg_r>0&&(oosA.avg_r==null||oosA.avg_r<0.5*isA.avg_r);
   const halves={is:isA,oos:oosA,split_date:new Date(k[half].t).toISOString().slice(0,10),overfit,label:overfit?'OVERFIT':(isA.n>=10&&oosA.n>=5?(oosA.avg_r>0?'ROBUST':'OOS_NEGATIVE'):'INSUFFICIENT')};
@@ -644,6 +645,19 @@ async function evidenceAcross(symbols,tf,opts={}){const KA=(typeof window!=='und
 async function fetchContext(sym,tf,k){const out={};try{const KA=(typeof window!=='undefined'&&window.klinesAny)||(typeof klinesAny==='function'?klinesAny:null);if(!KA||typeof fetch!=='function')return out;const base=String(sym).toUpperCase().replace(/[-_:]/g,'').replace(/USDT.*$/,'').replace(/\.P$/,'');const pair=base==='BTC'?'ETHUSDT':'BTCUSDT';try{const pk=await KA(pair,tf,Math.min(400,(k&&k.length)||320));if(pk&&pk.length){pk.sym=pair;out.pairK=pk;}}catch(e){}
   try{const per={'5m':'5m','15m':'15m','1H':'1H','4H':'4H','1D':'1D'}[tf];if(per&&k&&k.length){const u=`https://www.okx.com/api/v5/rubik/stat/contracts/open-interest-history?instId=${base}-USDT-SWAP&period=${per}&limit=100`;let j=null;try{const r=await fetch(u);j=await r.json();}catch(e){/* rubik endpoints send no CORS headers -> use the owner's relay (allow-listed okx.com) */const px=((typeof localStorage!=='undefined'&&localStorage.getItem('fc_proxy'))||'https://192.3.36.26:8443').replace(/\/+$/,'');const r=await fetch(px+'/?u='+encodeURIComponent(u));j=await r.json();}if(j&&j.data&&j.data.length){const m=new Map(j.data.map(x=>[+x[0],+x[3]]));let hit=0;k.forEach(b=>{const v=m.get(b.t);if(v!=null){b.oi=v;hit++;}});out.oiBars=hit;}}}catch(e){}}catch(e){}return out;}
 
+/* v158 #360: mandatory counter-thesis — every trade object carries the rival explanation, what would confirm it and what it does to the plan. The skill may not issue a verdict without reading it. */
+function counterThesis(p,x,k,L,A){try{const tr=p.trade;const side=tr&&tr.side;if(!side)return null;const LG=side==='LONG';const lm=x.liquidity_map||{};const ls=lm.last_sweep;const rect=x.rectangle;const al=x.liq_ladder&&x.liq_ladder.alignment;const vc=x.vol_climax;const dv=x.divergence;const hb=p.daily_bias&&p.daily_bias.bias;
+  const thesis=(x.setup_stack&&x.setup_stack.summary)||(p.regime&&p.regime.stack?`${side} continuation in ${p.regime.stack} stack`:`${side} setup`);
+  const lvl=tr.stop;const confirms=[];const weak=[];
+  confirms.push(`${LG?'close below':'close above'} ${lvl} on the entry TF (stop level) — thesis dead, no re-entry on the same bar`);
+  if(ls)confirms.push(`a second sweep ${LG?'below':'above'} ${ls.level!=null?ls.level:'the last swept level'} that is NOT reclaimed within 2 bars = the first sweep was the trap, not the setup`);
+  if(rect&&rect.status)confirms.push(`re-entry into the box${rect.top!=null&&rect.bottom!=null?` (${rect.bottom}–${rect.top})`:''} and acceptance (2 closes) inside it`);
+  if(al&&!al.aligned)weak.push(`HTF draw conflicts (${al.direction}) — the counter-thesis is the HTF trade; LTF ${side} is a pullback at best`);
+  if(hb&&((LG&&/BEAR/i.test(hb))||(!LG&&/BULL/i.test(hb))))weak.push(`against daily bias ${hb}`);
+  if(vc&&vc.detected&&vc.kind&&((LG&&/sell|exhaust/i.test(vc.kind))||(!LG&&/buy/i.test(vc.kind))))weak.push(`volume climax ${vc.kind} on the entry side = late crowd`);
+  if(dv&&dv.type&&dv.type!=='none'&&((LG&&/bear/i.test(dv.type))||(!LG&&/bull/i.test(dv.type))))weak.push(`${dv.type} divergence against the entry`);
+  const counter=LG?'failed breakout / sweep of the entry low → rotation back to the opposite side of the range (shorts are the better trade)':'failed breakdown / sweep of the entry high → rotation back to the opposite side of the range (longs are the better trade)';
+  return {required:true,thesis,counter,confirms_counter:confirms.slice(0,4),already_weakening:weak,strength:weak.length>=2?'STRONG':weak.length?'MODERATE':'WEAK',on_counter:'cancel the '+side+' and WAIT; do not auto-flip — a flip needs its own setup, trigger and card',note:'skill rule v158: no TRADE verdict without quoting the counter-thesis and the event that would confirm it; if strength is STRONG the verdict is WAIT unless the user overrides with a written reason'};}catch(e){return null;}}
 function extras(p,k,L,A,S,ctx){const x={};const tfMs=ctx.tfMs||36e5;const lv=ctx.lv;const sx=p.structure_extras;
   x.vp_vwap_regime=vpVwapRegime(k,L,A,lv,sx);
   x.liquidity_map=liquidityMap(k,L,A,p.daily_bias);
@@ -670,9 +684,10 @@ function extras(p,k,L,A,S,ctx){const x={};const tfMs=ctx.tfMs||36e5;const lv=ctx
   if(x.liq_ladder&&x.liq_ladder.ltf&&x.liq_ladder.htf){const a=x.liq_ladder.ltf.direction,b=x.liq_ladder.htf.direction;x.liq_ladder.alignment={aligned:a===b,direction:a===b?a:'CONFLICT',note:a===b?'entry TF and HTF draw agree - trade only in '+a+' direction':'draws conflict - the HTF draw wins; LTF counter-move is a pullback'};}
   x.setup_grade=setupGrade(p,x,tfMs);
   x.setup_stack=setupStack(p,x);
+  x.counter_thesis=counterThesis(p,x,k,L,A);/* v158 #360 */
   x.evidence=evidenceTiers();
-  x.engine='lens2/v156';return x;}
-window.lens2={extras,rectangle,turtleSoup3,volClimax,divergenceTypes,htfComposition,crtEntryObj,setupGrade,smt,oiContext,evidence149,evidenceAcross,fetchContext,profile,crt,liquidityMap,zonesPlus,cisd,sessionTools,expectedMove,setupStack,breakoutConfirm,emaCross,chopBox,valueMigration,po3,tdfi,secondaryDelta,ladder,EVIDENCE};
+  x.engine='lens2/v158';return x;}
+window.lens2={extras,counterThesis,rectangle,turtleSoup3,volClimax,divergenceTypes,htfComposition,crtEntryObj,setupGrade,smt,oiContext,evidence149,evidenceAcross,fetchContext,profile,crt,liquidityMap,zonesPlus,cisd,sessionTools,expectedMove,setupStack,breakoutConfirm,emaCross,chopBox,valueMigration,po3,tdfi,secondaryDelta,ladder,EVIDENCE};
 })();
 
 module.exports=window.lens;
