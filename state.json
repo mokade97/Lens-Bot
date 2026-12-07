@@ -1087,6 +1087,85 @@
  ],
  "alerts": [
   {
+   "ts": "2026-12-07T02:15:56.606Z",
+   "barTime": "2026-12-07T01:00:00.000Z",
+   "sym": "NEARUSDT",
+   "cls": "crypto",
+   "tf": "1H",
+   "side": "SHORT",
+   "score": 82,
+   "strategy": "LENS",
+   "of": null,
+   "fs": {
+    "src": "okx-rest",
+    "at": "2026-12-07T02:15:56.605Z",
+    "funding": 0.0001,
+    "oiUsd": 36923912,
+    "lsRatio": 2.48,
+    "taker1h": 0.502,
+    "oiChg1hPct": 1.62,
+    "fundAligned": true,
+    "crowdAligned": true,
+    "oiRising": true,
+    "takerAligned": null,
+    "ms": 223
+   },
+   "lab": {
+    "best": {
+     "id": "TRIRSI",
+     "name": "Triple RSI (QuantifiedStrategies)",
+     "avg_r": 0.15,
+     "n": 15,
+     "verdict": "EDGE_UNCONFIRMED"
+    },
+    "mine": {
+     "n": 26,
+     "avg_r": -0.24,
+     "verdict": "NEGATIVE"
+    }
+   },
+   "quad": "Q3",
+   "regime": "RANGE",
+   "htf": "DOWN",
+   "adx": 18.6,
+   "setupScore": 3,
+   "event": "SHORT_SETUP",
+   "sweep": "ARMED_WAIT_FVG_RETEST",
+   "entry": 2.832,
+   "stop": 2.92902417,
+   "t1": 2.68646374,
+   "t2": 2.54092748,
+   "rr": 3,
+   "fails": [
+    "آزمایشگاه استراتژی: Lens setup روی این نماد منفی است (26× · -0.24R)",
+    "Time Machine: منفی (26× · -0.24R)"
+   ],
+   "warns": [],
+   "tm": {
+    "n": 26,
+    "win": 42,
+    "avg": -0.24,
+    "pf": 0.63
+   },
+   "src": "okx",
+   "volF": {
+    "rvD": 4.71,
+    "rvW": 9.86,
+    "rvM": 7.03,
+    "fc": 7.27,
+    "ratio": 1.07,
+    "hot": false,
+    "days": 43
+   },
+   "chase": 0,
+   "hourUtc": 1,
+   "status": "REJECTED_RULES",
+   "reasons": [
+    "آزمایشگاه استراتژی: Lens setup روی این نماد منفی است (26× · -0.24R)",
+    "Time Machine: منفی (26× · -0.24R)"
+   ]
+  },
+  {
    "ts": "2026-12-07T02:01:19.398Z",
    "barTime": "2026-12-07T01:00:00.000Z",
    "sym": "XAUUSDT",
@@ -5998,161 +6077,6 @@
    "reasons": [
     "آزمایشگاه استراتژی: Lens setup روی این نماد منفی است (25× · -0.05R)"
    ]
-  },
-  {
-   "ts": "2026-12-06T08:01:09.150Z",
-   "barTime": "2026-12-06T04:00:00.000Z",
-   "sym": "ARBUSDT",
-   "cls": "crypto",
-   "tf": "4H",
-   "side": "SHORT",
-   "score": 72,
-   "strategy": "ICHI",
-   "of": null,
-   "fs": {
-    "src": "okx-rest",
-    "at": "2026-12-06T08:01:09.149Z",
-    "funding": -0.000075,
-    "oiUsd": 8246968,
-    "lsRatio": 1.44,
-    "taker1h": 0.439,
-    "oiChg1hPct": 1.61,
-    "fundAligned": null,
-    "crowdAligned": true,
-    "oiRising": true,
-    "takerAligned": true,
-    "ms": 241
-   },
-   "lab": {
-    "best": {
-     "id": "VAB",
-     "name": "Value-area acceptance breakout (volume profile, 4H)",
-     "avg_r": 1.08,
-     "n": 8,
-     "verdict": "EDGE_UNCONFIRMED"
-    },
-    "mine": {
-     "n": 4,
-     "avg_r": -0.27,
-     "verdict": "INSUFFICIENT"
-    }
-   },
-   "quad": "Q2",
-   "regime": "TREND_DOWN",
-   "htf": "DOWN",
-   "adx": 29.5,
-   "setupScore": 4,
-   "event": "CANDLE",
-   "sweep": "SWEPT_WAIT_CHOCH",
-   "entry": 0.10137,
-   "stop": 0.11110656,
-   "t1": 0.08676516,
-   "t2": 0.07216032,
-   "rr": 3,
-   "fails": [],
-   "warns": [
-    "Time Machine (رکورد ستاپ LENS همین نماد): منفی (30× · -0.52R)"
-   ],
-   "tm": {
-    "n": 30,
-    "win": 20,
-    "avg": -0.52,
-    "pf": 0.4
-   },
-   "src": "okx",
-   "volF": {
-    "rvD": 0.7,
-    "rvW": 9.93,
-    "rvM": 6.06,
-    "fc": 6.39,
-    "ratio": 1.11,
-    "hot": false,
-    "days": 167
-   },
-   "chase": 0,
-   "hourUtc": 4,
-   "volMultRaw": 0.58,
-   "volMult": 0.58,
-   "sideMult": 1,
-   "corrMult": 1,
-   "evidenceMult": 1,
-   "calibMult": 0.7,
-   "size": 41.699,
-   "riskUSD": 0.41,
-   "sizeMult": 0.5,
-   "notionalUSD": 4.23,
-   "rail": {
-    "status": "ALERT_ONLY_DRIFT",
-    "why": "v158 #359 drift kill-switch: ICHI|4H paused — rolling PF 0.59 < 0.8; resume manually (CFG.driftResume)"
-   },
-   "desk": {
-    "mode": "roundtable",
-    "model": "gemini-3.5-flash-lite",
-    "llmCalls": 9,
-    "llmToday": 80,
-    "agents": {
-     "tech": {
-      "bias": "bearish",
-      "confidence": 45,
-      "key_points": [
-       "روند ۴س نزولی: استک EMA بیریش (fast 0.1070 < mid 0.1112 < slow 0.1292)، ADX 29.5 > 20",
-       "CHoCH بیریش در 0.10592 (۸ کندل پیش) شکست ۴ ساختار، QML در 0.12432 بدون تست",
-       "قیمت 0.10137 زیر VWAP 0.1016 و VAL 0.1073، ناحیه BELOW_VALUE، حجم نسبی 0.47x",
-       "v149 setup_stack SHORT: ۲/۴ لایه (B grade 0.6x)، missing dealing_range_premium و LTF_trigger؛ Time Machine LENS میانگین -0.52R (n=30)"
-      ]
-     },
-     "macro": {
-      "error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      }\n    ]"
-     },
-     "sent": {
-      "error": "missing sent"
-     },
-     "bull": {
-      "confidence": 35,
-      "case": [
-       "قیمت در 0.10137 با سقف 0.0891 (PDL) فاصله 13.7 درصدی دارد و پس از sweep سطح 0.0891، کندل 4 ساعته داخل محدوده بازگشته است که نشانه ضعف فروشندگان در سطوح پایین است.",
-       "شاخص ترس و طمع در عدد 8 (Extreme Fear) قرار دارد که طبق داده‌های تاریخی، پتانسیل بازگشت قیمت (Mean Reversion) را افزایش می‌دهد.",
-       "نسبت Long/Short در 1.42 نشان‌دهنده اشباع فروشندگان خرد است که در صورت یک حرکت صعودی، سوخت لازم برای Short Squeeze را فراهم می‌کند.",
-       "کاهش 27.87 درصدی OI همراه با ریزش قیمت، نشان‌دهنده خروج پوزیشن‌های لانگ (Long Liquidation) است که به معنای پایان فشار فروش اجباری و آمادگی برای تثبیت است."
-      ]
-     },
-     "bear": {
-      "confidence": 65,
-      "case": [
-       "ساختار 4 ساعته کاملاً نزولی است: قیمت زیر EMAهای 20/50/200 (استک بیریش) و زیر VWAP (0.1016) معامله می‌شود که نشان‌دهنده کنترل کامل فروشندگان است.",
-       "حجم معاملات بسیار پایین (0.47x میانگین) نشان می‌دهد که خریداران در سطوح فعلی هیچ تمایلی به ورود ندارند و قیمت در حال حرکت در منطقه Below Value است.",
-       "شکست ساختار (CHoCH) در 0.10592 و عدم توانایی قیمت برای بازگشت به QML در 0.12432، تاییدکننده تداوم روند نزولی است.",
-       "عملکرد Time Machine برای این استراتژی در 30 نمونه اخیر منفی 0.52R بوده که نشان‌دهنده عدم وجود لبه معاملاتی برای لانگ در شرایط فعلی است."
-      ]
-     }
-    }
-   },
-   "agreement": "Risk Manager and Time Machine agree on SKIP; deterministic engine overruled.",
-   "overruled": "Overruled the deterministic engine's SHORT proposal because the strategy lacks a positive expectancy (Time Machine) and the regime is explicitly restricted by the desk's Q4/High-Volatility rules.",
-   "failWhy": "A short entry here risks being caught in a mean-reversion snap-back from the 0.0891 PDL sweep.",
-   "nextCheck": "Wait for a confirmed 4H close above 0.10405 (PDH) with >1.5x volume to consider a trend-reversal long.",
-   "judge": "roundtable:gemini-3.1-flash-lite",
-   "confidence": 85,
-   "reasons": [
-    "v158 #359 drift kill-switch: ICHI|4H paused — rolling PF 0.59 < 0.8; resume manually (CFG.driftResume)",
-    "حالت سایه: AI مخالف است (SKIP 85) — نظرش ثبت شد، معامله طبق موتور باز می‌شود",
-    "Time Machine (LENS) for this symbol shows a negative expectancy of -0.52R over 30 samples, failing the strategy acceptance threshold.",
-    "Regime is Q4 (VOLATILE_TREND) with ATR percentile at 92, triggering the mandatory SKIP rule.",
-    "The 4H trend is bearish (EMA stack), but the daily bias is bullish after a PDL sweep, creating a high-risk conflict.",
-    "Volume is extremely low (0.47x average), failing the breakout confirmation requirement."
-   ],
-   "concerns": [
-    "The proposed short setup has a 80% stop-loss rate in historical backtests for this symbol.",
-    "Extreme Fear (F&G 8) often precedes mean-reversion, making shorting at 13.7% distance from PDL statistically dangerous.",
-    "The strategy proposal (ICHI) has a negative profit factor (0.66) on this asset."
-   ],
-   "invalidation": "4H close above 0.1111 (HVN/stop level) would flip the bias to bullish.",
-   "aiMode": "shadow",
-   "aiDecision": "SKIP",
-   "aiAgrees": 0,
-   "aiSize": null,
-   "aiCounterparty": null,
-   "status": "ALERT_ONLY_DRIFT"
   }
  ],
  "shadow": [
@@ -12458,6 +12382,61 @@
    "confidence": null,
    "pT1": null,
    "openedAt": "2026-12-07T02:01:19.398Z",
+   "barTime": "2026-12-07T01:00:00.000Z",
+   "lastBarT": 1796605200000,
+   "bars": 0,
+   "t1hit": false,
+   "mtm": 0,
+   "live": "REJECTED_RULES"
+  },
+  {
+   "id": "NEARUSDT|1H|SHORT|2026-12-07T01:00:00.000Z",
+   "sym": "NEARUSDT",
+   "cls": "crypto",
+   "tf": "1H",
+   "side": "SHORT",
+   "strategy": "LENS",
+   "quad": "Q3",
+   "score": 82,
+   "chase": 0,
+   "adx": 18.6,
+   "htf": "DOWN",
+   "setupScore": 3,
+   "of": null,
+   "fs": {
+    "src": "okx-rest",
+    "at": "2026-12-07T02:15:56.605Z",
+    "funding": 0.0001,
+    "oiUsd": 36923912,
+    "lsRatio": 2.48,
+    "taker1h": 0.502,
+    "oiChg1hPct": 1.62,
+    "fundAligned": true,
+    "crowdAligned": true,
+    "oiRising": true,
+    "takerAligned": null,
+    "ms": 223
+   },
+   "entry": 2.832,
+   "stop": 2.92902417,
+   "t1": 2.68646374,
+   "t2": 2.54092748,
+   "verdict": "RULES_REJECTED",
+   "hourUtc": 1,
+   "volF": {
+    "rvD": 4.71,
+    "rvW": 9.86,
+    "rvM": 7.03,
+    "fc": 7.27,
+    "ratio": 1.07,
+    "hot": false,
+    "days": 43
+   },
+   "aiDecision": null,
+   "aiSize": null,
+   "confidence": null,
+   "pT1": null,
+   "openedAt": "2026-12-07T02:15:56.606Z",
    "barTime": "2026-12-07T01:00:00.000Z",
    "lastBarT": 1796605200000,
    "bars": 0,
@@ -63098,8 +63077,6 @@
   }
  ],
  "seen": {
-  "AAVEUSDT|1H|LENS|SHORT|2026-11-23T01:00:00.000Z": 1795400151100,
-  "PEPEUSDT|1H|LENS|SHORT|2026-11-23T01:00:00.000Z": 1795400151985,
   "AAVEUSDT|1H|ICHI|SHORT|2026-11-23T02:00:00.000Z": 1795402873265,
   "BERAUSDT|1H|ICHI|LONG|2026-11-23T02:00:00.000Z": 1795402874219,
   "BERAUSDT|1H|LENS|LONG|2026-11-23T02:00:00.000Z": 1795402875429,
@@ -64842,12 +64819,77 @@
   "XPLUSDT|1H|ICHI|SHORT|2026-12-07T00:00:00.000Z": 1796607065537,
   "MEMEUSDT|1H|ICHI|SHORT|2026-12-07T01:00:00.000Z": 1796608872827,
   "XPLUSDT|1H|ICHI|SHORT|2026-12-07T01:00:00.000Z": 1796608874234,
-  "XAUUSDT|1H|LENS|SHORT|2026-12-07T01:00:00.000Z": 1796608879350
+  "XAUUSDT|1H|LENS|SHORT|2026-12-07T01:00:00.000Z": 1796608879350,
+  "NEARUSDT|1H|LENS|SHORT|2026-12-07T01:00:00.000Z": 1796609756282
  },
- "lastRun": "2026-12-07T02:01:26.955Z",
- "runs": 1856,
+ "lastRun": "2026-12-07T02:16:03.946Z",
+ "runs": 1857,
  "errors": [],
  "signals": [
+  {
+   "v": "sig/1",
+   "id": "NEARUSDT|1H|LENS|SHORT|2026-12-07T01:00:00.000Z",
+   "ts": "2026-12-07T02:15:56.617Z",
+   "sym": "NEARUSDT",
+   "cls": "crypto",
+   "tf": "1H",
+   "side": "SHORT",
+   "strategy": "LENS",
+   "stratVer": "LENS@v137b",
+   "barClose": "2026-12-07T02:00:00.000Z",
+   "expiresAt": "2026-12-07T03:00:00.000Z",
+   "entry": 2.832,
+   "entryZone": [
+    2.807744,
+    2.856256
+   ],
+   "stop": 2.92902417,
+   "t1": 2.68646374,
+   "t2": 2.54092748,
+   "rr": 3,
+   "invalidation": "close beyond stop 2.92902417",
+   "src": "okx",
+   "status": "REJECTED_RULES",
+   "why": [
+    "آزمایشگاه استراتژی: Lens setup روی این نماد منفی است (26× · -0.24R)",
+    "Time Machine: منفی (26× · -0.24R)"
+   ],
+   "warns": [],
+   "htf": "DOWN",
+   "quad": "Q3",
+   "lab": {
+    "n": 26,
+    "avg_r": -0.24,
+    "verdict": "NEGATIVE"
+   },
+   "ai": null,
+   "chase": 0,
+   "volF": {
+    "fc": 7.27,
+    "ratio": 1.07,
+    "hot": false
+   },
+   "flow": {
+    "funding": 0.0001,
+    "lsRatio": 2.48,
+    "oiChg1hPct": 1.62,
+    "taker1h": 0.502
+   },
+   "sizing": {
+    "acct": 100,
+    "riskPct": 2,
+    "riskUSD": 2,
+    "slPct": 3.43,
+    "notional": 58.38,
+    "lev": 2,
+    "margin": 29.19,
+    "liqPct": 49.5,
+    "qty": 20.6144
+   },
+   "setupValid": false,
+   "publishPolicy": "REJECTED",
+   "paperResult": "N_A"
+  },
   {
    "v": "sig/1",
    "id": "XAUUSDT|1H|LENS|SHORT|2026-12-07T01:00:00.000Z",
@@ -84262,77 +84304,10 @@
    "setupValid": true,
    "publishPolicy": "SHADOW",
    "paperResult": "N_A"
-  },
-  {
-   "v": "sig/1",
-   "id": "ALGOUSDT|4H|LENS|LONG|2026-12-04T08:00:00.000Z",
-   "ts": "2026-12-04T12:45:59.841Z",
-   "sym": "ALGOUSDT",
-   "cls": "crypto",
-   "tf": "4H",
-   "side": "LONG",
-   "strategy": "LENS",
-   "stratVer": "LENS@v137b",
-   "barClose": "2026-12-04T12:00:00.000Z",
-   "expiresAt": "2026-12-04T16:00:00.000Z",
-   "entry": 0.10302,
-   "entryZone": [
-    0.10100001,
-    0.10503999
-   ],
-   "stop": 0.09494004,
-   "t1": 0.11513994,
-   "t2": 0.12725988,
-   "rr": 3,
-   "invalidation": "close beyond stop 0.09494004",
-   "src": "okx",
-   "status": "ALERT_ONLY_SHADOW",
-   "why": [
-    "استراتژی LENS فقط سایه (بک‌تست: بدون لبه بعد از هزینه)"
-   ],
-   "warns": [
-    "رژیم Q4 (آشوب) — نیم‌سایز",
-    "نسبتاً کش‌شده (3.4×ATR)",
-    "آزمایشگاه استراتژی: Lens setup این‌جا ضعیف (26× · 0.01R)"
-   ],
-   "htf": "NEUTRAL",
-   "quad": "Q4",
-   "lab": {
-    "n": 26,
-    "avg_r": 0.01,
-    "verdict": "WEAK"
-   },
-   "ai": null,
-   "chase": 1,
-   "volF": {
-    "fc": 8.08,
-    "ratio": 1.83,
-    "hot": true
-   },
-   "flow": {
-    "funding": -0.000277,
-    "lsRatio": 2.12,
-    "oiChg1hPct": 4.81,
-    "taker1h": 0.552
-   },
-   "sizing": {
-    "acct": 100,
-    "riskPct": 0.49,
-    "riskUSD": 0.49,
-    "slPct": 7.84,
-    "notional": 6.25,
-    "lev": 1,
-    "margin": 6.25,
-    "liqPct": 99.5,
-    "qty": 60.6678
-   },
-   "setupValid": true,
-   "publishPolicy": "SHADOW",
-   "paperResult": "N_A"
   }
  ],
  "retry": {},
- "durationSec": 39,
+ "durationSec": 35,
  "dataSrc": "okx",
  "stats": {
   "all": {
@@ -84654,9 +84629,9 @@
    "UNIUSDT",
    "SUIUSDT",
    "XPLUSDT",
-   "ARBUSDT",
-   "AAVEUSDT",
    "LTCUSDT",
+   "AAVEUSDT",
+   "ARBUSDT",
    "LINKUSDT",
    "FILUSDT",
    "ADAUSDT",
@@ -84664,19 +84639,19 @@
    "WLFIUSDT",
    "INJUSDT",
    "MEMEUSDT",
-   "HBARUSDT",
    "RIVERUSDT",
+   "HBARUSDT",
    "OKBUSDT",
    "LITUSDT",
    "AVAXUSDT",
    "TAOUSDT",
    "OUSDT",
-   "APTUSDT",
    "XLMUSDT",
+   "APTUSDT",
    "TRXUSDT",
    "PONSUSDT",
-   "ZKUSDT",
    "SHIBUSDT",
+   "ZKUSDT",
    "ONDOUSDT",
    "VVVUSDT",
    "CRVUSDT",
@@ -84693,7 +84668,7 @@
    "WOOUSDT",
    "WIFUSDT",
    "ZROUSDT",
-   "GRAMUSDT",
+   "FARTCOINUSDT",
    "XAUUSDT",
    "XAGUSDT"
   ],
@@ -84701,7 +84676,7 @@
    "cryptoListed": 271,
    "stocksListed": 272,
    "cryptoTop": 60,
-   "minVolUSD": 5886928,
+   "minVolUSD": 5924227,
    "total": 62,
    "crypto": 60,
    "metal": 2,
@@ -84711,12 +84686,12 @@
   "scan": {
    "symbols": 62,
    "pairs": 186,
-   "candidates": 4,
-   "deep": 4,
+   "candidates": 1,
+   "deep": 1,
    "extended": 4,
    "byClass": {
-    "crypto": 3,
-    "metal": 1,
+    "crypto": 1,
+    "metal": 0,
     "forex": 0,
     "stock": 0
    }
@@ -84759,7 +84734,7 @@
    }
   },
   "judge": "roundtable:gemini-3.5-flash-lite",
-  "llmToday": 41,
+  "llmToday": 43,
   "keys": 3,
   "models": [
    "gemini-3.5-flash-lite",
@@ -84774,11 +84749,11 @@
   ],
   "slots": 13,
   "slotsExhausted": 0,
-  "active": "k2:gemini-3.5-flash-lite",
+  "active": "k1:gemini-3.5-flash-lite",
   "slotTable": [
    {
     "id": "k1:gemini-3.5-flash-lite",
-    "calls": 14,
+    "calls": 15,
     "errors": 0,
     "exhausted": false,
     "reason": null,
@@ -84796,7 +84771,7 @@
    },
    {
     "id": "k3:gemini-3.5-flash-lite",
-    "calls": 13,
+    "calls": 14,
     "errors": 0,
     "exhausted": false,
     "reason": null,
@@ -84896,9 +84871,9 @@
   ],
   "llmRaw": [],
   "llmBudget": {
-   "left": 166,
+   "left": 164,
    "tot": 207,
-   "frac": 0.8019323671497585
+   "frac": 0.7922705314009661
   },
   "requireAI": true,
   "paperTrade": true,
@@ -84921,7 +84896,7 @@
    "sideSizeMult": {},
    "q4Size": 0.5,
    "cooldownBars": 6,
-   "cooldownSkipped": 18817,
+   "cooldownSkipped": 18819,
    "aiTextStripped": 18
   }
  },
@@ -84929,17 +84904,17 @@
   "cryptoListed": 271,
   "stocksListed": 272,
   "cryptoTop": 60,
-  "minVolUSD": 5886928
+  "minVolUSD": 5924227
  },
  "scan": {
   "symbols": 62,
   "pairs": 186,
-  "candidates": 4,
-  "deep": 4,
+  "candidates": 1,
+  "deep": 1,
   "extended": 4,
   "byClass": {
-   "crypto": 3,
-   "metal": 1,
+   "crypto": 1,
+   "metal": 0,
    "forex": 0,
    "stock": 0
   }
@@ -84947,10 +84922,10 @@
  "llm": {
   "day": "2026-12-07",
   "v": 6,
-  "calls": 41,
+  "calls": 43,
   "slots": {
    "k1:gemini-3.5-flash-lite": {
-    "calls": 14,
+    "calls": 15,
     "exhausted": false,
     "errors": 0
    },
@@ -84960,7 +84935,7 @@
     "errors": 0
    },
    "k3:gemini-3.5-flash-lite": {
-    "calls": 13,
+    "calls": 14,
     "exhausted": false,
     "errors": 0
    },
@@ -85015,7 +84990,7 @@
     "errors": 0
    }
   },
-  "active": "k2:gemini-3.5-flash-lite"
+  "active": "k1:gemini-3.5-flash-lite"
  },
  "macroCache": {
   "crypto": {
@@ -85473,7 +85448,7 @@
     "maxDD": 0
    }
   },
-  "open": 109,
+  "open": 110,
   "dupSkipped": 891
  },
  "shadowDup": 891,
@@ -85535,7 +85510,7 @@
    },
    "note": "skill>0 = judge beats the base rate; well-calibrated when pred≈real per bucket"
   },
-  "asOf": "2026-12-07T02:01:26.960Z"
+  "asOf": "2026-12-07T02:16:03.951Z"
  },
  "shadowIndep": {
   "n": 600,
@@ -86227,7 +86202,7 @@
    "side": "SHORT"
   },
   "NEARUSDT|1H|LENS": {
-   "t": 1796461200000,
+   "t": 1796605200000,
    "side": "SHORT"
   },
   "NIGHTUSDT|1H|LENS": {
@@ -88039,7 +88014,7 @@
    "side": "SHORT"
   }
  },
- "cooldownSkipped": 18817,
+ "cooldownSkipped": 18819,
  "altExits": {
   "note": "paired shadow A/B of exit variants on the same trades (v111): BE after T1 / 3×ATR chandelier vs base — decision only after ≥100 pairs",
   "beAfterT1": {
@@ -88067,7 +88042,7 @@
  "cumR": 10.23,
  "cumUSD": 98.23,
  "filterReport": {
-  "generatedAt": "2026-12-07T02:01:26.960Z",
+  "generatedAt": "2026-12-07T02:16:03.952Z",
   "minClusters": 20,
   "week": {
    "AI judge (keep only agree)": {
@@ -89088,56 +89063,31 @@
   }
  },
  "funnel": {
-  "at": "2026-12-07T02:01:26.955Z",
+  "at": "2026-12-07T02:16:03.946Z",
   "pairs": 186,
   "dataOk": 186,
   "dataFail": 0,
   "noPacket": 0,
-  "rawNoms": 7,
+  "rawNoms": 6,
   "chaseShadow": 4,
-  "seenSkipped": 1,
+  "seenSkipped": 3,
   "cooldownSkipped": 2,
-  "candidates": 4,
-  "deepPicked": 3,
+  "candidates": 1,
+  "deepPicked": 1,
   "deepDataFail": 0,
-  "labRejected": 1,
+  "labRejected": 0,
   "rulesRejected": 1,
-  "htfRejected": 1,
-  "shadowOnly": 1,
+  "htfRejected": 0,
+  "shadowOnly": 0,
   "aiRejected": 0,
   "published": 0,
   "activeNotOpened": 0,
   "paperOpened": 0,
   "timeSkipped": 0,
   "retried": 0,
-  "shadowDeferred": 1
+  "shadowDeferred": 0
  },
  "funnelHistory": [
-  {
-   "at": "2026-12-06T14:45:51.011Z",
-   "pairs": 186,
-   "dataOk": 186,
-   "dataFail": 0,
-   "noPacket": 0,
-   "rawNoms": 105,
-   "chaseShadow": 91,
-   "seenSkipped": 54,
-   "cooldownSkipped": 49,
-   "candidates": 2,
-   "deepPicked": 2,
-   "deepDataFail": 0,
-   "labRejected": 0,
-   "rulesRejected": 0,
-   "htfRejected": 0,
-   "shadowOnly": 2,
-   "aiRejected": 0,
-   "published": 0,
-   "activeNotOpened": 0,
-   "paperOpened": 0,
-   "timeSkipped": 0,
-   "retried": 0,
-   "shadowDeferred": 0
-  },
   {
    "at": "2026-12-06T15:01:09.819Z",
    "pairs": 186,
@@ -90312,6 +90262,31 @@
    "timeSkipped": 0,
    "retried": 0,
    "shadowDeferred": 1
+  },
+  {
+   "at": "2026-12-07T02:16:03.946Z",
+   "pairs": 186,
+   "dataOk": 186,
+   "dataFail": 0,
+   "noPacket": 0,
+   "rawNoms": 6,
+   "chaseShadow": 4,
+   "seenSkipped": 3,
+   "cooldownSkipped": 2,
+   "candidates": 1,
+   "deepPicked": 1,
+   "deepDataFail": 0,
+   "labRejected": 0,
+   "rulesRejected": 1,
+   "htfRejected": 0,
+   "shadowOnly": 0,
+   "aiRejected": 0,
+   "published": 0,
+   "activeNotOpened": 0,
+   "paperOpened": 0,
+   "timeSkipped": 0,
+   "retried": 0,
+   "shadowDeferred": 0
   }
  ],
  "coverage": {
@@ -90358,1083 +90333,1083 @@
  "allCryptos": [
   {
    "sym": "BTCUSDT",
-   "usd": 9806582205
+   "usd": 10009288722
   },
   {
    "sym": "ETHUSDT",
-   "usd": 6838063770
+   "usd": 6919555650
   },
   {
    "sym": "ZECUSDT",
-   "usd": 1298677228
+   "usd": 1309381479
   },
   {
    "sym": "SOLUSDT",
-   "usd": 960681226
+   "usd": 960152539
   },
   {
    "sym": "STRKUSDT",
-   "usd": 806451210
+   "usd": 766525953
   },
   {
    "sym": "DOGEUSDT",
-   "usd": 289204727
+   "usd": 292514118
   },
   {
    "sym": "XRPUSDT",
-   "usd": 229967673
+   "usd": 233421798
   },
   {
    "sym": "PEPEUSDT",
-   "usd": 226424725
+   "usd": 229412631
   },
   {
    "sym": "HYPEUSDT",
-   "usd": 181092067
+   "usd": 185967760
   },
   {
    "sym": "NEARUSDT",
-   "usd": 89386983
+   "usd": 90206207
   },
   {
    "sym": "BCHUSDT",
-   "usd": 73299460
+   "usd": 74332896
   },
   {
    "sym": "BTWUSDT",
-   "usd": 72748101
+   "usd": 72064592
   },
   {
    "sym": "TRUMPUSDT",
-   "usd": 65327733
+   "usd": 65358623
   },
   {
    "sym": "ALGOUSDT",
-   "usd": 50247505
+   "usd": 50684305
   },
   {
    "sym": "BNBUSDT",
-   "usd": 49160573
+   "usd": 49143525
   },
   {
    "sym": "WLDUSDT",
-   "usd": 41567314
+   "usd": 42254870
   },
   {
    "sym": "PUMPUSDT",
-   "usd": 40938416
+   "usd": 41581859
   },
   {
    "sym": "UNIUSDT",
-   "usd": 40353182
+   "usd": 40775295
   },
   {
    "sym": "SUIUSDT",
-   "usd": 38178224
+   "usd": 38414907
   },
   {
    "sym": "XPLUSDT",
-   "usd": 34239385
-  },
-  {
-   "sym": "ARBUSDT",
-   "usd": 32104851
-  },
-  {
-   "sym": "AAVEUSDT",
-   "usd": 31719359
+   "usd": 34879699
   },
   {
    "sym": "LTCUSDT",
-   "usd": 31651528
+   "usd": 32175658
+  },
+  {
+   "sym": "AAVEUSDT",
+   "usd": 32088156
+  },
+  {
+   "sym": "ARBUSDT",
+   "usd": 31988595
   },
   {
    "sym": "LINKUSDT",
-   "usd": 28818705
+   "usd": 29274062
   },
   {
    "sym": "FILUSDT",
-   "usd": 28221195
+   "usd": 28910141
   },
   {
    "sym": "ADAUSDT",
-   "usd": 28160814
+   "usd": 28587715
   },
   {
    "sym": "ENAUSDT",
-   "usd": 27661035
+   "usd": 27662190
   },
   {
    "sym": "WLFIUSDT",
-   "usd": 23224619
+   "usd": 23335721
   },
   {
    "sym": "INJUSDT",
-   "usd": 21786986
+   "usd": 21874436
   },
   {
    "sym": "MEMEUSDT",
-   "usd": 20960067
-  },
-  {
-   "sym": "HBARUSDT",
-   "usd": 20646799
+   "usd": 21169745
   },
   {
    "sym": "RIVERUSDT",
-   "usd": 20263244
+   "usd": 20884446
+  },
+  {
+   "sym": "HBARUSDT",
+   "usd": 20331542
   },
   {
    "sym": "OKBUSDT",
-   "usd": 17819269
+   "usd": 18272543
   },
   {
    "sym": "LITUSDT",
-   "usd": 17222039
+   "usd": 17358187
   },
   {
    "sym": "AVAXUSDT",
-   "usd": 16486729
+   "usd": 16648751
   },
   {
    "sym": "TAOUSDT",
-   "usd": 16440889
+   "usd": 16497548
   },
   {
    "sym": "OUSDT",
-   "usd": 15442578
-  },
-  {
-   "sym": "APTUSDT",
-   "usd": 14394090
+   "usd": 15256595
   },
   {
    "sym": "XLMUSDT",
-   "usd": 14279128
+   "usd": 14349028
+  },
+  {
+   "sym": "APTUSDT",
+   "usd": 13420202
   },
   {
    "sym": "TRXUSDT",
-   "usd": 12458408
+   "usd": 12487063
   },
   {
    "sym": "PONSUSDT",
-   "usd": 10692148
-  },
-  {
-   "sym": "ZKUSDT",
-   "usd": 10390788
+   "usd": 10647454
   },
   {
    "sym": "SHIBUSDT",
-   "usd": 9980721
+   "usd": 10117602
+  },
+  {
+   "sym": "ZKUSDT",
+   "usd": 9763638
   },
   {
    "sym": "ONDOUSDT",
-   "usd": 9492841
+   "usd": 9586530
   },
   {
    "sym": "VVVUSDT",
-   "usd": 9400069
+   "usd": 9434483
   },
   {
    "sym": "CRVUSDT",
-   "usd": 8895216
+   "usd": 9062677
   },
   {
    "sym": "JCTUSDT",
-   "usd": 8464494
+   "usd": 8657258
   },
   {
    "sym": "OPUSDT",
-   "usd": 8194583
+   "usd": 8254616
   },
   {
    "sym": "ARXUSDT",
-   "usd": 8119706
+   "usd": 8048526
   },
   {
    "sym": "DOTUSDT",
-   "usd": 7355483
+   "usd": 7446739
   },
   {
    "sym": "RAYUSDT",
-   "usd": 6899281
+   "usd": 6943843
   },
   {
    "sym": "RAVEUSDT",
-   "usd": 6780706
+   "usd": 6866387
   },
   {
    "sym": "METUSDT",
-   "usd": 6675176
+   "usd": 6757919
   },
   {
    "sym": "ETCUSDT",
-   "usd": 6662263
+   "usd": 6724281
   },
   {
    "sym": "PENGUUSDT",
-   "usd": 6583091
+   "usd": 6702660
   },
   {
    "sym": "JUPUSDT",
-   "usd": 6414179
+   "usd": 6434834
   },
   {
    "sym": "WOOUSDT",
-   "usd": 6315418
+   "usd": 6374302
   },
   {
    "sym": "WIFUSDT",
-   "usd": 6274471
+   "usd": 6284033
   },
   {
    "sym": "ZROUSDT",
-   "usd": 5935004
-  },
-  {
-   "sym": "GRAMUSDT",
-   "usd": 5886928
+   "usd": 6013788
   },
   {
    "sym": "FARTCOINUSDT",
-   "usd": 5864676
+   "usd": 5924227
   },
   {
-   "sym": "ACTUSDT",
-   "usd": 5098759
-  },
-  {
-   "sym": "LABUSDT",
-   "usd": 5090149
+   "sym": "GRAMUSDT",
+   "usd": 5771342
   },
   {
    "sym": "MUBARAKUSDT",
-   "usd": 5021587
+   "usd": 5746376
+  },
+  {
+   "sym": "LABUSDT",
+   "usd": 5525658
+  },
+  {
+   "sym": "ACTUSDT",
+   "usd": 5089261
   },
   {
    "sym": "ICPUSDT",
-   "usd": 4985866
+   "usd": 5010360
   },
   {
    "sym": "COMPUSDT",
-   "usd": 4868150
+   "usd": 4858248
   },
   {
    "sym": "ASTERUSDT",
-   "usd": 4820014
-  },
-  {
-   "sym": "APEUSDT",
-   "usd": 4595759
-  },
-  {
-   "sym": "TIAUSDT",
-   "usd": 4533168
-  },
-  {
-   "sym": "MMTUSDT",
-   "usd": 4512918
+   "usd": 4812866
   },
   {
    "sym": "MAGICUSDT",
-   "usd": 4451470
+   "usd": 4609402
+  },
+  {
+   "sym": "TIAUSDT",
+   "usd": 4600655
+  },
+  {
+   "sym": "MMTUSDT",
+   "usd": 4559779
+  },
+  {
+   "sym": "APEUSDT",
+   "usd": 4393573
   },
   {
    "sym": "ETHFIUSDT",
-   "usd": 3949087
+   "usd": 4065505
   },
   {
    "sym": "MERLUSDT",
-   "usd": 3930904
-  },
-  {
-   "sym": "XDPUSDT",
-   "usd": 3772332
+   "usd": 3950477
   },
   {
    "sym": "NIGHTUSDT",
-   "usd": 3745116
+   "usd": 3775573
   },
   {
    "sym": "DATAUSDT",
-   "usd": 3697431
+   "usd": 3772121
+  },
+  {
+   "sym": "XDPUSDT",
+   "usd": 3748367
   },
   {
    "sym": "UPUSDT",
-   "usd": 3596918
+   "usd": 3691604
   },
   {
    "sym": "DASHUSDT",
-   "usd": 3521929
+   "usd": 3565416
   },
   {
    "sym": "BOMEUSDT",
-   "usd": 3519579
+   "usd": 3548043
   },
   {
    "sym": "MONUSDT",
-   "usd": 3477404
+   "usd": 3439363
   },
   {
    "sym": "ALLOUSDT",
-   "usd": 3358854
-  },
-  {
-   "sym": "HUSDT",
-   "usd": 3201711
+   "usd": 3393694
   },
   {
    "sym": "ORDIUSDT",
-   "usd": 3165482
+   "usd": 3255644
+  },
+  {
+   "sym": "HUSDT",
+   "usd": 3161596
   },
   {
    "sym": "DGAIUSDT",
-   "usd": 3111314
+   "usd": 3120952
   },
   {
    "sym": "GRASSUSDT",
-   "usd": 2861003
+   "usd": 2896044
   },
   {
    "sym": "NESUSDT",
-   "usd": 2642941
+   "usd": 2673809
   },
   {
    "sym": "KAITOUSDT",
-   "usd": 2556896
+   "usd": 2549209
   },
   {
    "sym": "JTOUSDT",
-   "usd": 2378871
+   "usd": 2414318
   },
   {
    "sym": "PNUTUSDT",
-   "usd": 2351563
+   "usd": 2392983
   },
   {
    "sym": "INITUSDT",
-   "usd": 2269707
+   "usd": 2283028
   },
   {
    "sym": "LDOUSDT",
-   "usd": 2226570
-  },
-  {
-   "sym": "MORPHOUSDT",
-   "usd": 2212998
-  },
-  {
-   "sym": "BIGTIMEUSDT",
-   "usd": 2204498
-  },
-  {
-   "sym": "PIUSDT",
-   "usd": 2202285
-  },
-  {
-   "sym": "BERAUSDT",
-   "usd": 2198811
-  },
-  {
-   "sym": "ATOMUSDT",
-   "usd": 2128546
-  },
-  {
-   "sym": "ZETAUSDT",
-   "usd": 2110871
+   "usd": 2233447
   },
   {
    "sym": "ONEUSDT",
-   "usd": 2105596
+   "usd": 2229204
+  },
+  {
+   "sym": "PIUSDT",
+   "usd": 2224530
+  },
+  {
+   "sym": "BERAUSDT",
+   "usd": 2219596
+  },
+  {
+   "sym": "MORPHOUSDT",
+   "usd": 2211662
+  },
+  {
+   "sym": "ZETAUSDT",
+   "usd": 2189314
+  },
+  {
+   "sym": "BIGTIMEUSDT",
+   "usd": 2158860
+  },
+  {
+   "sym": "ATOMUSDT",
+   "usd": 2143346
   },
   {
    "sym": "AEONUSDT",
-   "usd": 2072862
+   "usd": 2104941
   },
   {
    "sym": "FETUSDT",
-   "usd": 2062900
+   "usd": 2047937
   },
   {
    "sym": "CFXUSDT",
-   "usd": 2021579
+   "usd": 2030894
   },
   {
    "sym": "OLUSDT",
-   "usd": 1974311
-  },
-  {
-   "sym": "VIRTUALUSDT",
-   "usd": 1874142
-  },
-  {
-   "sym": "ZAMAUSDT",
-   "usd": 1871398
+   "usd": 1955818
   },
   {
    "sym": "IRYSUSDT",
-   "usd": 1861109
+   "usd": 1894804
   },
   {
    "sym": "PEOPLEUSDT",
-   "usd": 1826086
+   "usd": 1869877
   },
   {
-   "sym": "SEIUSDT",
-   "usd": 1824075
+   "sym": "VIRTUALUSDT",
+   "usd": 1863368
   },
   {
    "sym": "CTUSDT",
-   "usd": 1812008
+   "usd": 1836230
+  },
+  {
+   "sym": "ZAMAUSDT",
+   "usd": 1827843
+  },
+  {
+   "sym": "SEIUSDT",
+   "usd": 1822508
   },
   {
    "sym": "BONKUSDT",
-   "usd": 1806599
+   "usd": 1818178
   },
   {
    "sym": "RENDERUSDT",
-   "usd": 1734569
-  },
-  {
-   "sym": "PYTHUSDT",
-   "usd": 1716474
-  },
-  {
-   "sym": "SANDUSDT",
-   "usd": 1699526
+   "usd": 1765026
   },
   {
    "sym": "STXUSDT",
-   "usd": 1697687
+   "usd": 1727668
+  },
+  {
+   "sym": "PYTHUSDT",
+   "usd": 1719716
   },
   {
    "sym": "POLUSDT",
-   "usd": 1690110
+   "usd": 1707371
+  },
+  {
+   "sym": "SANDUSDT",
+   "usd": 1705829
   },
   {
    "sym": "AEROUSDT",
-   "usd": 1688945
+   "usd": 1691820
   },
   {
    "sym": "SPACEUSDT",
-   "usd": 1683116
-  },
-  {
-   "sym": "APRUSDT",
-   "usd": 1570141
+   "usd": 1666651
   },
   {
    "sym": "CHIPUSDT",
-   "usd": 1568914
+   "usd": 1579866
+  },
+  {
+   "sym": "APRUSDT",
+   "usd": 1577444
   },
   {
    "sym": "GALAUSDT",
-   "usd": 1559361
+   "usd": 1559985
   },
   {
    "sym": "BASEDUSDT",
-   "usd": 1505646
+   "usd": 1530672
   },
   {
    "sym": "TRBUSDT",
-   "usd": 1496285
+   "usd": 1499109
   },
   {
    "sym": "TRIAUSDT",
-   "usd": 1441337
+   "usd": 1457788
   },
   {
    "sym": "SKYUSDT",
-   "usd": 1333862
+   "usd": 1335337
   },
   {
    "sym": "CHZUSDT",
-   "usd": 1302787
-  },
-  {
-   "sym": "IOTAUSDT",
-   "usd": 1295382
+   "usd": 1308259
   },
   {
    "sym": "CCUSDT",
-   "usd": 1272913
+   "usd": 1272291
   },
   {
    "sym": "DNAUSDT",
-   "usd": 1262885
+   "usd": 1268272
   },
   {
    "sym": "WUSDT",
-   "usd": 1248455
+   "usd": 1266468
   },
   {
    "sym": "SENTUSDT",
-   "usd": 1241296
+   "usd": 1258516
   },
   {
    "sym": "BATUSDT",
-   "usd": 1239155
+   "usd": 1244243
   },
   {
    "sym": "VANAUSDT",
-   "usd": 1236021
+   "usd": 1232749
   },
   {
-   "sym": "LINEAUSDT",
-   "usd": 1209049
+   "sym": "IOTAUSDT",
+   "usd": 1226966
   },
   {
    "sym": "ENSUSDT",
-   "usd": 1206990
+   "usd": 1200869
+  },
+  {
+   "sym": "LINEAUSDT",
+   "usd": 1186870
   },
   {
    "sym": "ARUSDT",
-   "usd": 1164441
+   "usd": 1172388
   },
   {
    "sym": "YBUSDT",
-   "usd": 1153716
-  },
-  {
-   "sym": "SOONUSDT",
-   "usd": 1088516
+   "usd": 1126307
   },
   {
    "sym": "CNPYUSDT",
-   "usd": 1062137
+   "usd": 1117353
   },
   {
    "sym": "BLURUSDT",
-   "usd": 1052661
+   "usd": 1096635
   },
   {
-   "sym": "EIGENUSDT",
-   "usd": 1046574
+   "sym": "SOONUSDT",
+   "usd": 1054833
   },
   {
    "sym": "YGGUSDT",
-   "usd": 1044406
+   "usd": 1045652
   },
   {
    "sym": "SPKUSDT",
-   "usd": 1001609
+   "usd": 1014450
+  },
+  {
+   "sym": "EIGENUSDT",
+   "usd": 1010796
   },
   {
    "sym": "PENDLEUSDT",
-   "usd": 1000836
-  },
-  {
-   "sym": "SAHARAUSDT",
-   "usd": 987430
-  },
-  {
-   "sym": "GRVTUSDT",
-   "usd": 981122
-  },
-  {
-   "sym": "EDGEUSDT",
-   "usd": 965298
-  },
-  {
-   "sym": "RESOLVUSDT",
-   "usd": 955277
+   "usd": 1007528
   },
   {
    "sym": "MOODENGUSDT",
-   "usd": 954507
+   "usd": 988152
+  },
+  {
+   "sym": "EDGEUSDT",
+   "usd": 985927
+  },
+  {
+   "sym": "GRVTUSDT",
+   "usd": 985057
   },
   {
    "sym": "BARDUSDT",
-   "usd": 952724
+   "usd": 955890
+  },
+  {
+   "sym": "SAHARAUSDT",
+   "usd": 954531
+  },
+  {
+   "sym": "RESOLVUSDT",
+   "usd": 951427
   },
   {
    "sym": "COREUSDT",
-   "usd": 930794
-  },
-  {
-   "sym": "HUMAUSDT",
-   "usd": 914618
-  },
-  {
-   "sym": "REUSDT",
-   "usd": 909789
-  },
-  {
-   "sym": "IMXUSDT",
-   "usd": 909664
+   "usd": 942166
   },
   {
    "sym": "STABLEUSDT",
-   "usd": 897454
+   "usd": 941592
+  },
+  {
+   "sym": "HUMAUSDT",
+   "usd": 928863
+  },
+  {
+   "sym": "REUSDT",
+   "usd": 922707
+  },
+  {
+   "sym": "IMXUSDT",
+   "usd": 909661
   },
   {
    "sym": "OPNUSDT",
-   "usd": 887830
-  },
-  {
-   "sym": "SUSDT",
-   "usd": 881926
-  },
-  {
-   "sym": "DYDXUSDT",
-   "usd": 881292
+   "usd": 897297
   },
   {
    "sym": "KATUSDT",
-   "usd": 877829
+   "usd": 887067
+  },
+  {
+   "sym": "SUSDT",
+   "usd": 886309
   },
   {
    "sym": "IOSTUSDT",
-   "usd": 877481
-  },
-  {
-   "sym": "PARTIUSDT",
-   "usd": 859484
-  },
-  {
-   "sym": "ZENUSDT",
-   "usd": 859096
-  },
-  {
-   "sym": "LPTUSDT",
-   "usd": 843870
+   "usd": 884225
   },
   {
    "sym": "DOODUSDT",
-   "usd": 831491
+   "usd": 878678
   },
   {
-   "sym": "OFCUSDT",
-   "usd": 831042
+   "sym": "PARTIUSDT",
+   "usd": 867549
   },
   {
-   "sym": "AIXBTUSDT",
-   "usd": 830956
+   "sym": "ZENUSDT",
+   "usd": 864326
   },
   {
-   "sym": "SUSHIUSDT",
-   "usd": 826393
+   "sym": "DYDXUSDT",
+   "usd": 858894
+  },
+  {
+   "sym": "LPTUSDT",
+   "usd": 849266
   },
   {
    "sym": "LIGHTUSDT",
-   "usd": 824352
-  },
-  {
-   "sym": "SLXUSDT",
-   "usd": 812902
+   "usd": 845584
   },
   {
    "sym": "BILLUSDT",
-   "usd": 810391
+   "usd": 838757
+  },
+  {
+   "sym": "OFCUSDT",
+   "usd": 835349
+  },
+  {
+   "sym": "SUSHIUSDT",
+   "usd": 833208
+  },
+  {
+   "sym": "SLXUSDT",
+   "usd": 831269
+  },
+  {
+   "sym": "AIXBTUSDT",
+   "usd": 828604
   },
   {
    "sym": "WALUSDT",
-   "usd": 797017
+   "usd": 804562
   },
   {
    "sym": "HOMEUSDT",
-   "usd": 781164
+   "usd": 786855
   },
   {
    "sym": "AXSUSDT",
-   "usd": 762679
+   "usd": 766260
   },
   {
    "sym": "MINAUSDT",
-   "usd": 752801
+   "usd": 755740
   },
   {
    "sym": "AEVOUSDT",
-   "usd": 738266
+   "usd": 750139
   },
   {
    "sym": "SSVUSDT",
-   "usd": 724283
-  },
-  {
-   "sym": "BABYUSDT",
-   "usd": 718649
+   "usd": 733244
   },
   {
    "sym": "SYRUPUSDT",
-   "usd": 714419
+   "usd": 732149
+  },
+  {
+   "sym": "BABYUSDT",
+   "usd": 720738
   },
   {
    "sym": "ZILUSDT",
-   "usd": 697772
+   "usd": 699930
   },
   {
    "sym": "API3USDT",
-   "usd": 695063
+   "usd": 697203
   },
   {
    "sym": "CROUSDT",
-   "usd": 692331
+   "usd": 691534
   },
   {
    "sym": "AXISUSDT",
-   "usd": 658124
+   "usd": 661862
   },
   {
    "sym": "FLOKIUSDT",
-   "usd": 642806
+   "usd": 652477
   },
   {
    "sym": "ENSOUSDT",
-   "usd": 632642
-  },
-  {
-   "sym": "MASKUSDT",
-   "usd": 625063
+   "usd": 642370
   },
   {
    "sym": "QNTUSDT",
-   "usd": 617900
+   "usd": 638065
+  },
+  {
+   "sym": "MASKUSDT",
+   "usd": 633180
   },
   {
    "sym": "ROBOUSDT",
-   "usd": 612353
+   "usd": 619689
   },
   {
    "sym": "MEGAUSDT",
-   "usd": 579373
-  },
-  {
-   "sym": "SATSUSDT",
-   "usd": 574966
+   "usd": 586944
   },
   {
    "sym": "SNXUSDT",
-   "usd": 572554
+   "usd": 580821
+  },
+  {
+   "sym": "SATSUSDT",
+   "usd": 577666
   },
   {
    "sym": "GMXUSDT",
-   "usd": 570080
-  },
-  {
-   "sym": "MEWUSDT",
-   "usd": 567963
-  },
-  {
-   "sym": "AUCTIONUSDT",
-   "usd": 563843
+   "usd": 572853
   },
   {
    "sym": "HMSTRUSDT",
-   "usd": 560848
+   "usd": 569701
   },
   {
-   "sym": "BLENDUSDT",
-   "usd": 556433
-  },
-  {
-   "sym": "FOGOUSDT",
-   "usd": 554687
+   "sym": "MEWUSDT",
+   "usd": 567022
   },
   {
    "sym": "BICOUSDT",
-   "usd": 546557
+   "usd": 565097
+  },
+  {
+   "sym": "BLENDUSDT",
+   "usd": 564420
   },
   {
    "sym": "PLUMEUSDT",
-   "usd": 545229
+   "usd": 555535
+  },
+  {
+   "sym": "FOGOUSDT",
+   "usd": 555064
   },
   {
    "sym": "ZBTUSDT",
-   "usd": 542964
+   "usd": 543447
   },
   {
    "sym": "KITEUSDT",
-   "usd": 517595
-  },
-  {
-   "sym": "AIUSDT",
-   "usd": 510301
+   "usd": 533154
   },
   {
    "sym": "CPUSDT",
-   "usd": 502741
+   "usd": 513365
+  },
+  {
+   "sym": "AIUSDT",
+   "usd": 507149
+  },
+  {
+   "sym": "AUCTIONUSDT",
+   "usd": 484581
   },
   {
    "sym": "ZORAUSDT",
-   "usd": 463578
+   "usd": 468324
   },
   {
    "sym": "NEIROUSDT",
-   "usd": 448573
+   "usd": 451953
   },
   {
    "sym": "MEUSDT",
-   "usd": 429577
+   "usd": 439678
   },
   {
    "sym": "AGLDUSDT",
-   "usd": 427889
+   "usd": 437453
   },
   {
    "sym": "MOVEUSDT",
-   "usd": 406624
+   "usd": 418133
   },
   {
    "sym": "YFIUSDT",
-   "usd": 398136
+   "usd": 400322
   },
   {
    "sym": "PROSUSDT",
-   "usd": 390922
+   "usd": 390831
   },
   {
    "sym": "DOSUSDT",
-   "usd": 389272
+   "usd": 385978
   },
   {
    "sym": "GPSUSDT",
-   "usd": 379753
-  },
-  {
-   "sym": "FLOWUSDT",
-   "usd": 373881
-  },
-  {
-   "sym": "BIOUSDT",
-   "usd": 369753
+   "usd": 383269
   },
   {
    "sym": "THETAUSDT",
-   "usd": 357155
+   "usd": 378563
+  },
+  {
+   "sym": "FLOWUSDT",
+   "usd": 374781
+  },
+  {
+   "sym": "BIOUSDT",
+   "usd": 371995
   },
   {
    "sym": "BREVUSDT",
-   "usd": 350930
-  },
-  {
-   "sym": "RLSUSDT",
-   "usd": 349019
-  },
-  {
-   "sym": "AUSDT",
-   "usd": 341142
-  },
-  {
-   "sym": "NOTUSDT",
-   "usd": 338979
-  },
-  {
-   "sym": "MANAUSDT",
-   "usd": 337289
-  },
-  {
-   "sym": "GASUSDT",
-   "usd": 334538
+   "usd": 355287
   },
   {
    "sym": "ORDERUSDT",
-   "usd": 333728
+   "usd": 353927
   },
   {
-   "sym": "RSRUSDT",
-   "usd": 333266
+   "sym": "NOTUSDT",
+   "usd": 344777
   },
   {
-   "sym": "KSMUSDT",
-   "usd": 330757
+   "sym": "AUSDT",
+   "usd": 343856
+  },
+  {
+   "sym": "MANAUSDT",
+   "usd": 343595
+  },
+  {
+   "sym": "GASUSDT",
+   "usd": 343129
+  },
+  {
+   "sym": "RLSUSDT",
+   "usd": 341773
   },
   {
    "sym": "BSBUSDT",
-   "usd": 329767
+   "usd": 338963
   },
   {
-   "sym": "KMNOUSDT",
-   "usd": 300919
+   "sym": "RSRUSDT",
+   "usd": 337592
+  },
+  {
+   "sym": "KSMUSDT",
+   "usd": 332310
   },
   {
    "sym": "GMTUSDT",
-   "usd": 299697
+   "usd": 323505
+  },
+  {
+   "sym": "KMNOUSDT",
+   "usd": 302690
   },
   {
    "sym": "QTUMUSDT",
-   "usd": 298855
-  },
-  {
-   "sym": "0GUSDT",
-   "usd": 291472
+   "usd": 301506
   },
   {
    "sym": "ATHUSDT",
-   "usd": 288482
+   "usd": 300486
+  },
+  {
+   "sym": "0GUSDT",
+   "usd": 300012
   },
   {
    "sym": "ONTUSDT",
-   "usd": 288280
+   "usd": 291624
   },
   {
    "sym": "ANIMEUSDT",
-   "usd": 280171
+   "usd": 277603
   },
   {
    "sym": "FLOCKUSDT",
-   "usd": 271616
-  },
-  {
-   "sym": "CELOUSDT",
-   "usd": 263143
+   "usd": 274169
   },
   {
    "sym": "LAUSDT",
-   "usd": 261406
+   "usd": 264175
+  },
+  {
+   "sym": "CELOUSDT",
+   "usd": 263822
   },
   {
    "sym": "2ZUSDT",
-   "usd": 253821
+   "usd": 259381
   },
   {
    "sym": "NMRUSDT",
-   "usd": 244436
-  },
-  {
-   "sym": "GRTUSDT",
-   "usd": 229428
-  },
-  {
-   "sym": "LUNAUSDT",
-   "usd": 228792
+   "usd": 249473
   },
   {
    "sym": "TURBOUSDT",
-   "usd": 226950
+   "usd": 233001
+  },
+  {
+   "sym": "LUNAUSDT",
+   "usd": 231688
+  },
+  {
+   "sym": "GRTUSDT",
+   "usd": 230400
   },
   {
    "sym": "EGLDUSDT",
-   "usd": 226661
+   "usd": 229554
   },
   {
    "sym": "PROVEUSDT",
-   "usd": 221307
+   "usd": 223292
   },
   {
    "sym": "BBUSDT",
-   "usd": 213260
+   "usd": 216146
   },
   {
    "sym": "AVNTUSDT",
-   "usd": 210518
-  },
-  {
-   "sym": "GLMUSDT",
-   "usd": 201842
-  },
-  {
-   "sym": "COAIUSDT",
-   "usd": 199594
+   "usd": 213617
   },
   {
    "sym": "WCTUSDT",
-   "usd": 199518
+   "usd": 211848
   },
   {
    "sym": "SHELLUSDT",
-   "usd": 197163
+   "usd": 205521
+  },
+  {
+   "sym": "GLMUSDT",
+   "usd": 205113
+  },
+  {
+   "sym": "COAIUSDT",
+   "usd": 200895
   },
   {
    "sym": "1INCHUSDT",
-   "usd": 193725
+   "usd": 195830
   },
   {
    "sym": "NEOUSDT",
-   "usd": 179622
+   "usd": 180846
   },
   {
    "sym": "ZRXUSDT",
-   "usd": 174538
+   "usd": 175033
   },
   {
    "sym": "METISUSDT",
-   "usd": 167054
+   "usd": 167020
   },
   {
    "sym": "CVXUSDT",
-   "usd": 157323
-  },
-  {
-   "sym": "EDENUSDT",
-   "usd": 155763
+   "usd": 155895
   },
   {
    "sym": "ETHWUSDT",
-   "usd": 154489
+   "usd": 155746
   },
   {
    "sym": "XTZUSDT",
-   "usd": 153251
+   "usd": 154663
+  },
+  {
+   "sym": "EDENUSDT",
+   "usd": 147361
   },
   {
    "sym": "RECALLUSDT",
-   "usd": 142687
+   "usd": 135685
   },
   {
    "sym": "ARKMUSDT",
-   "usd": 133372
+   "usd": 134823
   },
   {
    "sym": "FUSDT",
-   "usd": 112998
+   "usd": 114190
   },
   {
    "sym": "LAYERUSDT",
-   "usd": 111806
+   "usd": 113455
   },
   {
    "sym": "BANDUSDT",
-   "usd": 107941
+   "usd": 109700
   },
   {
    "sym": "TRUSTUSDT",
-   "usd": 106397
+   "usd": 107548
   },
   {
    "sym": "KIIUSDT",
-   "usd": 106183
+   "usd": 106598
   },
   {
    "sym": "ENJUSDT",
-   "usd": 93049
+   "usd": 94121
   },
   {
    "sym": "UMAUSDT",
-   "usd": 87563
+   "usd": 88705
   },
   {
    "sym": "SIGNUSDT",
-   "usd": 81399
-  },
-  {
-   "sym": "KGENUSDT",
-   "usd": 77278
+   "usd": 85803
   },
   {
    "sym": "LQTYUSDT",
-   "usd": 76020
+   "usd": 83280
+  },
+  {
+   "sym": "KGENUSDT",
+   "usd": 78496
   },
   {
    "sym": "ACHUSDT",
-   "usd": 71805
+   "usd": 72801
   },
   {
    "sym": "WETUSDT",
-   "usd": 69385
+   "usd": 71023
   },
   {
    "sym": "SAPIENUSDT",
-   "usd": 48363
+   "usd": 48978
   },
   {
    "sym": "USDCUSDT",
-   "usd": 25330
+   "usd": 26311
   },
   {
    "sym": "ACNUSDT",
-   "usd": 7693
+   "usd": 7839
   },
   {
    "sym": "TEST002USDT",
@@ -92562,7 +92537,7 @@
    }
   ],
   "lastRun": {
-   "at": "2026-12-07T02:01:19.869Z",
+   "at": "2026-12-07T02:15:57.167Z",
    "status": "ok",
    "checked": 2,
    "hits": 0,
@@ -92610,7 +92585,7 @@
   "note": "time-of-day is a variable: if one session chops while the others trend, drop the session for a review period instead of changing the model"
  },
  "calibration": {
-  "n": 625,
+  "n": 624,
   "minN": 60,
   "bins": [
    {
@@ -92647,11 +92622,11 @@
     "bin": "80-89",
     "lo": 80,
     "hi": 90,
-    "n": 168,
+    "n": 167,
     "predicted": 83,
     "hit": 44,
     "gap": -39,
-    "avgR": 0.11
+    "avgR": 0.12
    },
    {
     "bin": "90+",
@@ -92665,11 +92640,11 @@
    }
   ],
   "aiConfidence": {
-   "n": 129,
-   "brier": 0.281,
+   "n": 128,
+   "brier": 0.28,
    "brierBase": 0.245,
-   "skill": -0.15,
-   "meanConf": 51,
+   "skill": -0.14,
+   "meanConf": 50,
    "hitRate": 43,
    "verdict": "AI confidence carries no information"
   },
@@ -92759,14 +92734,14 @@
     "status": "COLLECTING (2/30)"
    },
    "LENS|1H": {
-    "n": 324,
+    "n": 323,
     "rollAvg": 0.088,
     "rollPF": 1.19,
-    "threshold": -0.575,
+    "threshold": -0.571,
     "base": {
-     "mean": -0.079,
-     "sd": 1.357,
-     "src": "own history n=294"
+     "mean": -0.075,
+     "sd": 1.358,
+     "src": "own history n=293"
     },
     "status": "PAUSED since 2026-12-01"
    },
