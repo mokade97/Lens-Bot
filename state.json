@@ -1087,6 +1087,168 @@
  ],
  "alerts": [
   {
+   "ts": "2026-12-09T12:01:09.015Z",
+   "barTime": "2026-12-09T08:00:00.000Z",
+   "sym": "ARBUSDT",
+   "cls": "crypto",
+   "tf": "4H",
+   "side": "SHORT",
+   "score": 76,
+   "strategy": "ICHI",
+   "of": null,
+   "fs": {
+    "src": "okx-rest",
+    "at": "2026-12-09T12:01:09.015Z",
+    "funding": -0.000205,
+    "oiUsd": 8258041,
+    "lsRatio": 1.41,
+    "taker1h": 0.405,
+    "oiChg1hPct": 0.01,
+    "fundAligned": false,
+    "crowdAligned": true,
+    "oiRising": false,
+    "takerAligned": true,
+    "ms": 140
+   },
+   "lab": {
+    "best": {
+     "id": "VAB",
+     "name": "Value-area acceptance breakout (volume profile, 4H)",
+     "avg_r": 1.08,
+     "n": 8,
+     "verdict": "EDGE_UNCONFIRMED"
+    },
+    "mine": {
+     "n": 5,
+     "avg_r": -0.42,
+     "verdict": "INSUFFICIENT"
+    }
+   },
+   "quad": "Q3",
+   "regime": "RANGE",
+   "htf": "DOWN",
+   "adx": 22,
+   "setupScore": 4,
+   "event": "SHORT_SETUP",
+   "sweep": null,
+   "entry": 0.09989,
+   "stop": 0.10581055,
+   "t1": 0.09100918,
+   "t2": 0.08212836,
+   "rr": 3,
+   "fails": [],
+   "warns": [
+    "Time Machine (رکورد ستاپ LENS همین نماد): منفی (30× · -0.49R)"
+   ],
+   "tm": {
+    "n": 30,
+    "win": 23,
+    "avg": -0.49,
+    "pf": 0.4
+   },
+   "src": "okx",
+   "volF": {
+    "rvD": 4.01,
+    "rvW": 7.07,
+    "rvM": 6.51,
+    "fc": 5.84,
+    "ratio": 0.81,
+    "hot": false,
+    "days": 167
+   },
+   "chase": 0,
+   "hourUtc": 8,
+   "volMultRaw": 0.95,
+   "volMult": 1,
+   "sideMult": 1,
+   "corrMult": 1,
+   "evidenceMult": 1,
+   "calibMult": 0.7,
+   "size": 177.35,
+   "riskUSD": 1.05,
+   "sizeMult": 0.75,
+   "notionalUSD": 17.72,
+   "rail": {
+    "status": "ALERT_ONLY_DRIFT",
+    "why": "v158 #359 drift kill-switch: ICHI|4H paused — rolling PF 0.59 < 0.8; resume manually (CFG.driftResume)"
+   },
+   "aiTextStripped": 1,
+   "desk": {
+    "mode": "roundtable",
+    "model": "gemini-3.5-flash-lite",
+    "llmCalls": 17,
+    "llmToday": 116,
+    "agents": {
+     "tech": {
+      "bias": "bearish",
+      "confidence": 65,
+      "key_points": [
+       "بسته شدن کندل ۴ ساعته در ۰.۰۹۹۸۹ زیر کف قبلی (۰.۱۰۰۸۸) با الگوی Bearish Engulfing",
+       "چیدمان نزولی کامل میانگین‌های متحرک (EMA20=0.10506, EMA50=0.10831, EMA200=0.12526) و جهت HTF 1D نزولی",
+       "شاخص RSI در ۳۷.۳ و MACD هیستوگرام منفی (-۰.۰۰۰۳۷۸) بدون تایید واگرایی مثبت",
+       "ارزیابی استک v149 در سطح Grade B (۲/۴ لایه) با هدف نقدینگی ساختاری در کف ۰.۰۸۹۱"
+      ],
+      "what_changes_my_mind": "بسته شدن کندل ۴ ساعته بالای سطح مقاومت و حد ضرر ۰.۱۰۵۸۱"
+     },
+     "macro": {
+      "error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      }\n    ]"
+     },
+     "sent": {
+      "bias": "neutral",
+      "confidence": 60,
+      "key_points": [
+       "نرخ فایندینگ منفی (-۰.۰۲۰۵٪) نشان‌دهنده سنگینی پوزیشن‌های Short و پتانسیل Short Squeeze است",
+       "شاخص ترس و طمع در محدوده Extreme Fear (عدد ۵) قرار دارد که از نظر تاریخی فاز اشباع فروش است",
+       "کاهش ۳.۷۹٪ در Open Interest (OI) طی ۲۴ ساعت گذشته که نشان‌دهنده لیکوئید شدن پوزیشن‌های Long است",
+       "نسبت حساب‌های Long/Short در ۱.۴۲ و نسبت تیکر خرید/فروش در ۱.۰۷۶"
+      ]
+     },
+     "bull": {
+      "confidence": 30,
+      "case": [
+       "فایندینگ منفی -0.0205% و Long/Short 1.42 = شورت‌های پرشور، پتانسیل Short Squeeze (Sentiment)",
+       "Fear & Greed = 5 (Extreme Fear) = اشباع فروش تاریخی، ریسک/ریوارد به نفع لونغ در بازه 1-7 روز (Sentiment)",
+       "قیمت 0.09989 تنها 1.6% زیر VWAP روزانه 0.10154 و 12% بالای کف سوینگ 0.0891 — فضا برای بانس وجود دارد (Key_Levels)",
+       "OI کاهش 3.79% در 24h = لیکوئید لونغ‌ها تقریبا تمام شده، فشار فروش کاهش یافته (Sentiment)"
+      ]
+     },
+     "bear": {
+      "confidence": 70,
+      "case": [
+       "کندل 4H در 0.09989 زیر کف قبلی 0.10088 بسته شده با Bearish Engulfing — شکست ساختاری تاییدشده (Technical)",
+       "استک EMA کامل نزولی: EMA20=0.10506 < EMA50=0.10831 < EMA200=0.12526، HTF 1D هم نزولی (Technical)",
+       "v149 Grade B (2/4 لایه) با هدف نقدینگی ساختاری در 0.0891 (Swing Low) — 10.8% پایین‌تر (Technical)",
+       "قیمت زیر VWAP روزانه (0.10154) و PDL (0.10252) — در ناحیه Discount، رژیم نزولی (Technical + Key_Levels)"
+      ]
+     }
+    }
+   },
+   "agreement": "تحلیل‌گر فنی با پیشنهاد موتور موافق بود اما بخش مدیریت ریسک و داده‌های Time Machine معامله را رد کردند",
+   "overruled": "پیشنهاد موتور (ICHI SHORT) به دلیل عدم تطابق استراتژی با رژیم رنج و نتایج منفی بک‌تست رد شد",
+   "failWhy": "ورود به شورت روی اشباع فروش شدید (RSI 37) ممکن است با یک بانس سریع تا مقاومت 0.1035 همراه شود",
+   "nextCheck": "مشاهده سویپ نقدینگی کف 0.08910 و ثبت تاییدیه برگشتی CISD در تایم‌فریم پایین",
+   "judge": "roundtable:gemini-3.6-flash",
+   "confidence": 85,
+   "reasons": [
+    "v158 #359 drift kill-switch: ICHI|4H paused — rolling PF 0.59 < 0.8; resume manually (CFG.driftResume)",
+    "حالت سایه: AI مخالف است (SKIP 85) — نظرش ثبت شد، معامله طبق موتور باز می‌شود",
+    "رژیم بازار QUIET_RANGE (Q3) است و استراتژی‌های روندی نظیر ICHI در لیست AVOID قرار دارند",
+    "سوابق Time Machine در این نماد نشان‌دهنده امید ریاضی منفی (-0.49R در ۳۰ معامله) است",
+    "عدم وجود تاییدیه LTF (CISD) ورود در وسط رنج را غیرمجاز می‌سازد"
+   ],
+   "concerns": [
+    "بازدهی منفی تاریخی استراتژی ICHI روی نماد ARBUSDT",
+    "تراکم پوزیشن‌های Short و احتمال بالای اسکوئیز قیمت به سمت VWAP (0.1015)"
+   ],
+   "invalidation": "بسته شدن کندل ۴ ساعته بالای 0.10581",
+   "aiMode": "shadow",
+   "aiDecision": "SKIP",
+   "aiAgrees": 0,
+   "aiSize": null,
+   "aiCounterparty": null,
+   "status": "ALERT_ONLY_DRIFT"
+  },
+  {
    "ts": "2026-12-09T11:45:57.327Z",
    "barTime": "2026-12-09T10:00:00.000Z",
    "sym": "TRXUSDT",
@@ -6401,88 +6563,6 @@
     "خلاف سوگیری تایم‌فریم بالاتر",
     "الگوی DESCENDING TRIANGLE خلاف جهت"
    ]
-  },
-  {
-   "ts": "2026-12-08T17:01:10.960Z",
-   "barTime": "2026-12-08T16:00:00.000Z",
-   "sym": "TAOUSDT",
-   "cls": "crypto",
-   "tf": "1H",
-   "side": "SHORT",
-   "score": 90,
-   "strategy": "LENS",
-   "of": null,
-   "fs": {
-    "src": "okx-rest",
-    "at": "2026-12-08T17:01:10.960Z",
-    "funding": -0.000077,
-    "oiUsd": 9627859,
-    "lsRatio": 1.88,
-    "taker1h": 0.362,
-    "oiChg1hPct": -0.72,
-    "fundAligned": null,
-    "crowdAligned": true,
-    "oiRising": false,
-    "takerAligned": true,
-    "ms": 143
-   },
-   "lab": {
-    "best": {
-     "id": "TRIRSI",
-     "name": "Triple RSI (QuantifiedStrategies)",
-     "avg_r": 0.23,
-     "n": 19,
-     "verdict": "EDGE_UNCONFIRMED"
-    },
-    "mine": {
-     "n": 30,
-     "avg_r": -0.2,
-     "verdict": "NEGATIVE"
-    }
-   },
-   "quad": "Q3",
-   "regime": "RANGE",
-   "htf": "DOWN",
-   "adx": 17.2,
-   "setupScore": 5,
-   "event": "SHORT_SETUP",
-   "sweep": null,
-   "entry": 150.61,
-   "stop": 153.22950631,
-   "t1": 146.68074053,
-   "t2": 142.75148106,
-   "rr": 3,
-   "fails": [
-    "آزمایشگاه استراتژی: Lens setup روی این نماد منفی است (30× · -0.2R)",
-    "Time Machine: منفی (30× · -0.2R)"
-   ],
-   "warns": [
-    "واگرایی منظم خلاف جهت (MACD)",
-    "ناحیه‌ی FVG فقط 0.35×ATR جلوتر"
-   ],
-   "tm": {
-    "n": 30,
-    "win": 37,
-    "avg": -0.2,
-    "pf": 0.71
-   },
-   "src": "okx",
-   "volF": {
-    "rvD": 2.51,
-    "rvW": 6.62,
-    "rvM": 5.38,
-    "fc": 4.94,
-    "ratio": 0.84,
-    "hot": false,
-    "days": 42
-   },
-   "chase": 0,
-   "hourUtc": 16,
-   "status": "REJECTED_RULES",
-   "reasons": [
-    "آزمایشگاه استراتژی: Lens setup روی این نماد منفی است (30× · -0.2R)",
-    "Time Machine: منفی (30× · -0.2R)"
-   ]
   }
  ],
  "shadow": [
@@ -8030,10 +8110,10 @@
    "pT1": null,
    "openedAt": "2026-12-03T08:15:53.892Z",
    "barTime": "2026-12-03T04:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 36,
+   "lastBarT": 1796803200000,
+   "bars": 37,
    "t1hit": true,
-   "mtm": 1.66,
+   "mtm": 1.79,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -9459,10 +9539,10 @@
    "pT1": null,
    "openedAt": "2026-12-04T19:45:51.578Z",
    "barTime": "2026-12-04T12:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 28,
+   "lastBarT": 1796803200000,
+   "bars": 29,
    "t1hit": false,
-   "mtm": -0.1,
+   "mtm": -0.16,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -9528,10 +9608,10 @@
    "pT1": null,
    "openedAt": "2026-12-04T20:31:03.022Z",
    "barTime": "2026-12-04T16:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 27,
+   "lastBarT": 1796803200000,
+   "bars": 28,
    "t1hit": true,
-   "mtm": 0.53,
+   "mtm": 0.52,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -9600,10 +9680,10 @@
    "pT1": 35,
    "openedAt": "2026-12-05T00:01:24.863Z",
    "barTime": "2026-12-04T20:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 26,
+   "lastBarT": 1796803200000,
+   "bars": 27,
    "t1hit": false,
-   "mtm": -0.61,
+   "mtm": -0.52,
    "live": "ALERT_ONLY_SHADOW",
    "alt": {
     "be": {
@@ -9669,10 +9749,10 @@
    "pT1": 35,
    "openedAt": "2026-12-05T04:01:12.295Z",
    "barTime": "2026-12-05T00:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 25,
+   "lastBarT": 1796803200000,
+   "bars": 26,
    "t1hit": false,
-   "mtm": 0.9,
+   "mtm": 0.89,
    "live": "ALERT_ONLY_SHADOW",
    "alt": {
     "be": {
@@ -9680,7 +9760,7 @@
      "t1hit": false
     },
     "tr": {
-     "sl": 0.026410000000000003,
+     "sl": 0.026155,
      "ext": 0.02257,
      "t1hit": false
     }
@@ -9735,10 +9815,10 @@
    "pT1": null,
    "openedAt": "2026-12-05T04:15:54.823Z",
    "barTime": "2026-12-05T00:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 25,
+   "lastBarT": 1796803200000,
+   "bars": 26,
    "t1hit": true,
-   "mtm": 2.57,
+   "mtm": 2.67,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -9746,7 +9826,7 @@
      "t1hit": true
     },
     "tr": {
-     "sl": 0.010143571428571427,
+     "sl": 0.010312857142857141,
      "ext": 0.01201,
      "t1hit": true
     }
@@ -9801,10 +9881,10 @@
    "pT1": null,
    "openedAt": "2026-12-05T08:15:52.130Z",
    "barTime": "2026-12-05T04:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 24,
+   "lastBarT": 1796803200000,
+   "bars": 25,
    "t1hit": true,
-   "mtm": 0.22,
+   "mtm": 0.35,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -9873,10 +9953,10 @@
    "pT1": null,
    "openedAt": "2026-12-05T12:30:59.741Z",
    "barTime": "2026-12-05T08:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 23,
+   "lastBarT": 1796803200000,
+   "bars": 24,
    "t1hit": false,
-   "mtm": 0.04,
+   "mtm": 0.1,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -10272,10 +10352,10 @@
    "pT1": null,
    "openedAt": "2026-12-05T21:31:01.471Z",
    "barTime": "2026-12-05T16:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 21,
+   "lastBarT": 1796803200000,
+   "bars": 22,
    "t1hit": true,
-   "mtm": 0.42,
+   "mtm": 0.26,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -10473,10 +10553,10 @@
    "pT1": null,
    "openedAt": "2026-12-06T15:15:50.996Z",
    "barTime": "2026-12-06T08:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 17,
+   "lastBarT": 1796803200000,
+   "bars": 18,
    "t1hit": false,
-   "mtm": 0.08,
+   "mtm": 0.16,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -10484,7 +10564,7 @@
      "t1hit": false
     },
     "tr": {
-     "sl": 0.15455714285714284,
+     "sl": 0.15515714285714285,
      "ext": 0.1693,
      "t1hit": false
     }
@@ -10539,10 +10619,10 @@
    "pT1": null,
    "openedAt": "2026-12-06T16:15:48.918Z",
    "barTime": "2026-12-06T12:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 16,
+   "lastBarT": 1796803200000,
+   "bars": 17,
    "t1hit": false,
-   "mtm": -0.78,
+   "mtm": -0.93,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -10608,10 +10688,10 @@
    "pT1": null,
    "openedAt": "2026-12-06T16:31:01.180Z",
    "barTime": "2026-12-06T12:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 16,
+   "lastBarT": 1796803200000,
+   "bars": 17,
    "t1hit": false,
-   "mtm": 0.15,
+   "mtm": 0.21,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -10619,7 +10699,7 @@
      "t1hit": false
     },
     "tr": {
-     "sl": 0.1167707142857143,
+     "sl": 0.11691642857142859,
      "ext": 0.12615,
      "t1hit": false
     }
@@ -10674,10 +10754,10 @@
    "pT1": null,
    "openedAt": "2026-12-06T16:45:52.400Z",
    "barTime": "2026-12-06T12:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 16,
+   "lastBarT": 1796803200000,
+   "bars": 17,
    "t1hit": false,
-   "mtm": 0.71,
+   "mtm": 0.39,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -10740,10 +10820,10 @@
    "pT1": null,
    "openedAt": "2026-12-07T12:01:13.919Z",
    "barTime": "2026-12-07T08:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 11,
+   "lastBarT": 1796803200000,
+   "bars": 12,
    "t1hit": false,
-   "mtm": 0.26,
+   "mtm": 0.19,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -10751,7 +10831,7 @@
      "t1hit": false
     },
     "tr": {
-     "sl": 2.4428642857142853,
+     "sl": 2.4285071428571428,
      "ext": 1.6577,
      "t1hit": false
     }
@@ -10806,10 +10886,10 @@
    "pT1": null,
    "openedAt": "2026-12-07T16:01:20.740Z",
    "barTime": "2026-12-07T12:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 10,
+   "lastBarT": 1796803200000,
+   "bars": 11,
    "t1hit": false,
-   "mtm": -0.02,
+   "mtm": -0.06,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -10817,7 +10897,7 @@
      "t1hit": false
     },
     "tr": {
-     "sl": 5.930785714285714,
+     "sl": 5.922214285714285,
      "ext": 5.538,
      "t1hit": false
     }
@@ -10872,10 +10952,10 @@
    "pT1": null,
    "openedAt": "2026-12-07T16:15:56.506Z",
    "barTime": "2026-12-07T12:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 10,
+   "lastBarT": 1796803200000,
+   "bars": 11,
    "t1hit": false,
-   "mtm": -0.25,
+   "mtm": -0.44,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -10883,7 +10963,7 @@
      "t1hit": false
     },
     "tr": {
-     "sl": 62.7725,
+     "sl": 62.76692857142857,
      "ext": 57.2,
      "t1hit": false
     }
@@ -10938,10 +11018,10 @@
    "pT1": null,
    "openedAt": "2026-12-07T16:15:58.577Z",
    "barTime": "2026-12-07T12:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 10,
+   "lastBarT": 1796803200000,
+   "bars": 11,
    "t1hit": false,
-   "mtm": 0.73,
+   "mtm": 1.01,
    "live": "ALERT_ONLY_SHADOW",
    "alt": {
     "be": {
@@ -10949,8 +11029,8 @@
      "t1hit": false
     },
     "tr": {
-     "sl": 1.9967214285714288,
-     "ext": 1.7696,
+     "sl": 1.9828214285714287,
+     "ext": 1.7551,
      "t1hit": false
     }
    }
@@ -11004,10 +11084,10 @@
    "pT1": null,
    "openedAt": "2026-12-07T16:31:05.546Z",
    "barTime": "2026-12-07T12:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 10,
+   "lastBarT": 1796803200000,
+   "bars": 11,
    "t1hit": false,
-   "mtm": 0.16,
+   "mtm": -0.09,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -11017,7 +11097,10 @@
     "tr": {
      "sl": 0.2378642857142857,
      "ext": 0.2201,
-     "t1hit": false
+     "t1hit": false,
+     "out": "SL",
+     "bars": 11,
+     "gross": -0.59
     }
    }
   },
@@ -11070,10 +11153,10 @@
    "pT1": null,
    "openedAt": "2026-12-07T18:15:49.172Z",
    "barTime": "2026-12-07T12:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 10,
+   "lastBarT": 1796803200000,
+   "bars": 11,
    "t1hit": false,
-   "mtm": 0.2,
+   "mtm": 0.18,
    "live": "ALERT_ONLY_SHADOW",
    "alt": {
     "be": {
@@ -11081,7 +11164,7 @@
      "t1hit": false
     },
     "tr": {
-     "sl": 0.21484285714285717,
+     "sl": 0.21462857142857145,
      "ext": 0.1995,
      "t1hit": false
     }
@@ -11136,10 +11219,10 @@
    "pT1": 35,
    "openedAt": "2026-12-08T00:01:18.045Z",
    "barTime": "2026-12-07T23:00:00.000Z",
-   "lastBarT": 1796810400000,
-   "bars": 35,
+   "lastBarT": 1796814000000,
+   "bars": 36,
    "t1hit": false,
-   "mtm": 0.78,
+   "mtm": 0.48,
    "live": "ALERT_ONLY_SHADOW",
    "alt": {
     "be": {
@@ -11205,10 +11288,10 @@
    "pT1": null,
    "openedAt": "2026-12-08T00:15:55.956Z",
    "barTime": "2026-12-07T20:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 8,
+   "lastBarT": 1796803200000,
+   "bars": 9,
    "t1hit": false,
-   "mtm": -0.01,
+   "mtm": 0.29,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -11271,10 +11354,10 @@
    "pT1": 56,
    "openedAt": "2026-12-08T01:30:59.509Z",
    "barTime": "2026-12-08T00:00:00.000Z",
-   "lastBarT": 1796810400000,
-   "bars": 34,
+   "lastBarT": 1796814000000,
+   "bars": 35,
    "t1hit": true,
-   "mtm": 0.87,
+   "mtm": 1.11,
    "live": "ALERT_ONLY_SHADOW",
    "alt": {
     "be": {
@@ -11340,10 +11423,10 @@
    "pT1": null,
    "openedAt": "2026-12-08T06:01:31.654Z",
    "barTime": "2026-12-08T05:00:00.000Z",
-   "lastBarT": 1796810400000,
-   "bars": 29,
+   "lastBarT": 1796814000000,
+   "bars": 30,
    "t1hit": true,
-   "mtm": 0.31,
+   "mtm": 0.45,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -11409,10 +11492,10 @@
    "pT1": null,
    "openedAt": "2026-12-08T06:15:48.639Z",
    "barTime": "2026-12-08T00:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 7,
+   "lastBarT": 1796803200000,
+   "bars": 8,
    "t1hit": false,
-   "mtm": 0.04,
+   "mtm": -0.06,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -11475,10 +11558,10 @@
    "pT1": 38,
    "openedAt": "2026-12-08T06:31:04.249Z",
    "barTime": "2026-12-08T05:00:00.000Z",
-   "lastBarT": 1796810400000,
-   "bars": 29,
+   "lastBarT": 1796814000000,
+   "bars": 30,
    "t1hit": true,
-   "mtm": 1.82,
+   "mtm": 2.11,
    "live": "ALERT_ONLY_SHADOW",
    "alt": {
     "be": {
@@ -11547,10 +11630,10 @@
    "pT1": null,
    "openedAt": "2026-12-08T07:15:48.325Z",
    "barTime": "2026-12-08T06:00:00.000Z",
-   "lastBarT": 1796810400000,
-   "bars": 28,
+   "lastBarT": 1796814000000,
+   "bars": 29,
    "t1hit": true,
-   "mtm": 0.3,
+   "mtm": 0.47,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -11619,10 +11702,10 @@
    "pT1": null,
    "openedAt": "2026-12-08T08:01:16.223Z",
    "barTime": "2026-12-08T07:00:00.000Z",
-   "lastBarT": 1796810400000,
-   "bars": 27,
+   "lastBarT": 1796814000000,
+   "bars": 28,
    "t1hit": false,
-   "mtm": 0.11,
+   "mtm": -0.34,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -11632,7 +11715,10 @@
     "tr": {
      "sl": 0.0000036357857142857144,
      "ext": 0.0000037893,
-     "t1hit": false
+     "t1hit": false,
+     "out": "SL",
+     "bars": 28,
+     "gross": -0.27
     }
    }
   },
@@ -11685,10 +11771,10 @@
    "pT1": null,
    "openedAt": "2026-12-08T11:01:15.581Z",
    "barTime": "2026-12-08T10:00:00.000Z",
-   "lastBarT": 1796810400000,
-   "bars": 24,
+   "lastBarT": 1796814000000,
+   "bars": 25,
    "t1hit": true,
-   "mtm": 0.09,
+   "mtm": 0.29,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -11757,10 +11843,10 @@
    "pT1": null,
    "openedAt": "2026-12-08T14:15:57.397Z",
    "barTime": "2026-12-08T13:00:00.000Z",
-   "lastBarT": 1796810400000,
-   "bars": 21,
+   "lastBarT": 1796814000000,
+   "bars": 22,
    "t1hit": true,
-   "mtm": 1.23,
+   "mtm": 1.41,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -11823,20 +11909,20 @@
    "pT1": null,
    "openedAt": "2026-12-08T15:01:22.525Z",
    "barTime": "2026-12-08T14:00:00.000Z",
-   "lastBarT": 1796810400000,
-   "bars": 20,
-   "t1hit": false,
-   "mtm": 1.41,
+   "lastBarT": 1796814000000,
+   "bars": 21,
+   "t1hit": true,
+   "mtm": 1.75,
    "live": "ALERT_ONLY_SHADOW",
    "alt": {
     "be": {
-     "sl": 0.1059593,
-     "t1hit": false
+     "sl": 0.10375,
+     "t1hit": true
     },
     "tr": {
-     "sl": 0.10387428571428571,
-     "ext": 0.10045,
-     "t1hit": false
+     "sl": 0.10348285714285714,
+     "ext": 0.09981,
+     "t1hit": true
     }
    }
   },
@@ -12054,10 +12140,10 @@
    "pT1": null,
    "openedAt": "2026-12-08T16:31:01.068Z",
    "barTime": "2026-12-08T12:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 4,
+   "lastBarT": 1796803200000,
+   "bars": 5,
    "t1hit": false,
-   "mtm": 0.18,
+   "mtm": 0.14,
    "live": "ALERT_ONLY_SHADOW",
    "alt": {
     "be": {
@@ -12120,10 +12206,10 @@
    "pT1": null,
    "openedAt": "2026-12-08T16:45:53.955Z",
    "barTime": "2026-12-08T12:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 4,
+   "lastBarT": 1796803200000,
+   "bars": 5,
    "t1hit": false,
-   "mtm": 0.14,
+   "mtm": 0.24,
    "live": "ALERT_ONLY_SHADOW",
    "alt": {
     "be": {
@@ -12131,7 +12217,7 @@
      "t1hit": false
     },
     "tr": {
-     "sl": 4.066714285714286,
+     "sl": 4.052357142857144,
      "ext": 3.777,
      "t1hit": false
     }
@@ -12186,10 +12272,10 @@
    "pT1": null,
    "openedAt": "2026-12-08T17:01:09.584Z",
    "barTime": "2026-12-08T12:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 4,
+   "lastBarT": 1796803200000,
+   "bars": 5,
    "t1hit": false,
-   "mtm": -0.1,
+   "mtm": 0.21,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -12198,7 +12284,7 @@
     },
     "tr": {
      "sl": 0.00351662,
-     "ext": 0.003298,
+     "ext": 0.003279,
      "t1hit": false
     }
    }
@@ -12252,10 +12338,10 @@
    "pT1": null,
    "openedAt": "2026-12-08T20:45:50.507Z",
    "barTime": "2026-12-08T16:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 3,
+   "lastBarT": 1796803200000,
+   "bars": 4,
    "t1hit": false,
-   "mtm": -0.33,
+   "mtm": -0.02,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -12264,80 +12350,8 @@
     },
     "tr": {
      "sl": 0.02365899,
-     "ext": 0.026148,
+     "ext": 0.026896,
      "t1hit": false
-    }
-   }
-  },
-  {
-   "id": "CPUSDT|1H|LONG|2026-12-09T00:00:00.000Z",
-   "sym": "CPUSDT",
-   "cls": "crypto",
-   "tf": "1H",
-   "side": "LONG",
-   "strategy": "ICHI",
-   "quad": "Q3",
-   "score": 70,
-   "chase": 0,
-   "adx": 35.1,
-   "htf": "NEUTRAL",
-   "setupScore": 2,
-   "of": null,
-   "fs": {
-    "src": "okx-rest",
-    "at": "2026-12-09T01:01:28.124Z",
-    "funding": -0.0065,
-    "oiUsd": 539171,
-    "lsRatio": 1.89,
-    "taker1h": 0.441,
-    "oiChg1hPct": 13.66,
-    "fundAligned": true,
-    "crowdAligned": false,
-    "oiRising": true,
-    "takerAligned": false,
-    "ms": 221
-   },
-   "entry": 0.004415,
-   "stop": 0.00418944,
-   "t1": 0.00475334,
-   "t2": 0.00509169,
-   "verdict": "RULES_REJECTED",
-   "hourUtc": 0,
-   "volF": {
-    "rvD": 1.66,
-    "rvW": 11.19,
-    "rvM": 8.67,
-    "fc": 7.83,
-    "ratio": 0.81,
-    "hot": false,
-    "days": 43
-   },
-   "aiDecision": null,
-   "aiSize": null,
-   "confidence": null,
-   "pT1": null,
-   "openedAt": "2026-12-09T01:01:28.124Z",
-   "barTime": "2026-12-09T00:00:00.000Z",
-   "lastBarT": 1796810400000,
-   "bars": 10,
-   "t1hit": true,
-   "mtm": -0.5,
-   "live": "REJECTED_RULES",
-   "alt": {
-    "be": {
-     "sl": 0.004415,
-     "t1hit": true,
-     "out": "T1_THEN_SL",
-     "bars": 5,
-     "gross": 0.75
-    },
-    "tr": {
-     "sl": 0.0044561428571428564,
-     "ext": 0.004847,
-     "t1hit": true,
-     "out": "T1_THEN_SL",
-     "bars": 5,
-     "gross": 0.84
     }
    }
   },
@@ -12390,10 +12404,10 @@
    "pT1": null,
    "openedAt": "2026-12-09T01:15:55.226Z",
    "barTime": "2026-12-08T20:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 2,
+   "lastBarT": 1796803200000,
+   "bars": 3,
    "t1hit": true,
-   "mtm": 0.14,
+   "mtm": 0.19,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -12462,10 +12476,10 @@
    "pT1": 30,
    "openedAt": "2026-12-09T04:01:10.709Z",
    "barTime": "2026-12-09T03:00:00.000Z",
-   "lastBarT": 1796810400000,
-   "bars": 7,
+   "lastBarT": 1796814000000,
+   "bars": 8,
    "t1hit": false,
-   "mtm": 0.44,
+   "mtm": 0.72,
    "live": "ALERT_ONLY_SHADOW",
    "alt": {
     "be": {
@@ -12473,74 +12487,8 @@
      "t1hit": false
     },
     "tr": {
-     "sl": 2.912464285714286,
+     "sl": 2.9109000000000003,
      "ext": 2.7804,
-     "t1hit": false
-    }
-   }
-  },
-  {
-   "id": "CPUSDT|4H|LONG|2026-12-09T00:00:00.000Z",
-   "sym": "CPUSDT",
-   "cls": "crypto",
-   "tf": "4H",
-   "side": "LONG",
-   "strategy": "LENS",
-   "quad": "Q3",
-   "score": 62,
-   "chase": 0,
-   "adx": 27.5,
-   "htf": "DOWN",
-   "setupScore": 1,
-   "of": null,
-   "fs": {
-    "src": "okx-rest",
-    "at": "2026-12-09T04:01:15.003Z",
-    "funding": -0.008221,
-    "oiUsd": 563688,
-    "lsRatio": 1.79,
-    "taker1h": 0.567,
-    "oiChg1hPct": 4.06,
-    "fundAligned": true,
-    "crowdAligned": false,
-    "oiRising": true,
-    "takerAligned": true,
-    "ms": 167
-   },
-   "entry": 0.004712,
-   "stop": 0.0042777,
-   "t1": 0.00536344,
-   "t2": 0.00601489,
-   "verdict": "RULES_REJECTED",
-   "hourUtc": 0,
-   "volF": {
-    "rvD": 15.12,
-    "rvW": 11.51,
-    "rvM": 8.74,
-    "fc": 12.41,
-    "ratio": 2.02,
-    "hot": true,
-    "days": 99
-   },
-   "aiDecision": null,
-   "aiSize": null,
-   "confidence": null,
-   "pT1": null,
-   "openedAt": "2026-12-09T04:01:15.003Z",
-   "barTime": "2026-12-09T00:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 1,
-   "t1hit": false,
-   "mtm": -0.81,
-   "live": "REJECTED_RULES",
-   "alt": {
-    "be": {
-     "sl": 0.0042777,
-     "t1hit": false
-    },
-    "tr": {
-     "sl": 0.0042777,
-     "ext": 0.004904,
      "t1hit": false
     }
    }
@@ -12594,10 +12542,10 @@
    "pT1": 38,
    "openedAt": "2026-12-09T04:15:54.153Z",
    "barTime": "2026-12-09T00:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 1,
+   "lastBarT": 1796803200000,
+   "bars": 2,
    "t1hit": false,
-   "mtm": -0.19,
+   "mtm": -0.57,
    "live": "ALERT_ONLY_SHADOW",
    "alt": {
     "be": {
@@ -12660,10 +12608,10 @@
    "pT1": null,
    "openedAt": "2026-12-09T04:15:58.041Z",
    "barTime": "2026-12-09T00:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 1,
+   "lastBarT": 1796803200000,
+   "bars": 2,
    "t1hit": false,
-   "mtm": -0.04,
+   "mtm": 0.09,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -12672,7 +12620,7 @@
     },
     "tr": {
      "sl": 76.98414883,
-     "ext": 81.16,
+     "ext": 82.59,
      "t1hit": false
     }
    }
@@ -12726,10 +12674,10 @@
    "pT1": 36,
    "openedAt": "2026-12-09T04:31:15.947Z",
    "barTime": "2026-12-09T00:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 1,
+   "lastBarT": 1796803200000,
+   "bars": 2,
    "t1hit": false,
-   "mtm": 0.05,
+   "mtm": -0.04,
    "live": "ALERT_ONLY_SHADOW",
    "alt": {
     "be": {
@@ -12792,10 +12740,10 @@
    "pT1": 48,
    "openedAt": "2026-12-09T04:31:29.222Z",
    "barTime": "2026-12-09T00:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 1,
+   "lastBarT": 1796803200000,
+   "bars": 2,
    "t1hit": false,
-   "mtm": -0.23,
+   "mtm": -0.35,
    "live": "ALERT_ONLY_SHADOW",
    "alt": {
     "be": {
@@ -12858,10 +12806,10 @@
    "pT1": 35,
    "openedAt": "2026-12-09T05:01:12.448Z",
    "barTime": "2026-12-09T04:00:00.000Z",
-   "lastBarT": 1796810400000,
-   "bars": 6,
+   "lastBarT": 1796814000000,
+   "bars": 7,
    "t1hit": false,
-   "mtm": -0.6,
+   "mtm": -0.55,
    "live": "ALERT_ONLY_SHADOW",
    "alt": {
     "be": {
@@ -12869,7 +12817,7 @@
      "t1hit": false
     },
     "tr": {
-     "sl": 0.04113624,
+     "sl": 0.04115928571428571,
      "ext": 0.0445,
      "t1hit": false
     }
@@ -12924,10 +12872,10 @@
    "pT1": 45,
    "openedAt": "2026-12-09T05:30:57.123Z",
    "barTime": "2026-12-09T00:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 1,
+   "lastBarT": 1796803200000,
+   "bars": 2,
    "t1hit": false,
-   "mtm": -0.07,
+   "mtm": -0.11,
    "live": "ALERT_ONLY_SHADOW",
    "alt": {
     "be": {
@@ -12977,10 +12925,10 @@
    "pT1": null,
    "openedAt": "2026-12-09T05:45:50.738Z",
    "barTime": "2026-12-09T00:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 1,
+   "lastBarT": 1796803200000,
+   "bars": 2,
    "t1hit": false,
-   "mtm": -0.18,
+   "mtm": 0,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -12989,7 +12937,7 @@
     },
     "tr": {
      "sl": 3737.23834207,
-     "ext": 3788.2,
+     "ext": 3791.42,
      "t1hit": false
     }
    }
@@ -13098,10 +13046,10 @@
    "pT1": 35,
    "openedAt": "2026-12-09T06:16:07.532Z",
    "barTime": "2026-12-09T00:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 1,
+   "lastBarT": 1796803200000,
+   "bars": 2,
    "t1hit": false,
-   "mtm": 0.11,
+   "mtm": -0.3,
    "live": "ALERT_ONLY_SHADOW",
    "alt": {
     "be": {
@@ -13164,10 +13112,10 @@
    "pT1": 35,
    "openedAt": "2026-12-09T07:01:17.832Z",
    "barTime": "2026-12-09T06:00:00.000Z",
-   "lastBarT": 1796810400000,
-   "bars": 4,
+   "lastBarT": 1796814000000,
+   "bars": 5,
    "t1hit": false,
-   "mtm": 0.54,
+   "mtm": 0.47,
    "live": "ALERT_ONLY_SHADOW",
    "alt": {
     "be": {
@@ -13230,20 +13178,20 @@
    "pT1": null,
    "openedAt": "2026-12-09T07:31:06.478Z",
    "barTime": "2026-12-09T06:00:00.000Z",
-   "lastBarT": 1796810400000,
-   "bars": 4,
-   "t1hit": false,
-   "mtm": 0.81,
+   "lastBarT": 1796814000000,
+   "bars": 5,
+   "t1hit": true,
+   "mtm": 0.5,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
-     "sl": 0.06037046,
-     "t1hit": false
+     "sl": 0.06421,
+     "t1hit": true
     },
     "tr": {
      "sl": 0.06037046,
-     "ext": 0.06856,
-     "t1hit": false
+     "ext": 0.07064,
+     "t1hit": true
     }
    }
   },
@@ -13296,10 +13244,10 @@
    "pT1": 35,
    "openedAt": "2026-12-09T08:01:11.115Z",
    "barTime": "2026-12-09T07:00:00.000Z",
-   "lastBarT": 1796810400000,
-   "bars": 3,
+   "lastBarT": 1796814000000,
+   "bars": 4,
    "t1hit": false,
-   "mtm": 0.08,
+   "mtm": -0.19,
    "live": "ALERT_ONLY_SHADOW",
    "alt": {
     "be": {
@@ -13362,11 +13310,22 @@
    "pT1": null,
    "openedAt": "2026-12-09T08:15:53.128Z",
    "barTime": "2026-12-09T04:00:00.000Z",
-   "lastBarT": 1796788800000,
-   "bars": 0,
+   "lastBarT": 1796803200000,
+   "bars": 1,
    "t1hit": false,
-   "mtm": 0,
-   "live": "REJECTED_RULES"
+   "mtm": 0.28,
+   "live": "REJECTED_RULES",
+   "alt": {
+    "be": {
+     "sl": 0.10945158,
+     "t1hit": false
+    },
+    "tr": {
+     "sl": 0.10945158,
+     "ext": 0.12679,
+     "t1hit": false
+    }
+   }
   },
   {
    "id": "HUSDT|1H|SHORT|2026-12-09T09:00:00.000Z",
@@ -13417,10 +13376,10 @@
    "pT1": 60,
    "openedAt": "2026-12-09T10:01:17.694Z",
    "barTime": "2026-12-09T09:00:00.000Z",
-   "lastBarT": 1796810400000,
-   "bars": 1,
+   "lastBarT": 1796814000000,
+   "bars": 2,
    "t1hit": false,
-   "mtm": 0.63,
+   "mtm": 0.84,
    "live": "ALERT_ONLY_SHADOW",
    "alt": {
     "be": {
@@ -13428,8 +13387,8 @@
      "t1hit": false
     },
     "tr": {
-     "sl": 0.004609285714285713,
-     "ext": 0.004161,
+     "sl": 0.004578785714285714,
+     "ext": 0.00415,
      "t1hit": false
     }
    }
@@ -13483,10 +13442,10 @@
    "pT1": 35,
    "openedAt": "2026-12-09T10:31:11.067Z",
    "barTime": "2026-12-09T09:00:00.000Z",
-   "lastBarT": 1796810400000,
-   "bars": 1,
+   "lastBarT": 1796814000000,
+   "bars": 2,
    "t1hit": false,
-   "mtm": -0.1,
+   "mtm": 0.45,
    "live": "ALERT_ONLY_SHADOW",
    "alt": {
     "be": {
@@ -13495,7 +13454,7 @@
     },
     "tr": {
      "sl": 0.11549533,
-     "ext": 0.1121,
+     "ext": 0.111,
      "t1hit": false
     }
    }
@@ -13549,10 +13508,10 @@
    "pT1": null,
    "openedAt": "2026-12-09T10:45:59.339Z",
    "barTime": "2026-12-09T09:00:00.000Z",
-   "lastBarT": 1796810400000,
-   "bars": 1,
+   "lastBarT": 1796814000000,
+   "bars": 2,
    "t1hit": false,
-   "mtm": 0.04,
+   "mtm": -0.55,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -13615,11 +13574,22 @@
    "pT1": 35,
    "openedAt": "2026-12-09T11:01:15.993Z",
    "barTime": "2026-12-09T10:00:00.000Z",
-   "lastBarT": 1796810400000,
-   "bars": 0,
+   "lastBarT": 1796814000000,
+   "bars": 1,
    "t1hit": false,
-   "mtm": 0,
-   "live": "ALERT_ONLY_SHADOW"
+   "mtm": -0.77,
+   "live": "ALERT_ONLY_SHADOW",
+   "alt": {
+    "be": {
+     "sl": 0.1212472,
+     "t1hit": false
+    },
+    "tr": {
+     "sl": 0.1212472,
+     "ext": 0.12671,
+     "t1hit": false
+    }
+   }
   },
   {
    "id": "INITUSDT|1H|LONG|2026-12-09T10:00:00.000Z",
@@ -13670,11 +13640,22 @@
    "pT1": null,
    "openedAt": "2026-12-09T11:01:20.225Z",
    "barTime": "2026-12-09T10:00:00.000Z",
-   "lastBarT": 1796810400000,
-   "bars": 0,
+   "lastBarT": 1796814000000,
+   "bars": 1,
    "t1hit": false,
-   "mtm": 0,
-   "live": "REJECTED_RULES"
+   "mtm": 0.71,
+   "live": "REJECTED_RULES",
+   "alt": {
+    "be": {
+     "sl": 0.13358582,
+     "t1hit": false
+    },
+    "tr": {
+     "sl": 0.1339007142857143,
+     "ext": 0.14994,
+     "t1hit": false
+    }
+   }
   },
   {
    "id": "XLMUSDT|1H|LONG|2026-12-09T10:00:00.000Z",
@@ -13725,11 +13706,22 @@
    "pT1": null,
    "openedAt": "2026-12-09T11:15:53.831Z",
    "barTime": "2026-12-09T10:00:00.000Z",
-   "lastBarT": 1796810400000,
-   "bars": 0,
+   "lastBarT": 1796814000000,
+   "bars": 1,
    "t1hit": false,
-   "mtm": 0,
-   "live": "REJECTED_RULES"
+   "mtm": -0.31,
+   "live": "REJECTED_RULES",
+   "alt": {
+    "be": {
+     "sl": 0.12016514,
+     "t1hit": false
+    },
+    "tr": {
+     "sl": 0.12016514,
+     "ext": 0.12278,
+     "t1hit": false
+    }
+   }
   },
   {
    "id": "EDENUSDT|1H|LONG|2026-12-09T10:00:00.000Z",
@@ -13780,12 +13772,80 @@
    "pT1": 45,
    "openedAt": "2026-12-09T11:15:55.475Z",
    "barTime": "2026-12-09T10:00:00.000Z",
-   "lastBarT": 1796810400000,
+   "lastBarT": 1796814000000,
+   "bars": 1,
+   "t1hit": true,
+   "mtm": 0.51,
+   "live": "ALERT_ONLY_SHADOW",
+   "alt": {
+    "be": {
+     "sl": 0.12311,
+     "t1hit": true
+    },
+    "tr": {
+     "sl": 0.11166142857142858,
+     "ext": 0.14749,
+     "t1hit": true
+    }
+   }
+  },
+  {
+   "id": "ARBUSDT|4H|SHORT|2026-12-09T08:00:00.000Z",
+   "sym": "ARBUSDT",
+   "cls": "crypto",
+   "tf": "4H",
+   "side": "SHORT",
+   "strategy": "ICHI",
+   "quad": "Q3",
+   "score": 76,
+   "chase": 0,
+   "adx": 22,
+   "htf": "DOWN",
+   "setupScore": 4,
+   "of": null,
+   "fs": {
+    "src": "okx-rest",
+    "at": "2026-12-09T12:01:09.015Z",
+    "funding": -0.000205,
+    "oiUsd": 8258041,
+    "lsRatio": 1.41,
+    "taker1h": 0.405,
+    "oiChg1hPct": 0.01,
+    "fundAligned": false,
+    "crowdAligned": true,
+    "oiRising": false,
+    "takerAligned": true,
+    "ms": 140
+   },
+   "entry": 0.09989,
+   "stop": 0.10581055,
+   "t1": 0.09100918,
+   "t2": 0.08212836,
+   "verdict": "AI_REJECTED",
+   "hourUtc": 8,
+   "volF": {
+    "rvD": 4.01,
+    "rvW": 7.07,
+    "rvM": 6.51,
+    "fc": 5.84,
+    "ratio": 0.81,
+    "hot": false,
+    "days": 167
+   },
+   "aiDecision": "SKIP",
+   "aiSize": null,
+   "confidence": 85,
+   "pT1": null,
+   "openedAt": "2026-12-09T12:01:09.015Z",
+   "barTime": "2026-12-09T08:00:00.000Z",
+   "lastBarT": 1796803200000,
    "bars": 0,
    "t1hit": false,
    "mtm": 0,
-   "live": "ALERT_ONLY_SHADOW"
-  },
+   "live": "ALERT_ONLY_DRIFT"
+  }
+ ],
+ "shadowClosed": [
   {
    "id": "TRXUSDT|1H|LONG|2026-12-09T10:00:00.000Z",
    "sym": "TRXUSDT",
@@ -13835,14 +13895,218 @@
    "pT1": null,
    "openedAt": "2026-12-09T11:45:57.327Z",
    "barTime": "2026-12-09T10:00:00.000Z",
-   "lastBarT": 1796810400000,
-   "bars": 0,
+   "lastBarT": 1796814000000,
+   "bars": 1,
    "t1hit": false,
    "mtm": 0,
-   "live": "REJECTED_RULES"
-  }
- ],
- "shadowClosed": [
+   "live": "REJECTED_RULES",
+   "alt": {
+    "be": {
+     "sl": 0.26911791,
+     "t1hit": false,
+     "out": "SL",
+     "bars": 1,
+     "gross": -1
+    },
+    "tr": {
+     "sl": 0.26911791,
+     "ext": null,
+     "t1hit": false,
+     "out": "SL",
+     "bars": 1,
+     "gross": -1
+    }
+   },
+   "out": "SL",
+   "rr": -1.8,
+   "gross": -1,
+   "costR": 0.804,
+   "altBE": {
+    "out": "SL",
+    "rr": -1.8,
+    "bars": 1
+   },
+   "altTR": {
+    "out": "SL",
+    "rr": -1.8,
+    "bars": 1
+   },
+   "closedAt": "2026-12-09T12:00:53.497Z"
+  },
+  {
+   "id": "CPUSDT|4H|LONG|2026-12-09T00:00:00.000Z",
+   "sym": "CPUSDT",
+   "cls": "crypto",
+   "tf": "4H",
+   "side": "LONG",
+   "strategy": "LENS",
+   "quad": "Q3",
+   "score": 62,
+   "chase": 0,
+   "adx": 27.5,
+   "htf": "DOWN",
+   "setupScore": 1,
+   "of": null,
+   "fs": {
+    "src": "okx-rest",
+    "at": "2026-12-09T04:01:15.003Z",
+    "funding": -0.008221,
+    "oiUsd": 563688,
+    "lsRatio": 1.79,
+    "taker1h": 0.567,
+    "oiChg1hPct": 4.06,
+    "fundAligned": true,
+    "crowdAligned": false,
+    "oiRising": true,
+    "takerAligned": true,
+    "ms": 167
+   },
+   "entry": 0.004712,
+   "stop": 0.0042777,
+   "t1": 0.00536344,
+   "t2": 0.00601489,
+   "verdict": "RULES_REJECTED",
+   "hourUtc": 0,
+   "volF": {
+    "rvD": 15.12,
+    "rvW": 11.51,
+    "rvM": 8.74,
+    "fc": 12.41,
+    "ratio": 2.02,
+    "hot": true,
+    "days": 99
+   },
+   "aiDecision": null,
+   "aiSize": null,
+   "confidence": null,
+   "pT1": null,
+   "openedAt": "2026-12-09T04:01:15.003Z",
+   "barTime": "2026-12-09T00:00:00.000Z",
+   "lastBarT": 1796803200000,
+   "bars": 2,
+   "t1hit": false,
+   "mtm": -0.81,
+   "live": "REJECTED_RULES",
+   "alt": {
+    "be": {
+     "sl": 0.0042777,
+     "t1hit": false,
+     "out": "SL",
+     "bars": 2,
+     "gross": -1
+    },
+    "tr": {
+     "sl": 0.0042777,
+     "ext": 0.004904,
+     "t1hit": false,
+     "out": "SL",
+     "bars": 2,
+     "gross": -1
+    }
+   },
+   "out": "SL",
+   "rr": -1.03,
+   "gross": -1,
+   "costR": 0.034,
+   "altBE": {
+    "out": "SL",
+    "rr": -1.03,
+    "bars": 2
+   },
+   "altTR": {
+    "out": "SL",
+    "rr": -1.03,
+    "bars": 2
+   },
+   "closedAt": "2026-12-09T12:00:52.568Z"
+  },
+  {
+   "id": "CPUSDT|1H|LONG|2026-12-09T00:00:00.000Z",
+   "sym": "CPUSDT",
+   "cls": "crypto",
+   "tf": "1H",
+   "side": "LONG",
+   "strategy": "ICHI",
+   "quad": "Q3",
+   "score": 70,
+   "chase": 0,
+   "adx": 35.1,
+   "htf": "NEUTRAL",
+   "setupScore": 2,
+   "of": null,
+   "fs": {
+    "src": "okx-rest",
+    "at": "2026-12-09T01:01:28.124Z",
+    "funding": -0.0065,
+    "oiUsd": 539171,
+    "lsRatio": 1.89,
+    "taker1h": 0.441,
+    "oiChg1hPct": 13.66,
+    "fundAligned": true,
+    "crowdAligned": false,
+    "oiRising": true,
+    "takerAligned": false,
+    "ms": 221
+   },
+   "entry": 0.004415,
+   "stop": 0.00418944,
+   "t1": 0.00475334,
+   "t2": 0.00509169,
+   "verdict": "RULES_REJECTED",
+   "hourUtc": 0,
+   "volF": {
+    "rvD": 1.66,
+    "rvW": 11.19,
+    "rvM": 8.67,
+    "fc": 7.83,
+    "ratio": 0.81,
+    "hot": false,
+    "days": 43
+   },
+   "aiDecision": null,
+   "aiSize": null,
+   "confidence": null,
+   "pT1": null,
+   "openedAt": "2026-12-09T01:01:28.124Z",
+   "barTime": "2026-12-09T00:00:00.000Z",
+   "lastBarT": 1796814000000,
+   "bars": 11,
+   "t1hit": true,
+   "mtm": -0.5,
+   "live": "REJECTED_RULES",
+   "alt": {
+    "be": {
+     "sl": 0.004415,
+     "t1hit": true,
+     "out": "T1_THEN_SL",
+     "bars": 5,
+     "gross": 0.75
+    },
+    "tr": {
+     "sl": 0.0044561428571428564,
+     "ext": 0.004847,
+     "t1hit": true,
+     "out": "T1_THEN_SL",
+     "bars": 5,
+     "gross": 0.84
+    }
+   },
+   "out": "T1_THEN_SL",
+   "rr": 0.19,
+   "gross": 0.25,
+   "costR": 0.061,
+   "altBE": {
+    "out": "T1_THEN_SL",
+    "rr": 0.69,
+    "bars": 5
+   },
+   "altTR": {
+    "out": "T1_THEN_SL",
+    "rr": 0.78,
+    "bars": 5
+   },
+   "closedAt": "2026-12-09T12:00:52.486Z"
+  },
   {
    "id": "UNIUSDT|1H|SHORT|2026-12-09T02:00:00.000Z",
    "sym": "UNIUSDT",
@@ -64590,197 +64854,9 @@
     "bars": 2
    },
    "closedAt": "2026-11-30T16:00:57.367Z"
-  },
-  {
-   "id": "PONSUSDT|1D|SHORT|2026-11-23T16:00:00.000Z",
-   "sym": "PONSUSDT",
-   "cls": "crypto",
-   "tf": "1D",
-   "side": "SHORT",
-   "strategy": "LENS",
-   "quad": "Q1",
-   "score": 60,
-   "chase": 1,
-   "adx": 45,
-   "htf": "NEUTRAL",
-   "entry": 0.0883,
-   "stop": 0.12237445,
-   "t1": 0.03718833,
-   "t2": -0.01392334,
-   "verdict": "SHADOW_ONLY",
-   "hourUtc": 16,
-   "aiDecision": null,
-   "confidence": null,
-   "pT1": null,
-   "openedAt": "2026-11-24T18:15:49.918Z",
-   "barTime": "2026-11-23T16:00:00.000Z",
-   "lastBarT": 1795968000000,
-   "bars": 6,
-   "t1hit": false,
-   "mtm": -0.58,
-   "live": "ALERT_ONLY_SHADOW",
-   "alt": {
-    "be": {
-     "sl": 0.12237445,
-     "t1hit": false,
-     "out": "SL",
-     "bars": 6,
-     "gross": -1
-    },
-    "tr": {
-     "sl": 0.11963571428571429,
-     "ext": 0.0789,
-     "t1hit": false,
-     "out": "SL",
-     "bars": 6,
-     "gross": -0.92
-    }
-   },
-   "out": "SL",
-   "rr": -1.01,
-   "gross": -1,
-   "costR": 0.012,
-   "altBE": {
-    "out": "SL",
-    "rr": -1.01,
-    "bars": 6
-   },
-   "altTR": {
-    "out": "SL",
-    "rr": -0.93,
-    "bars": 6
-   },
-   "closedAt": "2026-11-30T16:00:54.764Z"
-  },
-  {
-   "id": "ZROUSDT|4H|SHORT|2026-11-23T20:00:00.000Z",
-   "sym": "ZROUSDT",
-   "cls": "crypto",
-   "tf": "4H",
-   "side": "SHORT",
-   "strategy": "LENS",
-   "quad": "Q1",
-   "score": 92,
-   "chase": 0,
-   "adx": 27.9,
-   "htf": "DOWN",
-   "entry": 1.1485,
-   "stop": 1.22840394,
-   "t1": 1.02864408,
-   "t2": 0.90878817,
-   "verdict": "SHADOW_ONLY",
-   "hourUtc": 20,
-   "aiDecision": "SHORT",
-   "confidence": 72,
-   "pT1": 55,
-   "openedAt": "2026-11-24T00:01:13.858Z",
-   "barTime": "2026-11-23T20:00:00.000Z",
-   "lastBarT": 1796040000000,
-   "bars": 40,
-   "t1hit": true,
-   "mtm": 0.75,
-   "live": "ALERT_ONLY_SHADOW",
-   "alt": {
-    "be": {
-     "sl": 1.1485,
-     "t1hit": true,
-     "out": "T1_THEN_SL",
-     "bars": 18,
-     "gross": 0.75
-    },
-    "tr": {
-     "sl": 1.079392857142857,
-     "ext": 0.9361,
-     "t1hit": true,
-     "out": "T1_THEN_SL",
-     "bars": 14,
-     "gross": 1.18
-    }
-   },
-   "out": "TIMEOUT",
-   "rr": 1.15,
-   "gross": 1.22,
-   "costR": 0.072,
-   "altBE": {
-    "out": "T1_THEN_SL",
-    "rr": 0.69,
-    "bars": 18
-   },
-   "altTR": {
-    "out": "T1_THEN_SL",
-    "rr": 1.13,
-    "bars": 14
-   },
-   "closedAt": "2026-11-30T16:00:53.988Z"
-  },
-  {
-   "id": "XAGUSDT|1D|SHORT|2026-11-19T16:00:00.000Z",
-   "sym": "XAGUSDT",
-   "cls": "metal",
-   "tf": "1D",
-   "side": "SHORT",
-   "strategy": "DONCHIAN20",
-   "quad": "Q2",
-   "score": 74,
-   "chase": 1,
-   "entry": 41.78,
-   "stop": 44.75748443,
-   "t1": 37.31377335,
-   "t2": 32.8475467,
-   "verdict": "SHADOW_ONLY",
-   "hourUtc": 16,
-   "aiDecision": null,
-   "confidence": null,
-   "openedAt": "2026-11-21T11:15:54.447Z",
-   "barTime": "2026-11-19T16:00:00.000Z",
-   "lastBarT": 1795968000000,
-   "bars": 10,
-   "t1hit": false,
-   "mtm": -0.78,
-   "live": "ALERT_ONLY_SHADOW",
-   "alt": {
-    "be": {
-     "sl": 44.75748443,
-     "t1hit": false,
-     "out": "SL",
-     "bars": 10,
-     "gross": -1
-    },
-    "tr": {
-     "sl": 44.75748443,
-     "ext": 38.28,
-     "t1hit": false,
-     "out": "SL",
-     "bars": 10,
-     "gross": -1
-    }
-   },
-   "out": "SL",
-   "rr": -1.08,
-   "gross": -1,
-   "costR": 0.084,
-   "altBE": {
-    "out": "SL",
-    "rr": -1.08,
-    "bars": 10
-   },
-   "altTR": {
-    "out": "SL",
-    "rr": -1.08,
-    "bars": 10
-   },
-   "closedAt": "2026-11-30T16:00:52.797Z"
   }
  ],
  "seen": {
-  "DOGEUSDT|4H|ICHI|SHORT|2026-11-25T08:00:00.000Z": 1795608065719,
-  "IRYSUSDT|1H|ICHI|SHORT|2026-11-25T11:00:00.000Z": 1795608066508,
-  "XAUUSDT|4H|ICHI|SHORT|2026-11-25T08:00:00.000Z": 1795608067326,
-  "MMTUSDT|4H|LENS|LONG|2026-11-25T08:00:00.000Z": 1795608068168,
-  "DOTUSDT|1H|LENS|SHORT|2026-11-25T11:00:00.000Z": 1795608068827,
-  "INJUSDT|1H|LENS|SHORT|2026-11-25T11:00:00.000Z": 1795608069483,
-  "LTCUSDT|1H|LENS|SHORT|2026-11-25T11:00:00.000Z": 1795608070129,
-  "XAGUSDT|1H|LENS|SHORT|2026-11-25T11:00:00.000Z": 1795608070920,
   "TRUMPUSDT|4H|LENS|SHORT|2026-11-25T08:00:00.000Z": 1795608947339,
   "ENSOUSDT|1H|LENS|LONG|2026-11-25T11:00:00.000Z": 1795608947924,
   "OPUSDT|1H|LENS|SHORT|2026-11-25T11:00:00.000Z": 1795608948504,
@@ -66393,12 +66469,88 @@
   "INITUSDT|1H|LENS|LONG|2026-12-09T10:00:00.000Z": 1796814079949,
   "XLMUSDT|1H|LENS|LONG|2026-12-09T10:00:00.000Z": 1796814953528,
   "EDENUSDT|1H|LENS|LONG|2026-12-09T10:00:00.000Z": 1796814955220,
-  "TRXUSDT|1H|LENS|LONG|2026-12-09T10:00:00.000Z": 1796816757100
+  "TRXUSDT|1H|LENS|LONG|2026-12-09T10:00:00.000Z": 1796816757100,
+  "ARBUSDT|4H|ICHI|SHORT|2026-12-09T08:00:00.000Z": 1796817668759
  },
- "lastRun": "2026-12-09T11:46:00.067Z",
- "runs": 2091,
+ "lastRun": "2026-12-09T12:16:43.483Z",
+ "runs": 2092,
  "errors": [],
  "signals": [
+  {
+   "v": "sig/1",
+   "id": "ARBUSDT|4H|ICHI|SHORT|2026-12-09T08:00:00.000Z",
+   "ts": "2026-12-09T12:09:51.637Z",
+   "sym": "ARBUSDT",
+   "cls": "crypto",
+   "tf": "4H",
+   "side": "SHORT",
+   "strategy": "ICHI",
+   "stratVer": "ICHI@v137b",
+   "barClose": "2026-12-09T12:00:00.000Z",
+   "expiresAt": "2026-12-09T16:00:00.000Z",
+   "entry": 0.09989,
+   "entryZone": [
+    0.098409863,
+    0.10137014
+   ],
+   "stop": 0.10581055,
+   "t1": 0.09100918,
+   "t2": 0.08212836,
+   "rr": 3,
+   "invalidation": "بسته شدن کندل ۴ ساعته بالای 0.10581",
+   "src": "okx",
+   "status": "ALERT_ONLY_DRIFT",
+   "why": [
+    "v158 #359 drift kill-switch: ICHI|4H paused — rolling PF 0.59 < 0.8; resume manually (CFG.driftResume)",
+    "حالت سایه: AI مخالف است (SKIP 85) — نظرش ثبت شد، معامله طبق موتور باز می‌شود",
+    "رژیم بازار QUIET_RANGE (Q3) است و استراتژی‌های روندی نظیر ICHI در لیست AVOID قرار دارند",
+    "سوابق Time Machine در این نماد نشان‌دهنده امید ریاضی منفی (-0.49R در ۳۰ معامله) است"
+   ],
+   "warns": [
+    "Time Machine (رکورد ستاپ LENS همین نماد): منفی (30× · -0.49R)"
+   ],
+   "htf": "DOWN",
+   "quad": "Q3",
+   "lab": {
+    "n": 5,
+    "avg_r": -0.42,
+    "verdict": "INSUFFICIENT"
+   },
+   "ai": {
+    "decision": "SKIP",
+    "confidence": 85,
+    "mode": "shadow",
+    "size": null,
+    "counterparty": null
+   },
+   "chase": 0,
+   "volF": {
+    "fc": 5.84,
+    "ratio": 0.81,
+    "hot": false
+   },
+   "flow": {
+    "funding": -0.000205,
+    "lsRatio": 1.41,
+    "oiChg1hPct": 0.01,
+    "taker1h": 0.405
+   },
+   "sizing": {
+    "acct": 100,
+    "riskPct": 1.05,
+    "riskUSD": 1.05,
+    "slPct": 5.93,
+    "notional": 17.72,
+    "lev": 1,
+    "margin": 17.72,
+    "liqPct": 99.5,
+    "qty": 177.395
+   },
+   "setupValid": true,
+   "publishPolicy": "ACTIVE",
+   "paperResult": "DRIFT",
+   "pushed": true
+  },
   {
    "v": "sig/1",
    "id": "TRXUSDT|1H|LENS|LONG|2026-12-09T10:00:00.000Z",
@@ -86357,72 +86509,10 @@
    "setupValid": true,
    "publishPolicy": "SHADOW",
    "paperResult": "N_A"
-  },
-  {
-   "v": "sig/1",
-   "id": "COMPUSDT|1D|LENS|SHORT|2026-12-04T16:00:00.000Z",
-   "ts": "2026-12-05T22:15:55.503Z",
-   "sym": "COMPUSDT",
-   "cls": "crypto",
-   "tf": "1D",
-   "side": "SHORT",
-   "strategy": "LENS",
-   "stratVer": "LENS@v137b",
-   "barClose": "2026-12-05T16:00:00.000Z",
-   "expiresAt": "2026-12-06T16:00:00.000Z",
-   "entry": 11.6,
-   "entryZone": [
-    11.053324,
-    12.146676
-   ],
-   "stop": 13.7867056,
-   "t1": 8.3199416,
-   "t2": 5.03988321,
-   "rr": 3,
-   "invalidation": "close beyond stop 13.7867056",
-   "src": "okx",
-   "status": "ALERT_ONLY_SHADOW",
-   "why": [
-    "استراتژی LENS فقط سایه (بک‌تست: بدون لبه بعد از هزینه)"
-   ],
-   "warns": [
-    "کش‌شده از EMA50 (-5.1×ATR)",
-    "واگرایی منظم خلاف جهت (MACD)"
-   ],
-   "htf": "DOWN",
-   "quad": "Q2",
-   "lab": null,
-   "ai": null,
-   "chase": 1,
-   "volF": {
-    "fc": 27.36,
-    "ratio": 9.33,
-    "hot": true
-   },
-   "flow": {
-    "funding": -0.000034,
-    "lsRatio": 0.91,
-    "oiChg1hPct": -0.06,
-    "taker1h": 0.532
-   },
-   "sizing": {
-    "acct": 100,
-    "riskPct": 0.84,
-    "riskUSD": 0.84,
-    "slPct": 18.85,
-    "notional": 4.46,
-    "lev": 1,
-    "margin": 4.46,
-    "liqPct": 99.5,
-    "qty": 0.384483
-   },
-   "setupValid": true,
-   "publishPolicy": "SHADOW",
-   "paperResult": "N_A"
   }
  ],
  "retry": {},
- "durationSec": 24,
+ "durationSec": 955,
  "dataSrc": "okx",
  "stats": {
   "all": {
@@ -86748,9 +86838,9 @@
    "BCHUSDT",
    "UNIUSDT",
    "LINKUSDT",
-   "NMRUSDT",
-   "WLDUSDT",
    "SUIUSDT",
+   "WLDUSDT",
+   "NMRUSDT",
    "INITUSDT",
    "OKBUSDT",
    "ADAUSDT",
@@ -86761,9 +86851,9 @@
    "ALGOUSDT",
    "PONSUSDT",
    "ARBUSDT",
+   "RLSUSDT",
    "AVAXUSDT",
    "XPLUSDT",
-   "RLSUSDT",
    "INJUSDT",
    "APEUSDT",
    "TAOUSDT",
@@ -86782,8 +86872,8 @@
    "KAITOUSDT",
    "APRUSDT",
    "CRVUSDT",
-   "HUSDT",
    "MUBARAKUSDT",
+   "TIAUSDT",
    "XAUUSDT",
    "XAGUSDT"
   ],
@@ -86791,7 +86881,7 @@
    "cryptoListed": 271,
    "stocksListed": 272,
    "cryptoTop": 60,
-   "minVolUSD": 4692696,
+   "minVolUSD": 4549639,
    "total": 62,
    "crypto": 60,
    "metal": 2,
@@ -86801,11 +86891,11 @@
   "scan": {
    "symbols": 62,
    "pairs": 186,
-   "candidates": 1,
-   "deep": 1,
-   "extended": 12,
+   "candidates": 5,
+   "deep": 5,
+   "extended": 11,
    "byClass": {
-    "crypto": 1,
+    "crypto": 5,
     "metal": 0,
     "forex": 0,
     "stock": 0
@@ -86845,11 +86935,11 @@
    },
    "hits": {
     "ALERT_ONLY_LOSSCAP": 17,
-    "ALERT_ONLY_DRIFT": 7
+    "ALERT_ONLY_DRIFT": 8
    }
   },
   "judge": "roundtable:gemini-3.5-flash-lite",
-  "llmToday": 99,
+  "llmToday": 134,
   "keys": 3,
   "models": [
    "gemini-3.5-flash-lite",
@@ -86863,8 +86953,8 @@
    "google/gemma-4-26b-a4b-it:free"
   ],
   "slots": 13,
-  "slotsExhausted": 0,
-  "active": "k2:gemini-3.1-flash-lite",
+  "slotsExhausted": 3,
+  "active": "k2:gemini-3.6-flash",
   "slotTable": [
    {
     "id": "k1:gemini-3.5-flash-lite",
@@ -86895,62 +86985,62 @@
    },
    {
     "id": "k1:gemini-3.1-flash-lite",
-    "calls": 12,
-    "errors": 2,
-    "exhausted": false,
-    "reason": null,
+    "calls": 13,
+    "errors": 3,
+    "exhausted": true,
+    "reason": "daily quota",
     "lastErr": "daily — You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-",
     "cooling": false
    },
    {
     "id": "k2:gemini-3.1-flash-lite",
-    "calls": 12,
-    "errors": 2,
-    "exhausted": false,
-    "reason": null,
+    "calls": 13,
+    "errors": 3,
+    "exhausted": true,
+    "reason": "daily quota",
     "lastErr": "daily — You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-",
     "cooling": false
    },
    {
     "id": "k3:gemini-3.1-flash-lite",
-    "calls": 11,
-    "errors": 1,
+    "calls": 12,
+    "errors": 2,
+    "exhausted": true,
+    "reason": "daily quota",
+    "lastErr": "daily — You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-",
+    "cooling": false
+   },
+   {
+    "id": "k1:gemini-3.6-flash",
+    "calls": 12,
+    "errors": 5,
     "exhausted": false,
     "reason": null,
     "lastErr": "daily — You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-",
     "cooling": false
    },
    {
-    "id": "k1:gemini-3.6-flash",
-    "calls": 4,
-    "errors": 0,
-    "exhausted": false,
-    "reason": null,
-    "lastErr": null,
-    "cooling": false
-   },
-   {
     "id": "k2:gemini-3.6-flash",
-    "calls": 3,
-    "errors": 0,
+    "calls": 12,
+    "errors": 6,
     "exhausted": false,
     "reason": null,
-    "lastErr": null,
+    "lastErr": "daily — You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-",
     "cooling": false
    },
    {
     "id": "k3:gemini-3.6-flash",
-    "calls": 3,
-    "errors": 0,
+    "calls": 11,
+    "errors": 6,
     "exhausted": false,
     "reason": null,
-    "lastErr": null,
+    "lastErr": "daily — You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-",
     "cooling": false
    },
    {
     "id": "or:nvidia/nemotron-3-ultra-550b-a55b:free",
-    "calls": 0,
-    "errors": 0,
+    "calls": 7,
+    "errors": 2,
     "exhausted": false,
     "reason": null,
     "lastErr": null,
@@ -86985,15 +87075,15 @@
    }
   ],
   "llmRaw": [
-   "k3:gemini-3.1-flash-lite HTTP 429 { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \", \"status\": \"RESOURCE_EXHAUSTED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.Help\", \"links\": [ { \"description\": \"Learn more about Gemini API quotas\", \"url\": \"https://aistudio.google.com/docs/rate-limits\" } ] } ]",
-   "k2:gemini-3.1-flash-lite HTTP 429 { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \", \"status\": \"RESOURCE_EXHAUSTED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.Help\", \"links\": [ { \"description\": \"Learn more about Gemini API quotas\", \"url\": \"https://aistudio.google.com/docs/rate-limits\" } ] } ]",
-   "k1:gemini-3.1-flash-lite HTTP 429 { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \", \"status\": \"RESOURCE_EXHAUSTED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.Help\", \"links\": [ { \"description\": \"Learn more about Gemini API quotas\", \"url\": \"https://aistudio.google.com/docs/rate-limits\" } ] } ]",
-   "k3:gemini-3.5-flash-lite HTTP 429 { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \", \"status\": \"RESOURCE_EXHAUSTED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.Help\", \"links\": [ { \"description\": \"Learn more about Gemini API quotas\", \"url\": \"https://aistudio.google.com/docs/rate-limits\" } ] } ]"
+   "k1:gemini-3.6-flash HTTP 429 { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \", \"status\": \"RESOURCE_EXHAUSTED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.Help\", \"links\": [ { \"description\": \"Learn more about Gemini API quotas\", \"url\": \"https://aistudio.google.com/docs/rate-limits\" } ] } ]",
+   "k3:gemini-3.6-flash HTTP 429 { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \", \"status\": \"RESOURCE_EXHAUSTED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.Help\", \"links\": [ { \"description\": \"Learn more about Gemini API quotas\", \"url\": \"https://aistudio.google.com/docs/rate-limits\" } ] } ]",
+   "k2:gemini-3.6-flash HTTP 429 { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \", \"status\": \"RESOURCE_EXHAUSTED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.Help\", \"links\": [ { \"description\": \"Learn more about Gemini API quotas\", \"url\": \"https://aistudio.google.com/docs/rate-limits\" } ] } ]",
+   "k2:gemini-3.1-flash-lite HTTP 429 { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \", \"status\": \"RESOURCE_EXHAUSTED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.Help\", \"links\": [ { \"description\": \"Learn more about Gemini API quotas\", \"url\": \"https://aistudio.google.com/docs/rate-limits\" } ] } ]"
   ],
   "llmBudget": {
-   "left": 108,
+   "left": 57,
    "tot": 207,
-   "frac": 0.5217391304347826
+   "frac": 0.2753623188405797
   },
   "requireAI": true,
   "paperTrade": true,
@@ -87016,24 +87106,24 @@
    "sideSizeMult": {},
    "q4Size": 0.5,
    "cooldownBars": 6,
-   "cooldownSkipped": 19613,
-   "aiTextStripped": 19
+   "cooldownSkipped": 19621,
+   "aiTextStripped": 20
   }
  },
  "universeInfo": {
   "cryptoListed": 271,
   "stocksListed": 272,
   "cryptoTop": 60,
-  "minVolUSD": 4692696
+  "minVolUSD": 4549639
  },
  "scan": {
   "symbols": 62,
   "pairs": 186,
-  "candidates": 1,
-  "deep": 1,
-  "extended": 12,
+  "candidates": 5,
+  "deep": 5,
+  "extended": 11,
   "byClass": {
-   "crypto": 1,
+   "crypto": 5,
    "metal": 0,
    "forex": 0,
    "stock": 0
@@ -87042,7 +87132,7 @@
  "llm": {
   "day": "2026-12-09",
   "v": 6,
-  "calls": 99,
+  "calls": 134,
   "slots": {
    "k1:gemini-3.5-flash-lite": {
     "calls": 18,
@@ -87075,54 +87165,73 @@
     "cooldownUntil": 1796790766969
    },
    "k1:gemini-3.1-flash-lite": {
-    "calls": 12,
-    "exhausted": false,
-    "errors": 2,
-    "r429": 1,
+    "calls": 13,
+    "exhausted": true,
+    "errors": 3,
+    "r429": 2,
     "lastErr": "daily — You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-",
-    "lastErrAt": 1796774496090,
-    "d429": 1,
-    "cooldownUntil": 1796810539490
+    "lastErrAt": 1796817683562,
+    "d429": 2,
+    "cooldownUntil": 1796810539490,
+    "reason": "daily quota"
    },
    "k2:gemini-3.1-flash-lite": {
-    "calls": 12,
-    "exhausted": false,
-    "errors": 2,
-    "r429": 1,
+    "calls": 13,
+    "exhausted": true,
+    "errors": 3,
+    "r429": 2,
     "lastErr": "daily — You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-",
-    "lastErrAt": 1796774500593,
-    "d429": 1,
-    "cooldownUntil": 1796803522814
+    "lastErrAt": 1796817688063,
+    "d429": 2,
+    "cooldownUntil": 1796803522814,
+    "reason": "daily quota"
    },
    "k3:gemini-3.1-flash-lite": {
-    "calls": 11,
-    "exhausted": false,
-    "errors": 1,
-    "r429": 1,
+    "calls": 12,
+    "exhausted": true,
+    "errors": 2,
+    "r429": 2,
     "lastErr": "daily — You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-",
-    "lastErrAt": 1796774505117,
-    "d429": 1,
-    "cooldownUntil": 1796774595117
+    "lastErrAt": 1796817679103,
+    "d429": 2,
+    "cooldownUntil": 1796774595117,
+    "reason": "daily quota"
    },
    "k1:gemini-3.6-flash": {
-    "calls": 4,
+    "calls": 12,
     "exhausted": false,
-    "errors": 0
+    "errors": 5,
+    "r429": 1,
+    "lastErr": "daily — You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-",
+    "lastErrAt": 1796817701562,
+    "d429": 1,
+    "cooldownUntil": 1796818565178
    },
    "k2:gemini-3.6-flash": {
-    "calls": 3,
+    "calls": 12,
     "exhausted": false,
-    "errors": 0
+    "errors": 6,
+    "r429": 1,
+    "lastErr": "daily — You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-",
+    "lastErrAt": 1796817692552,
+    "d429": 1,
+    "cooldownUntil": 1796818570898
    },
    "k3:gemini-3.6-flash": {
-    "calls": 3,
+    "calls": 11,
     "exhausted": false,
-    "errors": 0
+    "errors": 6,
+    "r429": 1,
+    "lastErr": "daily — You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-",
+    "lastErrAt": 1796817697065,
+    "d429": 1,
+    "cooldownUntil": 1796818572960
    },
    "or:nvidia/nemotron-3-ultra-550b-a55b:free": {
-    "calls": 0,
+    "calls": 7,
     "exhausted": false,
-    "errors": 0
+    "errors": 2,
+    "cooldownUntil": 1796818198908
    },
    "or:google/gemma-4-31b-it:free": {
     "calls": 0,
@@ -87140,13 +87249,14 @@
     "errors": 0
    }
   },
-  "active": "k2:gemini-3.1-flash-lite",
+  "active": "k2:gemini-3.6-flash",
   "raw": [
-   "k3:gemini-3.1-flash-lite HTTP 429 { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \", \"status\": \"RESOURCE_EXHAUSTED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.Help\", \"links\": [ { \"description\": \"Learn more about Gemini API quotas\", \"url\": \"https://aistudio.google.com/docs/rate-limits\" } ] } ]",
-   "k2:gemini-3.1-flash-lite HTTP 429 { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \", \"status\": \"RESOURCE_EXHAUSTED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.Help\", \"links\": [ { \"description\": \"Learn more about Gemini API quotas\", \"url\": \"https://aistudio.google.com/docs/rate-limits\" } ] } ]",
-   "k1:gemini-3.1-flash-lite HTTP 429 { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \", \"status\": \"RESOURCE_EXHAUSTED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.Help\", \"links\": [ { \"description\": \"Learn more about Gemini API quotas\", \"url\": \"https://aistudio.google.com/docs/rate-limits\" } ] } ]",
-   "k3:gemini-3.5-flash-lite HTTP 429 { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \", \"status\": \"RESOURCE_EXHAUSTED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.Help\", \"links\": [ { \"description\": \"Learn more about Gemini API quotas\", \"url\": \"https://aistudio.google.com/docs/rate-limits\" } ] } ]"
-  ]
+   "k1:gemini-3.6-flash HTTP 429 { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \", \"status\": \"RESOURCE_EXHAUSTED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.Help\", \"links\": [ { \"description\": \"Learn more about Gemini API quotas\", \"url\": \"https://aistudio.google.com/docs/rate-limits\" } ] } ]",
+   "k3:gemini-3.6-flash HTTP 429 { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \", \"status\": \"RESOURCE_EXHAUSTED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.Help\", \"links\": [ { \"description\": \"Learn more about Gemini API quotas\", \"url\": \"https://aistudio.google.com/docs/rate-limits\" } ] } ]",
+   "k2:gemini-3.6-flash HTTP 429 { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \", \"status\": \"RESOURCE_EXHAUSTED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.Help\", \"links\": [ { \"description\": \"Learn more about Gemini API quotas\", \"url\": \"https://aistudio.google.com/docs/rate-limits\" } ] } ]",
+   "k2:gemini-3.1-flash-lite HTTP 429 { \"error\": { \"code\": 429, \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \", \"status\": \"RESOURCE_EXHAUSTED\", \"details\": [ { \"@type\": \"type.googleapis.com/google.rpc.Help\", \"links\": [ { \"description\": \"Learn more about Gemini API quotas\", \"url\": \"https://aistudio.google.com/docs/rate-limits\" } ] } ]"
+  ],
+  "switched": 3
  },
  "macroCache": {
   "crypto": {
@@ -87218,26 +87328,26 @@
    "n": 600,
    "win": 44,
    "avg": 0.07,
-   "total": 42.03,
-   "pf": 1.12,
+   "total": 40.33,
+   "pf": 1.11,
    "maxDD": 64.78
   },
   "byVerdict": {
+   "RULES_REJECTED": {
+    "n": 347,
+    "win": 44,
+    "avg": 0.07,
+    "total": 25.54,
+    "pf": 1.12,
+    "maxDD": 39.51
+   },
    "SHADOW_ONLY": {
-    "n": 253,
+    "n": 250,
     "win": 44,
     "avg": 0.06,
-    "total": 14.5,
-    "pf": 1.09,
+    "total": 15.44,
+    "pf": 1.1,
     "maxDD": 41.11
-   },
-   "RULES_REJECTED": {
-    "n": 344,
-    "win": 44,
-    "avg": 0.08,
-    "total": 28.18,
-    "pf": 1.14,
-    "maxDD": 39.51
    },
    "AI_REJECTED": {
     "n": 2,
@@ -87267,6 +87377,14 @@
    }
   },
   "byAiDecision": {
+   "no AI": {
+    "n": 487,
+    "win": 44,
+    "avg": 0.09,
+    "total": 42.14,
+    "pf": 1.14,
+    "maxDD": 49.1
+   },
    "AI against/WAIT": {
     "n": 70,
     "win": 43,
@@ -87275,14 +87393,6 @@
     "pf": 1.05,
     "maxDD": 15.44
    },
-   "no AI": {
-    "n": 486,
-    "win": 44,
-    "avg": 0.09,
-    "total": 42.69,
-    "pf": 1.15,
-    "maxDD": 49.1
-   },
    "AI against/SKIP": {
     "n": 43,
     "win": 42,
@@ -87290,58 +87400,50 @@
     "total": -4.05,
     "pf": 0.85,
     "maxDD": 10.85
-   },
-   "AI agrees": {
-    "n": 1,
-    "win": 100,
-    "avg": 1.15,
-    "total": 1.15,
-    "pf": null,
-    "maxDD": 0
    }
   },
   "byChase": {
-   "normal": {
-    "n": 425,
-    "win": 44,
-    "avg": 0.1,
-    "total": 41.58,
-    "pf": 1.16,
-    "maxDD": 50.75
-   },
    "extended": {
-    "n": 175,
+    "n": 174,
     "win": 43,
     "avg": 0,
-    "total": 0.45,
-    "pf": 1,
+    "total": 0.74,
+    "pf": 1.01,
     "maxDD": 19.37
+   },
+   "normal": {
+    "n": 426,
+    "win": 44,
+    "avg": 0.09,
+    "total": 39.59,
+    "pf": 1.15,
+    "maxDD": 50.75
    }
   },
   "byStrategy": {
    "LENS": {
     "n": 505,
-    "win": 46,
-    "avg": 0.12,
-    "total": 60.28,
-    "pf": 1.2,
+    "win": 45,
+    "avg": 0.11,
+    "total": 57.31,
+    "pf": 1.19,
     "maxDD": 54.39
    },
    "ICHI": {
-    "n": 75,
-    "win": 40,
-    "avg": -0.07,
-    "total": -5.05,
+    "n": 76,
+    "win": 41,
+    "avg": -0.06,
+    "total": -4.86,
     "pf": 0.9,
     "maxDD": 16.38
    },
    "DONCHIAN20": {
-    "n": 16,
+    "n": 15,
     "win": 13,
-    "avg": -0.76,
-    "total": -12.1,
-    "pf": 0.16,
-    "maxDD": 12.1
+    "avg": -0.73,
+    "total": -11.02,
+    "pf": 0.17,
+    "maxDD": 11.02
    },
    "SWEEP": {
     "n": 4,
@@ -87354,28 +87456,28 @@
   },
   "byQuad": {
    "Q3": {
-    "n": 214,
+    "n": 217,
     "win": 41,
-    "avg": 0.02,
-    "total": 3.38,
-    "pf": 1.02,
+    "avg": 0,
+    "total": 0.74,
+    "pf": 1.01,
     "maxDD": 38.4
    },
    "Q2": {
-    "n": 143,
+    "n": 142,
     "win": 46,
     "avg": 0.13,
-    "total": 17.99,
-    "pf": 1.23,
+    "total": 19.07,
+    "pf": 1.24,
     "maxDD": 23.56
    },
    "Q1": {
-    "n": 47,
-    "win": 30,
-    "avg": -0.44,
-    "total": -20.81,
-    "pf": 0.44,
-    "maxDD": 21.96
+    "n": 45,
+    "win": 29,
+    "avg": -0.47,
+    "total": -20.95,
+    "pf": 0.42,
+    "maxDD": 20.95
    },
    "Q4": {
     "n": 196,
@@ -87387,6 +87489,22 @@
    }
   },
   "byHour": {
+   "10Z": {
+    "n": 26,
+    "win": 58,
+    "avg": 0.11,
+    "total": 2.89,
+    "pf": 1.24,
+    "maxDD": 4.71
+   },
+   "00Z": {
+    "n": 40,
+    "win": 43,
+    "avg": 0.06,
+    "total": 2.47,
+    "pf": 1.1,
+    "maxDD": 7.71
+   },
    "02Z": {
     "n": 12,
     "win": 25,
@@ -87394,14 +87512,6 @@
     "total": -8.14,
     "pf": 0.22,
     "maxDD": 8.14
-   },
-   "00Z": {
-    "n": 38,
-    "win": 42,
-    "avg": 0.09,
-    "total": 3.31,
-    "pf": 1.14,
-    "maxDD": 7.71
    },
    "21Z": {
     "n": 21,
@@ -87451,14 +87561,6 @@
     "pf": 1.41,
     "maxDD": 10.76
    },
-   "10Z": {
-    "n": 25,
-    "win": 60,
-    "avg": 0.19,
-    "total": 4.69,
-    "pf": 1.45,
-    "maxDD": 4.71
-   },
    "15Z": {
     "n": 11,
     "win": 45,
@@ -87468,19 +87570,19 @@
     "maxDD": 2.23
    },
    "16Z": {
-    "n": 57,
-    "win": 32,
-    "avg": -0.25,
-    "total": -14.12,
-    "pf": 0.65,
-    "maxDD": 15.78
+    "n": 55,
+    "win": 33,
+    "avg": -0.22,
+    "total": -12.03,
+    "pf": 0.69,
+    "maxDD": 13.69
    },
    "20Z": {
-    "n": 33,
-    "win": 39,
-    "avg": 0.11,
-    "total": 3.58,
-    "pf": 1.17,
+    "n": 32,
+    "win": 38,
+    "avg": 0.08,
+    "total": 2.43,
+    "pf": 1.11,
     "maxDD": 10.7
    },
    "17Z": {
@@ -87580,20 +87682,14 @@
     "maxDD": 4.48
    }
   },
-  "open": 125,
+  "open": 123,
   "dupSkipped": 944
  },
  "shadowDup": 944,
  "judgeReport": {
   "mode": "shadow",
   "agree": {
-   "n": 1,
-   "avg_r": 1.15,
-   "avg": 1.15,
-   "win": 100,
-   "pf": null,
-   "total_r": 1.1,
-   "se": 1
+   "n": 0
   },
   "against": {
    "n": 111,
@@ -87604,25 +87700,15 @@
    "total_r": -6.1,
    "se": 0.128
   },
-  "byConf": {
-   "65-79": {
-    "n": 1,
-    "avg_r": 1.15,
-    "avg": 1.15,
-    "win": 100,
-    "pf": null,
-    "total_r": 1.1,
-    "se": 1
-   }
-  },
+  "byConf": {},
   "verdict": "INSUFFICIENT",
-  "detail": "n agree=1, against=111 (need ≥40 each)",
+  "detail": "n agree=0, against=111 (need ≥40 each)",
   "calibration": {
-   "n": 110,
-   "baseRate": 0.464,
-   "brier": 0.2462,
-   "brierRef": 0.2487,
-   "skill": 0.01,
+   "n": 109,
+   "baseRate": 0.459,
+   "brier": 0.2466,
+   "brierRef": 0.2483,
+   "skill": 0.007,
    "buckets": {
     "20-40": {
      "n": 61,
@@ -87630,9 +87716,9 @@
      "real": 0.39
     },
     "40-60": {
-     "n": 48,
+     "n": 47,
      "pred": 0.44,
-     "real": 0.56
+     "real": 0.55
     },
     "0-20": {
      "n": 1,
@@ -87642,32 +87728,32 @@
    },
    "note": "skill>0 = judge beats the base rate; well-calibrated when pred≈real per bucket"
   },
-  "asOf": "2026-12-09T11:46:00.071Z"
+  "asOf": "2026-12-09T12:16:43.491Z"
  },
  "shadowIndep": {
   "n": 600,
   "clusters": 34,
   "clusterStats": {
    "n": 34,
-   "win": 50,
-   "avg": 0.07,
-   "total": 2.47,
-   "pf": 1.23,
-   "maxDD": 3.94
+   "win": 47,
+   "avg": 0.05,
+   "total": 1.71,
+   "pf": 1.16,
+   "maxDD": 4.82
   },
   "topDayShare": 0.14,
   "maxSameDir": 75,
   "days": [
    {
     "day": "2026-12-09",
-    "long": 2,
+    "long": 5,
     "short": 5,
-    "n": 7,
-    "win": 14,
-    "avg": -0.66,
-    "total": -4.63,
-    "pf": 0.32,
-    "maxDD": 4.63
+    "n": 10,
+    "win": 20,
+    "avg": -0.73,
+    "total": -7.27,
+    "pf": 0.25,
+    "maxDD": 7.27
    },
    {
     "day": "2026-12-08",
@@ -87822,9 +87908,9 @@
    },
    {
     "k": "2026-12-09 LONG",
-    "n": 2,
-    "rr": 0.58,
-    "win": 50
+    "n": 5,
+    "rr": -0.3,
+    "win": 40
    },
    {
     "k": "2026-12-08 SHORT",
@@ -87878,14 +87964,14 @@
   "warn": false
  },
  "reconcile": {
-  "approved": 256,
+  "approved": 253,
   "byLive": {
    "shadow-only": {
-    "n": 253,
+    "n": 250,
     "win": 44,
     "avg": 0.06,
-    "total": 14.5,
-    "pf": 1.09,
+    "total": 15.44,
+    "pf": 1.1,
     "maxDD": 41.11
    },
    "ALERT_ONLY_DRIFT": {
@@ -87923,20 +88009,20 @@
     "maxDD": 35.32
    },
    "shadow-only 4H": {
-    "n": 60,
+    "n": 59,
     "win": 58,
-    "avg": 0.51,
-    "total": 30.52,
-    "pf": 2.15,
+    "avg": 0.5,
+    "total": 29.37,
+    "pf": 2.11,
     "maxDD": 11.38
    },
    "shadow-only 1D": {
-    "n": 26,
-    "win": 23,
-    "avg": -0.52,
-    "total": -13.53,
-    "pf": 0.34,
-    "maxDD": 13.53
+    "n": 24,
+    "win": 25,
+    "avg": -0.48,
+    "total": -11.44,
+    "pf": 0.38,
+    "maxDD": 11.44
    },
    "ALERT_ONLY_DRIFT 4H": {
     "n": 1,
@@ -89026,7 +89112,7 @@
    "side": "SHORT"
   },
   "ARBUSDT|4H|ICHI": {
-   "t": 1796529600000,
+   "t": 1796803200000,
    "side": "SHORT"
   },
   "ENAUSDT|4H|ICHI": {
@@ -90250,44 +90336,44 @@
    "side": "LONG"
   }
  },
- "cooldownSkipped": 19613,
+ "cooldownSkipped": 19621,
  "altExits": {
   "note": "paired shadow A/B of exit variants on the same trades (v111): BE after T1 / 3×ATR chandelier vs base — decision only after ≥100 pairs",
   "beAfterT1": {
    "n": 607,
-   "avgBase": 0.065,
-   "avgAlt": 0.05,
-   "diff": -0.015,
+   "avgBase": 0.062,
+   "avgAlt": 0.049,
+   "diff": -0.014,
    "se": 0.013,
-   "t": -1.18
+   "t": -1.06
   },
   "trail3atr": {
    "n": 607,
-   "avgBase": 0.065,
-   "avgAlt": 0.027,
-   "diff": -0.038,
+   "avgBase": 0.062,
+   "avgAlt": 0.025,
+   "diff": -0.037,
    "se": 0.021,
-   "t": -1.8
+   "t": -1.76
   }
  },
- "aiTextStripped": 19,
+ "aiTextStripped": 20,
  "railHits": {
   "ALERT_ONLY_LOSSCAP": 17,
-  "ALERT_ONLY_DRIFT": 7
+  "ALERT_ONLY_DRIFT": 8
  },
  "cumR": 10.23,
  "cumUSD": 98.23,
  "filterReport": {
-  "generatedAt": "2026-12-09T11:46:00.072Z",
+  "generatedAt": "2026-12-09T12:16:43.491Z",
   "minClusters": 20,
   "week": {
    "AI judge (keep only agree)": {
     "all": {
-     "n": 88,
-     "clusters": 16,
-     "avg": 0.182,
-     "clAvg": 0.047,
-     "sum": 15.99
+     "n": 86,
+     "clusters": 15,
+     "avg": 0.215,
+     "clAvg": 0.184,
+     "sum": 18.49
     },
     "kept": {
      "n": 0,
@@ -90296,14 +90382,14 @@
      "sum": 0
     },
     "dropped": {
-     "n": 88,
-     "clusters": 16,
-     "avg": 0.182,
-     "clAvg": 0.047,
-     "sum": 15.99
+     "n": 86,
+     "clusters": 15,
+     "avg": 0.215,
+     "clAvg": 0.184,
+     "sum": 18.49
     },
     "verdict": "inconclusive",
-    "why": "need ≥20 clusters on both arms (have 0/16)"
+    "why": "need ≥20 clusters on both arms (have 0/15)"
    },
    "AI size: drop HALF-size calls": {
     "all": {
@@ -90329,178 +90415,178 @@
    },
    "vol forecast: drop hot days (HAR-RV)": {
     "all": {
-     "n": 463,
+     "n": 458,
      "clusters": 16,
-     "avg": 0.144,
-     "clAvg": -0.087,
-     "sum": 66.6
+     "avg": 0.159,
+     "clAvg": -0.069,
+     "sum": 72.96
     },
     "kept": {
-     "n": 214,
+     "n": 212,
      "clusters": 16,
-     "avg": 0.378,
-     "clAvg": -0.06,
-     "sum": 80.94
+     "avg": 0.397,
+     "clAvg": -0.041,
+     "sum": 84.13
     },
     "dropped": {
-     "n": 249,
+     "n": 246,
      "clusters": 15,
-     "avg": -0.058,
-     "clAvg": -0.202,
-     "sum": -14.34
+     "avg": -0.045,
+     "clAvg": -0.197,
+     "sum": -11.17
     },
     "verdict": "inconclusive",
     "why": "need ≥20 clusters on both arms (have 16/15)"
    },
    "ADX < 30": {
     "all": {
-     "n": 475,
+     "n": 469,
      "clusters": 16,
-     "avg": 0.176,
-     "clAvg": -0.064,
-     "sum": 83.64
+     "avg": 0.189,
+     "clAvg": -0.062,
+     "sum": 88.56
     },
     "kept": {
-     "n": 284,
+     "n": 281,
      "clusters": 16,
-     "avg": 0.35,
-     "clAvg": 0.013,
-     "sum": 99.43
+     "avg": 0.356,
+     "clAvg": -0.006,
+     "sum": 99.97
     },
     "dropped": {
-     "n": 191,
+     "n": 188,
      "clusters": 14,
-     "avg": -0.083,
-     "clAvg": -0.213,
-     "sum": -15.79
+     "avg": -0.061,
+     "clAvg": -0.18,
+     "sum": -11.41
     },
     "verdict": "inconclusive",
     "why": "need ≥20 clusters on both arms (have 16/14)"
    },
    "HTF aligned": {
     "all": {
-     "n": 475,
+     "n": 469,
      "clusters": 16,
-     "avg": 0.176,
-     "clAvg": -0.064,
-     "sum": 83.64
+     "avg": 0.189,
+     "clAvg": -0.062,
+     "sum": 88.56
     },
     "kept": {
-     "n": 269,
+     "n": 264,
      "clusters": 16,
-     "avg": 0.427,
-     "clAvg": -0.013,
-     "sum": 114.89
+     "avg": 0.447,
+     "clAvg": 0.013,
+     "sum": 117.89
     },
     "dropped": {
-     "n": 206,
+     "n": 205,
      "clusters": 16,
-     "avg": -0.152,
-     "clAvg": -0.234,
-     "sum": -31.25
+     "avg": -0.143,
+     "clAvg": -0.231,
+     "sum": -29.33
     },
     "verdict": "inconclusive",
     "why": "need ≥20 clusters on both arms (have 16/16)"
    },
    "exclude Q4": {
     "all": {
-     "n": 482,
+     "n": 476,
      "clusters": 16,
-     "avg": 0.168,
-     "clAvg": -0.073,
-     "sum": 80.83
+     "avg": 0.18,
+     "clAvg": -0.071,
+     "sum": 85.75
     },
     "kept": {
-     "n": 337,
+     "n": 335,
      "clusters": 16,
-     "avg": 0.093,
-     "clAvg": -0.148,
-     "sum": 31.4
+     "avg": 0.103,
+     "clAvg": -0.117,
+     "sum": 34.62
     },
     "dropped": {
-     "n": 145,
+     "n": 141,
      "clusters": 14,
-     "avg": 0.341,
-     "clAvg": 0.152,
-     "sum": 49.43
+     "avg": 0.363,
+     "clAvg": 0.111,
+     "sum": 51.13
     },
     "verdict": "inconclusive",
     "why": "need ≥20 clusters on both arms (have 16/14)"
    },
    "no extended entries": {
     "all": {
-     "n": 482,
+     "n": 476,
      "clusters": 16,
-     "avg": 0.168,
-     "clAvg": -0.073,
-     "sum": 80.83
+     "avg": 0.18,
+     "clAvg": -0.071,
+     "sum": 85.75
     },
     "kept": {
-     "n": 336,
+     "n": 332,
      "clusters": 16,
-     "avg": 0.209,
-     "clAvg": -0.099,
-     "sum": 70.07
+     "avg": 0.222,
+     "clAvg": -0.088,
+     "sum": 73.63
     },
     "dropped": {
-     "n": 146,
+     "n": 144,
      "clusters": 15,
-     "avg": 0.074,
-     "clAvg": -0.148,
-     "sum": 10.76
+     "avg": 0.084,
+     "clAvg": -0.159,
+     "sum": 12.12
     },
     "verdict": "inconclusive",
     "why": "need ≥20 clusters on both arms (have 16/15)"
    },
    "setup score ≥4": {
     "all": {
-     "n": 467,
+     "n": 461,
      "clusters": 16,
-     "avg": 0.187,
-     "clAvg": -0.054,
-     "sum": 87.36
+     "avg": 0.2,
+     "clAvg": -0.052,
+     "sum": 92.28
     },
     "kept": {
-     "n": 289,
+     "n": 283,
      "clusters": 16,
-     "avg": 0.241,
-     "clAvg": -0.094,
-     "sum": 69.75
+     "avg": 0.259,
+     "clAvg": -0.103,
+     "sum": 73.41
     },
     "dropped": {
      "n": 178,
      "clusters": 16,
-     "avg": 0.099,
-     "clAvg": -0.011,
-     "sum": 17.61
+     "avg": 0.106,
+     "clAvg": -0.015,
+     "sum": 18.87
     },
     "verdict": "inconclusive",
     "why": "need ≥20 clusters on both arms (have 16/16)"
    },
    "setup score ≥5": {
     "all": {
-     "n": 467,
+     "n": 461,
      "clusters": 16,
-     "avg": 0.187,
-     "clAvg": -0.054,
-     "sum": 87.36
+     "avg": 0.2,
+     "clAvg": -0.052,
+     "sum": 92.28
     },
     "kept": {
-     "n": 142,
-     "clusters": 16,
+     "n": 140,
+     "clusters": 15,
      "avg": 0.173,
-     "clAvg": -0.021,
-     "sum": 24.63
+     "clAvg": -0.114,
+     "sum": 24.26
     },
     "dropped": {
-     "n": 325,
+     "n": 321,
      "clusters": 16,
-     "avg": 0.193,
-     "clAvg": -0.039,
-     "sum": 62.73
+     "avg": 0.212,
+     "clAvg": -0.022,
+     "sum": 68.02
     },
     "verdict": "inconclusive",
-    "why": "need ≥20 clusters on both arms (have 16/16)"
+    "why": "need ≥20 clusters on both arms (have 15/16)"
    },
    "orderflow: 5m flow aligned": {
     "all": {
@@ -90614,36 +90700,36 @@
    },
    "flow: funding aligned (contrarian)": {
     "all": {
-     "n": 199,
+     "n": 198,
      "clusters": 16,
-     "avg": 0.029,
-     "clAvg": -0.277,
-     "sum": 5.83
+     "avg": 0.037,
+     "clAvg": -0.288,
+     "sum": 7.38
     },
     "kept": {
-     "n": 110,
+     "n": 108,
      "clusters": 14,
-     "avg": 0.072,
-     "clAvg": -0.105,
-     "sum": 7.94
+     "avg": 0.105,
+     "clAvg": -0.12,
+     "sum": 11.29
     },
     "dropped": {
-     "n": 89,
+     "n": 90,
      "clusters": 15,
-     "avg": -0.024,
-     "clAvg": -0.41,
-     "sum": -2.11
+     "avg": -0.043,
+     "clAvg": -0.425,
+     "sum": -3.91
     },
     "verdict": "inconclusive",
     "why": "need ≥20 clusters on both arms (have 14/15)"
    },
    "flow: crowd L/S aligned (contrarian)": {
     "all": {
-     "n": 400,
+     "n": 399,
      "clusters": 16,
-     "avg": 0.202,
-     "clAvg": -0.053,
-     "sum": 80.62
+     "avg": 0.206,
+     "clAvg": -0.059,
+     "sum": 82.21
     },
     "kept": {
      "n": 251,
@@ -90653,131 +90739,130 @@
      "sum": 108.97
     },
     "dropped": {
-     "n": 149,
+     "n": 148,
      "clusters": 16,
-     "avg": -0.19,
-     "clAvg": 0.083,
-     "sum": -28.35
+     "avg": -0.181,
+     "clAvg": 0.078,
+     "sum": -26.76
     },
     "verdict": "inconclusive",
     "why": "need ≥20 clusters on both arms (have 16/16)"
    },
    "flow: OI rising 1h": {
     "all": {
-     "n": 442,
+     "n": 439,
      "clusters": 16,
-     "avg": 0.175,
-     "clAvg": -0.071,
-     "sum": 77.54
+     "avg": 0.185,
+     "clAvg": -0.073,
+     "sum": 81.23
     },
     "kept": {
-     "n": 197,
+     "n": 194,
      "clusters": 16,
-     "avg": 0.09,
+     "avg": 0.114,
      "clAvg": 0.052,
-     "sum": 17.67
+     "sum": 22.13
     },
     "dropped": {
      "n": 245,
      "clusters": 16,
-     "avg": 0.244,
-     "clAvg": -0.302,
-     "sum": 59.87
+     "avg": 0.241,
+     "clAvg": -0.31,
+     "sum": 59.1
     },
     "verdict": "inconclusive",
     "why": "need ≥20 clusters on both arms (have 16/16)"
    },
    "flow: taker 1h aligned": {
     "all": {
-     "n": 153,
+     "n": 155,
      "clusters": 15,
-     "avg": 0.329,
-     "clAvg": -0.206,
-     "sum": 50.32
+     "avg": 0.314,
+     "clAvg": -0.199,
+     "sum": 48.74
     },
     "kept": {
-     "n": 101,
+     "n": 102,
      "clusters": 15,
-     "avg": 0.406,
-     "clAvg": -0.151,
-     "sum": 41
+     "avg": 0.385,
+     "clAvg": -0.162,
+     "sum": 39.23
     },
     "dropped": {
-     "n": 52,
+     "n": 53,
      "clusters": 14,
      "avg": 0.179,
-     "clAvg": -0.342,
-     "sum": 9.32
+     "clAvg": -0.294,
+     "sum": 9.51
     },
     "verdict": "inconclusive",
     "why": "need ≥20 clusters on both arms (have 15/14)"
    },
    "session: exclude 16:00 UTC candle": {
     "all": {
-     "n": 130,
+     "n": 126,
      "clusters": 15,
-     "avg": 0.579,
-     "clAvg": 0.013,
-     "sum": 75.25
+     "avg": 0.612,
+     "clAvg": 0.086,
+     "sum": 77.15
     },
     "kept": {
-     "n": 117,
+     "n": 114,
      "clusters": 15,
-     "avg": 0.548,
-     "clAvg": 0.025,
-     "sum": 64.08
+     "avg": 0.591,
+     "clAvg": 0.102,
+     "sum": 67.42
     },
     "dropped": {
-     "n": 13,
-     "clusters": 8,
-     "avg": 0.859,
-     "clAvg": 0.264,
-     "sum": 11.17
+     "n": 12,
+     "clusters": 7,
+     "avg": 0.811,
+     "clAvg": 0.096,
+     "sum": 9.73
     },
     "verdict": "inconclusive",
-    "why": "need ≥20 clusters on both arms (have 15/8)"
+    "why": "need ≥20 clusters on both arms (have 15/7)"
    },
    "session: 00:00 UTC candle only": {
     "all": {
-     "n": 130,
+     "n": 126,
      "clusters": 15,
-     "avg": 0.579,
-     "clAvg": 0.013,
-     "sum": 75.25
+     "avg": 0.612,
+     "clAvg": 0.086,
+     "sum": 77.15
     },
     "kept": {
-     "n": 18,
-     "clusters": 7,
-     "avg": -0.364,
-     "clAvg": 0.105,
-     "sum": -6.56
+     "n": 16,
+     "clusters": 6,
+     "avg": -0.267,
+     "clAvg": 0.063,
+     "sum": -4.28
     },
     "dropped": {
-     "n": 112,
+     "n": 110,
      "clusters": 15,
-     "avg": 0.73,
-     "clAvg": 0.082,
-     "sum": 81.81
+     "avg": 0.74,
+     "clAvg": 0.105,
+     "sum": 81.43
     },
     "verdict": "inconclusive",
-    "why": "need ≥20 clusters on both arms (have 7/15)"
+    "why": "need ≥20 clusters on both arms (have 6/15)"
    }
   },
   "allTime": {
    "AI judge (keep only agree)": {
     "all": {
-     "n": 114,
+     "n": 113,
      "clusters": 19,
-     "avg": -0.006,
-     "clAvg": -0.051,
-     "sum": -0.66
+     "avg": -0.016,
+     "clAvg": -0.074,
+     "sum": -1.81
     },
     "kept": {
-     "n": 1,
-     "clusters": 1,
-     "avg": 1.15,
-     "clAvg": 1.15,
-     "sum": 1.15
+     "n": 0,
+     "clusters": 0,
+     "avg": null,
+     "sum": 0
     },
     "dropped": {
      "n": 113,
@@ -90787,7 +90872,7 @@
      "sum": -1.81
     },
     "verdict": "inconclusive",
-    "why": "need ≥20 clusters on both arms (have 1/19)"
+    "why": "need ≥20 clusters on both arms (have 0/19)"
    },
    "AI size: drop HALF-size calls": {
     "all": {
@@ -90813,93 +90898,93 @@
    },
    "vol forecast: drop hot days (HAR-RV)": {
     "all": {
-     "n": 561,
+     "n": 564,
      "clusters": 20,
-     "avg": 0.05,
-     "clAvg": -0.127,
-     "sum": 28.16
+     "avg": 0.045,
+     "clAvg": -0.134,
+     "sum": 25.52
     },
     "kept": {
-     "n": 285,
+     "n": 287,
      "clusters": 20,
-     "avg": 0.15,
-     "clAvg": -0.108,
-     "sum": 42.89
+     "avg": 0.144,
+     "clAvg": -0.113,
+     "sum": 41.28
     },
     "dropped": {
-     "n": 276,
+     "n": 277,
      "clusters": 19,
-     "avg": -0.053,
-     "clAvg": -0.232,
-     "sum": -14.73
+     "avg": -0.057,
+     "clAvg": -0.239,
+     "sum": -15.76
     },
     "verdict": "inconclusive",
     "why": "need ≥20 clusters on both arms (have 20/19)"
    },
    "ADX < 30": {
     "all": {
-     "n": 590,
+     "n": 591,
      "clusters": 20,
-     "avg": 0.081,
-     "clAvg": -0.088,
-     "sum": 47.98
+     "avg": 0.076,
+     "clAvg": -0.099,
+     "sum": 45.2
     },
     "kept": {
-     "n": 362,
+     "n": 363,
      "clusters": 20,
-     "avg": 0.18,
-     "clAvg": -0.01,
-     "sum": 65.2
+     "avg": 0.169,
+     "clAvg": -0.039,
+     "sum": 61.22
     },
     "dropped": {
      "n": 228,
      "clusters": 19,
-     "avg": -0.076,
-     "clAvg": -0.273,
-     "sum": -17.22
+     "avg": -0.07,
+     "clAvg": -0.264,
+     "sum": -16.02
     },
     "verdict": "inconclusive",
     "why": "need ≥20 clusters on both arms (have 20/19)"
    },
    "HTF aligned": {
     "all": {
-     "n": 590,
+     "n": 591,
      "clusters": 20,
-     "avg": 0.081,
-     "clAvg": -0.088,
-     "sum": 47.98
+     "avg": 0.076,
+     "clAvg": -0.099,
+     "sum": 45.2
     },
     "kept": {
-     "n": 337,
+     "n": 336,
      "clusters": 20,
-     "avg": 0.228,
-     "clAvg": -0.098,
-     "sum": 76.89
+     "avg": 0.225,
+     "clAvg": -0.103,
+     "sum": 75.74
     },
     "dropped": {
-     "n": 253,
+     "n": 255,
      "clusters": 20,
-     "avg": -0.114,
-     "clAvg": -0.198,
-     "sum": -28.91
+     "avg": -0.12,
+     "clAvg": -0.178,
+     "sum": -30.54
     },
     "verdict": "KEEP filter",
-    "why": "dropped trades average -0.198R/cluster (negative), kept -0.098R → filter adds 0.1R per bet"
+    "why": "dropped trades average -0.178R/cluster (negative), kept -0.103R → filter adds 0.075R per bet"
    },
    "exclude Q4": {
     "all": {
      "n": 600,
      "clusters": 20,
-     "avg": 0.07,
-     "clAvg": -0.097,
-     "sum": 42.03
+     "avg": 0.067,
+     "clAvg": -0.107,
+     "sum": 40.33
     },
     "kept": {
      "n": 404,
      "clusters": 20,
-     "avg": 0.001,
-     "clAvg": -0.155,
-     "sum": 0.56
+     "avg": -0.003,
+     "clAvg": -0.167,
+     "sum": -1.14
     },
     "dropped": {
      "n": 196,
@@ -90915,59 +91000,59 @@
     "all": {
      "n": 600,
      "clusters": 20,
-     "avg": 0.07,
-     "clAvg": -0.097,
-     "sum": 42.03
+     "avg": 0.067,
+     "clAvg": -0.107,
+     "sum": 40.33
     },
     "kept": {
-     "n": 425,
+     "n": 426,
      "clusters": 20,
-     "avg": 0.098,
-     "clAvg": -0.079,
-     "sum": 41.58
+     "avg": 0.093,
+     "clAvg": -0.082,
+     "sum": 39.59
     },
     "dropped": {
-     "n": 175,
-     "clusters": 20,
-     "avg": 0.003,
-     "clAvg": -0.196,
-     "sum": 0.45
+     "n": 174,
+     "clusters": 19,
+     "avg": 0.004,
+     "clAvg": -0.168,
+     "sum": 0.74
     },
-    "verdict": "KEEP filter",
-    "why": "dropped trades average -0.196R/cluster (negative), kept -0.079R → filter adds 0.117R per bet"
+    "verdict": "inconclusive",
+    "why": "need ≥20 clusters on both arms (have 20/19)"
    },
    "setup score ≥4": {
     "all": {
-     "n": 574,
+     "n": 577,
      "clusters": 20,
-     "avg": 0.09,
-     "clAvg": -0.095,
-     "sum": 51.59
+     "avg": 0.085,
+     "clAvg": -0.103,
+     "sum": 48.95
     },
     "kept": {
-     "n": 354,
+     "n": 355,
      "clusters": 20,
-     "avg": 0.13,
-     "clAvg": -0.131,
-     "sum": 46.12
+     "avg": 0.125,
+     "clAvg": -0.143,
+     "sum": 44.32
     },
     "dropped": {
-     "n": 220,
+     "n": 222,
      "clusters": 20,
-     "avg": 0.025,
-     "clAvg": 0.007,
-     "sum": 5.47
+     "avg": 0.021,
+     "clAvg": 0.002,
+     "sum": 4.63
     },
     "verdict": "DROP filter",
-    "why": "dropped trades (0.007R) do as well as kept (-0.131R) — the filter only removes sample size"
+    "why": "dropped trades (0.002R) do as well as kept (-0.143R) — the filter only removes sample size"
    },
    "setup score ≥5": {
     "all": {
-     "n": 574,
+     "n": 577,
      "clusters": 20,
-     "avg": 0.09,
-     "clAvg": -0.095,
-     "sum": 51.59
+     "avg": 0.085,
+     "clAvg": -0.103,
+     "sum": 48.95
     },
     "kept": {
      "n": 177,
@@ -90977,14 +91062,14 @@
      "sum": 10.04
     },
     "dropped": {
-     "n": 397,
+     "n": 400,
      "clusters": 20,
-     "avg": 0.105,
-     "clAvg": 0.009,
-     "sum": 41.55
+     "avg": 0.097,
+     "clAvg": 0,
+     "sum": 38.91
     },
     "verdict": "DROP filter",
-    "why": "dropped trades (0.009R) do as well as kept (-0.139R) — the filter only removes sample size"
+    "why": "dropped trades (0R) do as well as kept (-0.139R) — the filter only removes sample size"
    },
    "orderflow: 5m flow aligned": {
     "all": {
@@ -91098,36 +91183,36 @@
    },
    "flow: funding aligned (contrarian)": {
     "all": {
-     "n": 235,
+     "n": 238,
      "clusters": 20,
-     "avg": -0.011,
-     "clAvg": -0.226,
-     "sum": -2.62
+     "avg": -0.022,
+     "clAvg": -0.238,
+     "sum": -5.26
     },
     "kept": {
-     "n": 132,
+     "n": 134,
      "clusters": 19,
-     "avg": 0.042,
-     "clAvg": -0.174,
-     "sum": 5.54
+     "avg": 0.035,
+     "clAvg": -0.192,
+     "sum": 4.7
     },
     "dropped": {
-     "n": 103,
+     "n": 104,
      "clusters": 18,
-     "avg": -0.079,
-     "clAvg": -0.427,
-     "sum": -8.16
+     "avg": -0.096,
+     "clAvg": -0.439,
+     "sum": -9.96
     },
     "verdict": "inconclusive",
     "why": "need ≥20 clusters on both arms (have 19/18)"
    },
    "flow: crowd L/S aligned (contrarian)": {
     "all": {
-     "n": 485,
+     "n": 488,
      "clusters": 20,
-     "avg": 0.089,
-     "clAvg": -0.111,
-     "sum": 43.02
+     "avg": 0.083,
+     "clAvg": -0.12,
+     "sum": 40.38
     },
     "kept": {
      "n": 303,
@@ -91137,61 +91222,61 @@
      "sum": 75.25
     },
     "dropped": {
-     "n": 182,
+     "n": 185,
      "clusters": 19,
-     "avg": -0.177,
-     "clAvg": 0.077,
-     "sum": -32.23
+     "avg": -0.188,
+     "clAvg": 0.067,
+     "sum": -34.87
     },
     "verdict": "inconclusive",
     "why": "need ≥20 clusters on both arms (have 20/19)"
    },
    "flow: OI rising 1h": {
     "all": {
-     "n": 536,
+     "n": 539,
      "clusters": 20,
-     "avg": 0.074,
-     "clAvg": -0.122,
-     "sum": 39.91
+     "avg": 0.069,
+     "clAvg": -0.129,
+     "sum": 37.27
     },
     "kept": {
-     "n": 240,
+     "n": 242,
      "clusters": 20,
-     "avg": 0.046,
-     "clAvg": -0.012,
-     "sum": 10.95
+     "avg": 0.042,
+     "clAvg": -0.021,
+     "sum": 10.11
     },
     "dropped": {
-     "n": 296,
+     "n": 297,
      "clusters": 20,
-     "avg": 0.098,
-     "clAvg": -0.284,
-     "sum": 28.96
+     "avg": 0.091,
+     "clAvg": -0.293,
+     "sum": 27.16
     },
     "verdict": "KEEP filter",
-    "why": "dropped trades average -0.284R/cluster (negative), kept -0.012R → filter adds 0.272R per bet"
+    "why": "dropped trades average -0.293R/cluster (negative), kept -0.021R → filter adds 0.272R per bet"
    },
    "flow: taker 1h aligned": {
     "all": {
-     "n": 198,
+     "n": 201,
      "clusters": 19,
-     "avg": 0.096,
+     "avg": 0.082,
      "clAvg": -0.367,
-     "sum": 19.06
+     "sum": 16.42
     },
     "kept": {
-     "n": 131,
+     "n": 133,
      "clusters": 19,
-     "avg": 0.157,
-     "clAvg": -0.326,
-     "sum": 20.51
+     "avg": 0.133,
+     "clAvg": -0.343,
+     "sum": 17.68
     },
     "dropped": {
-     "n": 67,
+     "n": 68,
      "clusters": 18,
-     "avg": -0.022,
-     "clAvg": -0.44,
-     "sum": -1.45
+     "avg": -0.019,
+     "clAvg": -0.402,
+     "sum": -1.26
     },
     "verdict": "inconclusive",
     "why": "need ≥20 clusters on both arms (have 19/18)"
@@ -91200,16 +91285,16 @@
     "all": {
      "n": 169,
      "clusters": 19,
-     "avg": 0.418,
-     "clAvg": 0.099,
-     "sum": 70.69
+     "avg": 0.405,
+     "clAvg": 0.078,
+     "sum": 68.51
     },
     "kept": {
      "n": 156,
      "clusters": 19,
-     "avg": 0.382,
-     "clAvg": 0.111,
-     "sum": 59.52
+     "avg": 0.368,
+     "clAvg": 0.076,
+     "sum": 57.34
     },
     "dropped": {
      "n": 13,
@@ -91225,29 +91310,29 @@
     "all": {
      "n": 169,
      "clusters": 19,
-     "avg": 0.418,
-     "clAvg": 0.099,
-     "sum": 70.69
+     "avg": 0.405,
+     "clAvg": 0.078,
+     "sum": 68.51
     },
     "kept": {
-     "n": 25,
+     "n": 26,
      "clusters": 9,
-     "avg": -0.025,
-     "clAvg": 0.407,
-     "sum": -0.62
+     "avg": -0.063,
+     "clAvg": 0.227,
+     "sum": -1.65
     },
     "dropped": {
-     "n": 144,
-     "clusters": 19,
-     "avg": 0.495,
-     "clAvg": 0.116,
-     "sum": 71.31
+     "n": 143,
+     "clusters": 18,
+     "avg": 0.491,
+     "clAvg": 0.058,
+     "sum": 70.16
     },
     "verdict": "inconclusive",
-    "why": "need ≥20 clusters on both arms (have 9/19)"
+    "why": "need ≥20 clusters on both arms (have 9/18)"
    }
   },
-  "weekN": 482,
+  "weekN": 476,
   "allN": 600,
   "note": "clustered by UTC day × side; verdicts are suggestions — change config only after a KEEP/DROP verdict repeats on two consecutive weekly reports"
  },
@@ -91298,56 +91383,31 @@
   }
  },
  "funnel": {
-  "at": "2026-12-09T11:46:00.067Z",
+  "at": "2026-12-09T12:16:43.483Z",
   "pairs": 186,
-  "dataOk": 185,
-  "dataFail": 1,
+  "dataOk": 182,
+  "dataFail": 4,
   "noPacket": 0,
-  "rawNoms": 17,
-  "chaseShadow": 12,
-  "seenSkipped": 10,
-  "cooldownSkipped": 6,
-  "candidates": 1,
-  "deepPicked": 1,
+  "rawNoms": 18,
+  "chaseShadow": 11,
+  "seenSkipped": 4,
+  "cooldownSkipped": 8,
+  "candidates": 5,
+  "deepPicked": 3,
   "deepDataFail": 0,
   "labRejected": 0,
-  "rulesRejected": 1,
+  "rulesRejected": 0,
   "htfRejected": 0,
   "shadowOnly": 0,
   "aiRejected": 0,
-  "published": 0,
-  "activeNotOpened": 0,
+  "published": 1,
+  "activeNotOpened": 1,
   "paperOpened": 0,
-  "timeSkipped": 0,
+  "timeSkipped": 2,
   "retried": 0,
-  "shadowDeferred": 0
+  "shadowDeferred": 2
  },
  "funnelHistory": [
-  {
-   "at": "2026-12-09T00:15:58.717Z",
-   "pairs": 186,
-   "dataOk": 186,
-   "dataFail": 0,
-   "noPacket": 0,
-   "rawNoms": 9,
-   "chaseShadow": 6,
-   "seenSkipped": 6,
-   "cooldownSkipped": 3,
-   "candidates": 0,
-   "deepPicked": 0,
-   "deepDataFail": 0,
-   "labRejected": 0,
-   "rulesRejected": 0,
-   "htfRejected": 0,
-   "shadowOnly": 0,
-   "aiRejected": 0,
-   "published": 0,
-   "activeNotOpened": 0,
-   "paperOpened": 0,
-   "timeSkipped": 0,
-   "retried": 0,
-   "shadowDeferred": 0
-  },
   {
    "at": "2026-12-09T00:31:07.504Z",
    "pairs": 186,
@@ -92522,6 +92582,31 @@
    "timeSkipped": 0,
    "retried": 0,
    "shadowDeferred": 0
+  },
+  {
+   "at": "2026-12-09T12:16:43.483Z",
+   "pairs": 186,
+   "dataOk": 182,
+   "dataFail": 4,
+   "noPacket": 0,
+   "rawNoms": 18,
+   "chaseShadow": 11,
+   "seenSkipped": 4,
+   "cooldownSkipped": 8,
+   "candidates": 5,
+   "deepPicked": 3,
+   "deepDataFail": 0,
+   "labRejected": 0,
+   "rulesRejected": 0,
+   "htfRejected": 0,
+   "shadowOnly": 0,
+   "aiRejected": 0,
+   "published": 1,
+   "activeNotOpened": 1,
+   "paperOpened": 0,
+   "timeSkipped": 2,
+   "retried": 0,
+   "shadowDeferred": 2
   }
  ],
  "coverage": {
@@ -92568,1083 +92653,1083 @@
  "allCryptos": [
   {
    "sym": "BTCUSDT",
-   "usd": 7764532964
+   "usd": 7799829293
   },
   {
    "sym": "ETHUSDT",
-   "usd": 4891394226
+   "usd": 4878077980
   },
   {
    "sym": "ZECUSDT",
-   "usd": 933532881
+   "usd": 928495974
   },
   {
    "sym": "SOLUSDT",
-   "usd": 669823141
+   "usd": 668247339
   },
   {
    "sym": "EDENUSDT",
-   "usd": 456958102
+   "usd": 453379474
   },
   {
    "sym": "STRKUSDT",
-   "usd": 197179939
+   "usd": 196979911
   },
   {
    "sym": "XRPUSDT",
-   "usd": 176283515
+   "usd": 175362114
   },
   {
    "sym": "ENAUSDT",
-   "usd": 146268629
+   "usd": 146406652
   },
   {
    "sym": "HYPEUSDT",
-   "usd": 144082864
+   "usd": 144035112
   },
   {
    "sym": "DOGEUSDT",
-   "usd": 141568462
+   "usd": 141184769
   },
   {
    "sym": "PEPEUSDT",
-   "usd": 121978854
+   "usd": 121773624
   },
   {
    "sym": "NEARUSDT",
-   "usd": 86659386
+   "usd": 86703960
   },
   {
    "sym": "ZETAUSDT",
-   "usd": 84924336
+   "usd": 83294192
   },
   {
    "sym": "RIVERUSDT",
-   "usd": 72032392
+   "usd": 70829263
   },
   {
    "sym": "BTWUSDT",
-   "usd": 58388866
+   "usd": 58618813
   },
   {
    "sym": "KATUSDT",
-   "usd": 47787213
+   "usd": 47310183
   },
   {
    "sym": "TRUMPUSDT",
-   "usd": 45301453
+   "usd": 44974451
   },
   {
    "sym": "TRUSTUSDT",
-   "usd": 44472708
+   "usd": 43303178
   },
   {
    "sym": "AAVEUSDT",
-   "usd": 39534779
+   "usd": 38819302
   },
   {
    "sym": "PUMPUSDT",
-   "usd": 35380158
+   "usd": 35041806
   },
   {
    "sym": "BCHUSDT",
-   "usd": 32481417
+   "usd": 32138072
   },
   {
    "sym": "BNBUSDT",
-   "usd": 31525827
+   "usd": 31699957
   },
   {
    "sym": "UNIUSDT",
-   "usd": 30800836
+   "usd": 30537041
   },
   {
    "sym": "LINKUSDT",
-   "usd": 26716863
-  },
-  {
-   "sym": "NMRUSDT",
-   "usd": 26533324
-  },
-  {
-   "sym": "WLDUSDT",
-   "usd": 25496538
+   "usd": 26718467
   },
   {
    "sym": "SUIUSDT",
-   "usd": 25460263
+   "usd": 25395106
+  },
+  {
+   "sym": "WLDUSDT",
+   "usd": 25375303
+  },
+  {
+   "sym": "NMRUSDT",
+   "usd": 25255648
   },
   {
    "sym": "INITUSDT",
-   "usd": 24815433
+   "usd": 25029389
   },
   {
    "sym": "OKBUSDT",
-   "usd": 24697234
+   "usd": 24766044
   },
   {
    "sym": "ADAUSDT",
-   "usd": 23711632
+   "usd": 23651009
   },
   {
    "sym": "FILUSDT",
-   "usd": 22306289
+   "usd": 22311754
   },
   {
    "sym": "LTCUSDT",
-   "usd": 19685929
+   "usd": 19726964
   },
   {
    "sym": "ONDOUSDT",
-   "usd": 16188325
+   "usd": 16261014
   },
   {
    "sym": "LITUSDT",
-   "usd": 15983906
+   "usd": 15932543
   },
   {
    "sym": "ALGOUSDT",
-   "usd": 15865506
+   "usd": 15846755
   },
   {
    "sym": "PONSUSDT",
-   "usd": 13623698
+   "usd": 13838307
   },
   {
    "sym": "ARBUSDT",
-   "usd": 13307833
-  },
-  {
-   "sym": "AVAXUSDT",
-   "usd": 13178741
-  },
-  {
-   "sym": "XPLUSDT",
-   "usd": 13094915
+   "usd": 13535696
   },
   {
    "sym": "RLSUSDT",
-   "usd": 12932470
+   "usd": 13116414
+  },
+  {
+   "sym": "AVAXUSDT",
+   "usd": 13092265
+  },
+  {
+   "sym": "XPLUSDT",
+   "usd": 13017228
   },
   {
    "sym": "INJUSDT",
-   "usd": 10343632
+   "usd": 10260714
   },
   {
    "sym": "APEUSDT",
-   "usd": 9146670
+   "usd": 9087241
   },
   {
    "sym": "TAOUSDT",
-   "usd": 8707478
+   "usd": 8717505
   },
   {
    "sym": "TRXUSDT",
-   "usd": 8686722
+   "usd": 8697300
   },
   {
    "sym": "AXISUSDT",
-   "usd": 8536948
+   "usd": 8490948
   },
   {
    "sym": "XLMUSDT",
-   "usd": 8466912
+   "usd": 8330470
   },
   {
    "sym": "VVVUSDT",
-   "usd": 8324675
+   "usd": 8291297
   },
   {
    "sym": "WLFIUSDT",
-   "usd": 8093195
+   "usd": 8136532
   },
   {
    "sym": "HBARUSDT",
-   "usd": 7605382
+   "usd": 7640478
   },
   {
    "sym": "OPUSDT",
-   "usd": 7567306
+   "usd": 7613643
   },
   {
    "sym": "FETUSDT",
-   "usd": 7433901
+   "usd": 7533252
   },
   {
    "sym": "DOTUSDT",
-   "usd": 7093471
+   "usd": 7177449
   },
   {
    "sym": "ZROUSDT",
-   "usd": 6458293
+   "usd": 6423593
   },
   {
    "sym": "PENGUUSDT",
-   "usd": 6133176
+   "usd": 6282166
   },
   {
    "sym": "SHIBUSDT",
-   "usd": 5887065
+   "usd": 5838761
   },
   {
    "sym": "KAITOUSDT",
-   "usd": 5366650
+   "usd": 5319505
   },
   {
    "sym": "APRUSDT",
-   "usd": 5234173
+   "usd": 5166003
   },
   {
    "sym": "CRVUSDT",
-   "usd": 4986781
-  },
-  {
-   "sym": "HUSDT",
-   "usd": 4728369
+   "usd": 4940590
   },
   {
    "sym": "MUBARAKUSDT",
-   "usd": 4692696
+   "usd": 4694676
   },
   {
    "sym": "TIAUSDT",
-   "usd": 4533695
+   "usd": 4549639
   },
   {
    "sym": "GRAMUSDT",
-   "usd": 4520434
+   "usd": 4516498
   },
   {
    "sym": "CNPYUSDT",
-   "usd": 4519482
+   "usd": 4489151
+  },
+  {
+   "sym": "HUSDT",
+   "usd": 4468843
   },
   {
    "sym": "MMTUSDT",
-   "usd": 4363415
+   "usd": 4334406
   },
   {
    "sym": "DASHUSDT",
-   "usd": 4302468
+   "usd": 4297271
   },
   {
    "sym": "ETCUSDT",
-   "usd": 4179245
+   "usd": 4142678
   },
   {
    "sym": "CPUSDT",
-   "usd": 4018168
+   "usd": 3924488
   },
   {
    "sym": "APTUSDT",
-   "usd": 3870755
+   "usd": 3863666
   },
   {
    "sym": "MEMEUSDT",
-   "usd": 3785794
+   "usd": 3819828
   },
   {
    "sym": "ZKUSDT",
-   "usd": 3708998
-  },
-  {
-   "sym": "ACTUSDT",
-   "usd": 3493554
+   "usd": 3680513
   },
   {
    "sym": "AUCTIONUSDT",
-   "usd": 3485042
+   "usd": 3484780
+  },
+  {
+   "sym": "ACTUSDT",
+   "usd": 3473883
   },
   {
    "sym": "SLXUSDT",
-   "usd": 3425662
-  },
-  {
-   "sym": "ETHFIUSDT",
-   "usd": 3306874
+   "usd": 3395531
   },
   {
    "sym": "WIFUSDT",
-   "usd": 3306268
+   "usd": 3322730
+  },
+  {
+   "sym": "ETHFIUSDT",
+   "usd": 3283961
   },
   {
    "sym": "GRVTUSDT",
-   "usd": 3263300
+   "usd": 3253125
   },
   {
    "sym": "AEROUSDT",
-   "usd": 3251785
+   "usd": 3232671
   },
   {
    "sym": "ASTERUSDT",
-   "usd": 3183968
+   "usd": 3181515
   },
   {
    "sym": "DGAIUSDT",
-   "usd": 3115602
+   "usd": 3102775
   },
   {
    "sym": "LINEAUSDT",
-   "usd": 3019204
+   "usd": 3021507
   },
   {
    "sym": "ICPUSDT",
-   "usd": 3015152
-  },
-  {
-   "sym": "CFXUSDT",
-   "usd": 2945699
-  },
-  {
-   "sym": "JUPUSDT",
-   "usd": 2922473
+   "usd": 2996575
   },
   {
    "sym": "ALLOUSDT",
-   "usd": 2894783
+   "usd": 2980627
+  },
+  {
+   "sym": "CFXUSDT",
+   "usd": 2909175
   },
   {
    "sym": "MONUSDT",
-   "usd": 2859947
+   "usd": 2867670
+  },
+  {
+   "sym": "JUPUSDT",
+   "usd": 2858189
   },
   {
    "sym": "FARTCOINUSDT",
-   "usd": 2653161
+   "usd": 2634846
   },
   {
    "sym": "OUSDT",
-   "usd": 2560376
+   "usd": 2565146
   },
   {
    "sym": "NESUSDT",
-   "usd": 2530031
+   "usd": 2487378
   },
   {
    "sym": "LABUSDT",
-   "usd": 2487021
-  },
-  {
-   "sym": "BOMEUSDT",
-   "usd": 2418648
+   "usd": 2467483
   },
   {
    "sym": "GRASSUSDT",
-   "usd": 2415682
+   "usd": 2382134
   },
   {
-   "sym": "LPTUSDT",
-   "usd": 2388704
+   "sym": "BOMEUSDT",
+   "usd": 2381108
   },
   {
    "sym": "LDOUSDT",
-   "usd": 2244736
-  },
-  {
-   "sym": "SAPIENUSDT",
-   "usd": 2193469
+   "usd": 2248447
   },
   {
    "sym": "CTUSDT",
-   "usd": 2170539
+   "usd": 2169617
+  },
+  {
+   "sym": "SAPIENUSDT",
+   "usd": 2168463
   },
   {
    "sym": "SANDUSDT",
-   "usd": 2166814
+   "usd": 2163179
   },
   {
    "sym": "ATOMUSDT",
-   "usd": 2120851
+   "usd": 2124826
+  },
+  {
+   "sym": "LPTUSDT",
+   "usd": 2110510
   },
   {
    "sym": "UPUSDT",
-   "usd": 2080587
+   "usd": 2108016
   },
   {
    "sym": "JTOUSDT",
-   "usd": 2038945
+   "usd": 2051052
   },
   {
    "sym": "NIGHTUSDT",
-   "usd": 2023809
+   "usd": 2025016
   },
   {
    "sym": "STXUSDT",
-   "usd": 1987114
+   "usd": 1976190
   },
   {
    "sym": "POLUSDT",
-   "usd": 1897513
+   "usd": 1878232
   },
   {
    "sym": "RAVEUSDT",
-   "usd": 1881715
+   "usd": 1867664
   },
   {
    "sym": "JCTUSDT",
-   "usd": 1857645
+   "usd": 1827222
   },
   {
    "sym": "PIUSDT",
-   "usd": 1792851
-  },
-  {
-   "sym": "BERAUSDT",
-   "usd": 1753645
+   "usd": 1784014
   },
   {
    "sym": "COREUSDT",
-   "usd": 1753563
+   "usd": 1760571
   },
   {
    "sym": "TRBUSDT",
-   "usd": 1731622
+   "usd": 1734333
+  },
+  {
+   "sym": "BERAUSDT",
+   "usd": 1712820
   },
   {
    "sym": "PNUTUSDT",
-   "usd": 1687458
+   "usd": 1695045
   },
   {
    "sym": "SPACEUSDT",
-   "usd": 1651978
+   "usd": 1661280
   },
   {
    "sym": "MERLUSDT",
-   "usd": 1650250
+   "usd": 1642364
   },
   {
    "sym": "ORDIUSDT",
-   "usd": 1620552
+   "usd": 1608182
   },
   {
    "sym": "ZENUSDT",
-   "usd": 1603785
+   "usd": 1594408
   },
   {
    "sym": "CCUSDT",
-   "usd": 1583481
-  },
-  {
-   "sym": "CHIPUSDT",
-   "usd": 1563255
-  },
-  {
-   "sym": "XDPUSDT",
-   "usd": 1555838
-  },
-  {
-   "sym": "ARXUSDT",
-   "usd": 1549205
-  },
-  {
-   "sym": "TRIAUSDT",
-   "usd": 1540282
-  },
-  {
-   "sym": "BLENDUSDT",
-   "usd": 1523278
-  },
-  {
-   "sym": "BILLUSDT",
-   "usd": 1475290
-  },
-  {
-   "sym": "BIGTIMEUSDT",
-   "usd": 1460272
-  },
-  {
-   "sym": "DOODUSDT",
-   "usd": 1389785
-  },
-  {
-   "sym": "EIGENUSDT",
-   "usd": 1383390
-  },
-  {
-   "sym": "HOMEUSDT",
-   "usd": 1336640
+   "usd": 1592454
   },
   {
    "sym": "WETUSDT",
-   "usd": 1335025
+   "usd": 1559858
+  },
+  {
+   "sym": "TRIAUSDT",
+   "usd": 1547116
+  },
+  {
+   "sym": "ARXUSDT",
+   "usd": 1545516
+  },
+  {
+   "sym": "XDPUSDT",
+   "usd": 1545426
+  },
+  {
+   "sym": "BLENDUSDT",
+   "usd": 1542720
+  },
+  {
+   "sym": "CHIPUSDT",
+   "usd": 1517514
+  },
+  {
+   "sym": "BILLUSDT",
+   "usd": 1464539
+  },
+  {
+   "sym": "BIGTIMEUSDT",
+   "usd": 1440446
+  },
+  {
+   "sym": "DOODUSDT",
+   "usd": 1388473
+  },
+  {
+   "sym": "EIGENUSDT",
+   "usd": 1387710
+  },
+  {
+   "sym": "HOMEUSDT",
+   "usd": 1339133
   },
   {
    "sym": "ONEUSDT",
-   "usd": 1318411
+   "usd": 1304493
   },
   {
    "sym": "MORPHOUSDT",
-   "usd": 1293158
+   "usd": 1287254
   },
   {
    "sym": "RAYUSDT",
-   "usd": 1279152
+   "usd": 1284897
   },
   {
    "sym": "RENDERUSDT",
-   "usd": 1268801
+   "usd": 1261835
   },
   {
    "sym": "BATUSDT",
-   "usd": 1260058
+   "usd": 1255160
   },
   {
    "sym": "SYRUPUSDT",
-   "usd": 1237260
+   "usd": 1240727
   },
   {
    "sym": "SENTUSDT",
-   "usd": 1217417
+   "usd": 1227126
   },
   {
    "sym": "WUSDT",
-   "usd": 1211202
+   "usd": 1199049
   },
   {
    "sym": "AGLDUSDT",
-   "usd": 1202462
+   "usd": 1178908
   },
   {
    "sym": "MAGICUSDT",
-   "usd": 1168846
-  },
-  {
-   "sym": "PEOPLEUSDT",
-   "usd": 1158841
+   "usd": 1151279
   },
   {
    "sym": "VIRTUALUSDT",
-   "usd": 1135495
+   "usd": 1123909
   },
   {
-   "sym": "BONKUSDT",
-   "usd": 1105873
+   "sym": "PEOPLEUSDT",
+   "usd": 1122162
   },
   {
    "sym": "SEIUSDT",
-   "usd": 1094035
+   "usd": 1097787
   },
   {
-   "sym": "PYTHUSDT",
-   "usd": 1089113
+   "sym": "BONKUSDT",
+   "usd": 1093862
   },
   {
    "sym": "SOONUSDT",
-   "usd": 1081985
+   "usd": 1078693
   },
   {
-   "sym": "SPKUSDT",
-   "usd": 1048189
+   "sym": "PYTHUSDT",
+   "usd": 1072951
   },
   {
    "sym": "ZAMAUSDT",
-   "usd": 1046914
+   "usd": 1049985
+  },
+  {
+   "sym": "SPKUSDT",
+   "usd": 1041185
   },
   {
    "sym": "PENDLEUSDT",
-   "usd": 1037117
+   "usd": 1031068
   },
   {
    "sym": "DATAUSDT",
-   "usd": 994809
-  },
-  {
-   "sym": "RESOLVUSDT",
-   "usd": 964103
-  },
-  {
-   "sym": "EDGEUSDT",
-   "usd": 960507
-  },
-  {
-   "sym": "DOSUSDT",
-   "usd": 958544
-  },
-  {
-   "sym": "BASEDUSDT",
-   "usd": 930675
-  },
-  {
-   "sym": "COMPUSDT",
-   "usd": 912269
-  },
-  {
-   "sym": "GALAUSDT",
-   "usd": 876372
-  },
-  {
-   "sym": "PROSUSDT",
-   "usd": 875373
+   "usd": 1001494
   },
   {
    "sym": "WOOUSDT",
-   "usd": 853033
+   "usd": 985926
+  },
+  {
+   "sym": "RESOLVUSDT",
+   "usd": 960933
+  },
+  {
+   "sym": "EDGEUSDT",
+   "usd": 947594
+  },
+  {
+   "sym": "DOSUSDT",
+   "usd": 943510
+  },
+  {
+   "sym": "BASEDUSDT",
+   "usd": 916086
+  },
+  {
+   "sym": "COMPUSDT",
+   "usd": 912616
+  },
+  {
+   "sym": "GALAUSDT",
+   "usd": 881205
+  },
+  {
+   "sym": "PROSUSDT",
+   "usd": 863833
   },
   {
    "sym": "DNAUSDT",
-   "usd": 837099
+   "usd": 833862
   },
   {
    "sym": "SKYUSDT",
-   "usd": 821770
-  },
-  {
-   "sym": "VANAUSDT",
-   "usd": 809181
-  },
-  {
-   "sym": "IRYSUSDT",
-   "usd": 808100
+   "usd": 820687
   },
   {
    "sym": "QNTUSDT",
-   "usd": 795594
+   "usd": 803739
+  },
+  {
+   "sym": "VANAUSDT",
+   "usd": 801182
   },
   {
    "sym": "MOODENGUSDT",
-   "usd": 791005
+   "usd": 792753
   },
   {
    "sym": "BARDUSDT",
-   "usd": 768781
+   "usd": 766494
   },
   {
-   "sym": "ARUSDT",
-   "usd": 749952
+   "sym": "IRYSUSDT",
+   "usd": 761257
   },
   {
    "sym": "AEONUSDT",
-   "usd": 742952
+   "usd": 760087
   },
   {
-   "sym": "STABLEUSDT",
-   "usd": 679968
+   "sym": "ARUSDT",
+   "usd": 725839
   },
   {
    "sym": "METUSDT",
-   "usd": 678897
+   "usd": 691127
   },
   {
    "sym": "FLOKIUSDT",
-   "usd": 666044
+   "usd": 675564
+  },
+  {
+   "sym": "STABLEUSDT",
+   "usd": 670322
   },
   {
    "sym": "BLURUSDT",
-   "usd": 663382
-  },
-  {
-   "sym": "IMXUSDT",
-   "usd": 658313
-  },
-  {
-   "sym": "LIGHTUSDT",
-   "usd": 655976
-  },
-  {
-   "sym": "CHZUSDT",
-   "usd": 654653
+   "usd": 663018
   },
   {
    "sym": "LAUSDT",
-   "usd": 631043
+   "usd": 662370
   },
   {
-   "sym": "SSVUSDT",
-   "usd": 629897
+   "sym": "IMXUSDT",
+   "usd": 659256
+  },
+  {
+   "sym": "CHZUSDT",
+   "usd": 651866
+  },
+  {
+   "sym": "LIGHTUSDT",
+   "usd": 644242
   },
   {
    "sym": "ENSOUSDT",
-   "usd": 625232
+   "usd": 629184
+  },
+  {
+   "sym": "SSVUSDT",
+   "usd": 626495
   },
   {
    "sym": "BABYUSDT",
-   "usd": 594928
+   "usd": 587051
   },
   {
    "sym": "PROVEUSDT",
-   "usd": 591058
+   "usd": 582837
   },
   {
    "sym": "IOSTUSDT",
-   "usd": 578811
+   "usd": 582124
   },
   {
    "sym": "MASKUSDT",
-   "usd": 577562
+   "usd": 576513
   },
   {
    "sym": "ZORAUSDT",
-   "usd": 569498
-  },
-  {
-   "sym": "AIXBTUSDT",
-   "usd": 555623
+   "usd": 566338
   },
   {
    "sym": "SNXUSDT",
-   "usd": 555587
+   "usd": 553834
+  },
+  {
+   "sym": "AIXBTUSDT",
+   "usd": 553545
   },
   {
    "sym": "DYDXUSDT",
-   "usd": 547247
+   "usd": 549291
   },
   {
    "sym": "HMSTRUSDT",
-   "usd": 545433
+   "usd": 543876
   },
   {
    "sym": "OPNUSDT",
-   "usd": 539550
+   "usd": 532721
   },
   {
    "sym": "REUSDT",
-   "usd": 532086
+   "usd": 525559
   },
   {
    "sym": "MOVEUSDT",
-   "usd": 511104
+   "usd": 506733
   },
   {
    "sym": "PLUMEUSDT",
-   "usd": 507499
+   "usd": 502870
   },
   {
    "sym": "WALUSDT",
-   "usd": 487798
-  },
-  {
-   "sym": "YGGUSDT",
-   "usd": 477604
-  },
-  {
-   "sym": "BIOUSDT",
-   "usd": 449391
-  },
-  {
-   "sym": "RSRUSDT",
-   "usd": 441022
-  },
-  {
-   "sym": "ENSUSDT",
-   "usd": 439463
-  },
-  {
-   "sym": "BICOUSDT",
-   "usd": 439204
-  },
-  {
-   "sym": "FOGOUSDT",
-   "usd": 420386
-  },
-  {
-   "sym": "HUMAUSDT",
-   "usd": 418385
-  },
-  {
-   "sym": "ROBOUSDT",
-   "usd": 407347
-  },
-  {
-   "sym": "CROUSDT",
-   "usd": 404629
+   "usd": 492924
   },
   {
    "sym": "IOTAUSDT",
-   "usd": 402191
+   "usd": 476727
+  },
+  {
+   "sym": "YGGUSDT",
+   "usd": 474234
+  },
+  {
+   "sym": "ENSUSDT",
+   "usd": 447049
+  },
+  {
+   "sym": "BIOUSDT",
+   "usd": 444655
+  },
+  {
+   "sym": "RSRUSDT",
+   "usd": 442184
+  },
+  {
+   "sym": "BICOUSDT",
+   "usd": 439206
+  },
+  {
+   "sym": "FOGOUSDT",
+   "usd": 424620
+  },
+  {
+   "sym": "HUMAUSDT",
+   "usd": 414754
+  },
+  {
+   "sym": "ROBOUSDT",
+   "usd": 408677
+  },
+  {
+   "sym": "CROUSDT",
+   "usd": 406998
   },
   {
    "sym": "AEVOUSDT",
-   "usd": 401923
+   "usd": 401205
   },
   {
    "sym": "MINAUSDT",
-   "usd": 399057
+   "usd": 395879
   },
   {
    "sym": "FLOWUSDT",
-   "usd": 392622
-  },
-  {
-   "sym": "API3USDT",
-   "usd": 390369
+   "usd": 391855
   },
   {
    "sym": "ONTUSDT",
-   "usd": 390362
+   "usd": 389314
+  },
+  {
+   "sym": "API3USDT",
+   "usd": 386977
   },
   {
    "sym": "AXSUSDT",
-   "usd": 378494
+   "usd": 376480
   },
   {
    "sym": "BSBUSDT",
-   "usd": 370569
-  },
-  {
-   "sym": "EGLDUSDT",
-   "usd": 355462
-  },
-  {
-   "sym": "ZILUSDT",
-   "usd": 351698
-  },
-  {
-   "sym": "MEUSDT",
-   "usd": 344473
+   "usd": 374109
   },
   {
    "sym": "SUSDT",
-   "usd": 343845
+   "usd": 349479
   },
   {
-   "sym": "OLUSDT",
-   "usd": 328940
+   "sym": "EGLDUSDT",
+   "usd": 348648
+  },
+  {
+   "sym": "ZILUSDT",
+   "usd": 348296
+  },
+  {
+   "sym": "MEUSDT",
+   "usd": 344352
   },
   {
    "sym": "SATSUSDT",
-   "usd": 327056
+   "usd": 329235
+  },
+  {
+   "sym": "OLUSDT",
+   "usd": 326535
   },
   {
    "sym": "2ZUSDT",
-   "usd": 321829
+   "usd": 322395
   },
   {
    "sym": "METISUSDT",
-   "usd": 320394
+   "usd": 319360
   },
   {
    "sym": "PARTIUSDT",
-   "usd": 320170
-  },
-  {
-   "sym": "BREVUSDT",
-   "usd": 315105
+   "usd": 317716
   },
   {
    "sym": "NEOUSDT",
-   "usd": 310934
+   "usd": 310047
+  },
+  {
+   "sym": "BREVUSDT",
+   "usd": 309054
   },
   {
    "sym": "MEGAUSDT",
-   "usd": 295424
+   "usd": 299924
   },
   {
    "sym": "ZBTUSDT",
-   "usd": 285387
+   "usd": 282451
   },
   {
    "sym": "SUSHIUSDT",
-   "usd": 284176
-  },
-  {
-   "sym": "NOTUSDT",
-   "usd": 280532
+   "usd": 281890
   },
   {
    "sym": "XTZUSDT",
-   "usd": 278798
+   "usd": 279695
   },
   {
-   "sym": "FLOCKUSDT",
-   "usd": 270965
+   "sym": "NOTUSDT",
+   "usd": 279666
   },
   {
    "sym": "SAHARAUSDT",
-   "usd": 268367
+   "usd": 266898
   },
   {
    "sym": "COAIUSDT",
-   "usd": 264109
+   "usd": 265554
   },
   {
    "sym": "MANAUSDT",
-   "usd": 263568
+   "usd": 265284
   },
   {
    "sym": "WCTUSDT",
-   "usd": 261383
+   "usd": 264978
   },
   {
    "sym": "ORDERUSDT",
-   "usd": 261356
+   "usd": 260502
   },
   {
    "sym": "GMXUSDT",
-   "usd": 260275
+   "usd": 256124
+  },
+  {
+   "sym": "FLOCKUSDT",
+   "usd": 254085
   },
   {
    "sym": "AIUSDT",
-   "usd": 253190
+   "usd": 251270
   },
   {
    "sym": "KMNOUSDT",
-   "usd": 250231
-  },
-  {
-   "sym": "BBUSDT",
-   "usd": 230111
+   "usd": 245995
   },
   {
    "sym": "KITEUSDT",
-   "usd": 230018
+   "usd": 233825
+  },
+  {
+   "sym": "BBUSDT",
+   "usd": 229973
   },
   {
    "sym": "MEWUSDT",
-   "usd": 227004
-  },
-  {
-   "sym": "GRTUSDT",
-   "usd": 226226
+   "usd": 227008
   },
   {
    "sym": "THETAUSDT",
-   "usd": 224838
+   "usd": 225088
+  },
+  {
+   "sym": "GRTUSDT",
+   "usd": 222729
   },
   {
    "sym": "AUSDT",
-   "usd": 219771
+   "usd": 218175
   },
   {
    "sym": "LAYERUSDT",
-   "usd": 210870
+   "usd": 215296
   },
   {
    "sym": "GMTUSDT",
-   "usd": 207545
+   "usd": 209956
   },
   {
    "sym": "GASUSDT",
-   "usd": 200929
-  },
-  {
-   "sym": "0GUSDT",
-   "usd": 197762
-  },
-  {
-   "sym": "LUNAUSDT",
-   "usd": 196517
-  },
-  {
-   "sym": "1INCHUSDT",
-   "usd": 194951
-  },
-  {
-   "sym": "RECALLUSDT",
-   "usd": 191983
-  },
-  {
-   "sym": "ANIMEUSDT",
-   "usd": 190734
-  },
-  {
-   "sym": "YBUSDT",
-   "usd": 188270
-  },
-  {
-   "sym": "TURBOUSDT",
-   "usd": 185050
-  },
-  {
-   "sym": "AVNTUSDT",
-   "usd": 183738
-  },
-  {
-   "sym": "ATHUSDT",
-   "usd": 183223
-  },
-  {
-   "sym": "YFIUSDT",
-   "usd": 177837
+   "usd": 201190
   },
   {
    "sym": "ETHWUSDT",
-   "usd": 176728
+   "usd": 196940
   },
   {
-   "sym": "CVXUSDT",
-   "usd": 163057
+   "sym": "LUNAUSDT",
+   "usd": 196716
+  },
+  {
+   "sym": "0GUSDT",
+   "usd": 195773
+  },
+  {
+   "sym": "1INCHUSDT",
+   "usd": 193879
+  },
+  {
+   "sym": "ANIMEUSDT",
+   "usd": 190618
+  },
+  {
+   "sym": "RECALLUSDT",
+   "usd": 188629
+  },
+  {
+   "sym": "AVNTUSDT",
+   "usd": 186173
+  },
+  {
+   "sym": "YBUSDT",
+   "usd": 184087
+  },
+  {
+   "sym": "ATHUSDT",
+   "usd": 183244
+  },
+  {
+   "sym": "YFIUSDT",
+   "usd": 177662
   },
   {
    "sym": "ZRXUSDT",
-   "usd": 158911
+   "usd": 158960
+  },
+  {
+   "sym": "CVXUSDT",
+   "usd": 158781
   },
   {
    "sym": "CELOUSDT",
-   "usd": 158084
+   "usd": 158523
   },
   {
    "sym": "OFCUSDT",
-   "usd": 157527
+   "usd": 157237
   },
   {
    "sym": "KSMUSDT",
-   "usd": 156644
+   "usd": 156355
   },
   {
-   "sym": "NEIROUSDT",
-   "usd": 155274
+   "sym": "TURBOUSDT",
+   "usd": 155465
   },
   {
    "sym": "QTUMUSDT",
-   "usd": 154445
+   "usd": 154514
   },
   {
    "sym": "FUSDT",
-   "usd": 154424
+   "usd": 153427
+  },
+  {
+   "sym": "NEIROUSDT",
+   "usd": 153094
   },
   {
    "sym": "LQTYUSDT",
-   "usd": 150855
-  },
-  {
-   "sym": "SHELLUSDT",
-   "usd": 144385
+   "usd": 151783
   },
   {
    "sym": "GLMUSDT",
-   "usd": 144290
+   "usd": 143988
+  },
+  {
+   "sym": "SHELLUSDT",
+   "usd": 143164
   },
   {
    "sym": "GPSUSDT",
-   "usd": 130828
+   "usd": 129604
   },
   {
    "sym": "ARKMUSDT",
-   "usd": 123206
+   "usd": 123970
   },
   {
    "sym": "ENJUSDT",
-   "usd": 102633
+   "usd": 104288
   },
   {
    "sym": "BANDUSDT",
-   "usd": 100610
-  },
-  {
-   "sym": "SIGNUSDT",
-   "usd": 90750
+   "usd": 100484
   },
   {
    "sym": "UMAUSDT",
-   "usd": 90738
+   "usd": 90287
+  },
+  {
+   "sym": "SIGNUSDT",
+   "usd": 89917
   },
   {
    "sym": "KIIUSDT",
-   "usd": 82016
-  },
-  {
-   "sym": "ACHUSDT",
-   "usd": 79275
+   "usd": 81112
   },
   {
    "sym": "ACNUSDT",
-   "usd": 78643
+   "usd": 79079
+  },
+  {
+   "sym": "ACHUSDT",
+   "usd": 77789
   },
   {
    "sym": "KGENUSDT",
-   "usd": 64938
+   "usd": 62555
   },
   {
    "sym": "USDCUSDT",
-   "usd": 44497
+   "usd": 45514
   },
   {
    "sym": "TEST002USDT",
@@ -94742,24 +94827,24 @@
     "at": 1796760198689
    },
    "mx2bymo7wjfn": {
-    "bar": 1796788800000,
+    "bar": 1796803200000,
     "until": 0,
-    "at": 1796803306309
+    "at": 1796818246441
    },
    "mx2byvrg3ch4": {
-    "bar": 1796788800000,
+    "bar": 1796803200000,
     "until": 1796140800000,
-    "at": 1796803306309
+    "at": 1796818246441
    },
    "mx2c2ffuqfg1": {
-    "bar": 1796788800000,
+    "bar": 1796803200000,
     "until": 0,
-    "at": 1796803310296
+    "at": 1796818420318
    },
    "mx2cozq6p0go": {
-    "bar": 1796788800000,
+    "bar": 1796803200000,
     "until": 0,
-    "at": 1796803315119
+    "at": 1796818538724
    },
    "mx2cwo326xjx": {
     "bar": 1796788800000,
@@ -94767,39 +94852,39 @@
     "at": 1796803319256
    },
    "mx2d9k45chpb": {
-    "bar": 1796788800000,
+    "bar": 1796803200000,
     "until": 1796688000000,
-    "at": 1796803347284
+    "at": 1796818554842
    },
    "mx2dm2k3320x": {
-    "bar": 1796788800000,
+    "bar": 1796803200000,
     "until": 1796371200000,
-    "at": 1796803359117
+    "at": 1796818572159
    },
    "mx2fopwzuik2": {
-    "bar": 1796788800000,
+    "bar": 1796803200000,
     "until": 1796731200000,
-    "at": 1796803360128
+    "at": 1796818582187
    },
    "mx2fstl8dmjb": {
-    "bar": 1796788800000,
+    "bar": 1796803200000,
     "until": 1796328000000,
-    "at": 1796803364483
+    "at": 1796818586430
    },
    "mx32llh7ttcq": {
-    "bar": 1796788800000,
+    "bar": 1796803200000,
     "until": 0,
-    "at": 1796803369015
+    "at": 1796818589841
    },
    "mx3mj8fqlhh0": {
-    "bar": 1796788800000,
+    "bar": 1796803200000,
     "until": 1796716800000,
-    "at": 1796803464472
+    "at": 1796818596029
    },
    "mx3mu7l4ww9h": {
-    "bar": 1796788800000,
+    "bar": 1796803200000,
     "until": 1796457600000,
-    "at": 1796803468148
+    "at": 1796818603483
    }
   },
   "log": [
@@ -95113,9 +95198,9 @@
    }
   ],
   "lastRun": {
-   "at": "2026-12-09T11:45:58.169Z",
+   "at": "2026-12-09T12:09:53.024Z",
    "status": "ok",
-   "checked": 0,
+   "checked": 11,
    "hits": 0,
    "errors": [],
    "conditions": 22
@@ -95161,7 +95246,7 @@
   "note": "time-of-day is a variable: if one session chops while the others trend, drop the session for a review period instead of changing the model"
  },
  "calibration": {
-  "n": 624,
+  "n": 627,
   "minN": 60,
   "bins": [
    {
@@ -95178,17 +95263,17 @@
     "bin": "60-69",
     "lo": 60,
     "hi": 70,
-    "n": 76,
+    "n": 77,
     "predicted": 63,
-    "hit": 50,
-    "gap": -13,
-    "avgR": 0.09
+    "hit": 49,
+    "gap": -14,
+    "avgR": 0.08
    },
    {
     "bin": "70-79",
     "lo": 70,
     "hi": 80,
-    "n": 206,
+    "n": 208,
     "predicted": 73,
     "hit": 41,
     "gap": -32,
@@ -95293,14 +95378,14 @@
     "status": "COLLECTING (7/30)"
    },
    "LENS|4H": {
-    "n": 148,
-    "rollAvg": -0.367,
-    "rollPF": 0.5,
-    "threshold": 0.19,
+    "n": 149,
+    "rollAvg": -0.474,
+    "rollPF": 0.38,
+    "threshold": 0.203,
     "base": {
-     "mean": 0.746,
-     "sd": 1.522,
-     "src": "own history n=118"
+     "mean": 0.758,
+     "sd": 1.521,
+     "src": "own history n=119"
     },
     "status": "PAUSED since 2026-12-01"
    },
@@ -95309,14 +95394,14 @@
     "status": "COLLECTING (2/30)"
    },
    "LENS|1H": {
-    "n": 336,
-    "rollAvg": -0.3,
-    "rollPF": 0.61,
-    "threshold": -0.49,
+    "n": 337,
+    "rollAvg": -0.322,
+    "rollPF": 0.59,
+    "threshold": -0.493,
     "base": {
-     "mean": 0.018,
+     "mean": 0.015,
      "sd": 1.39,
-     "src": "own history n=306"
+     "src": "own history n=307"
     },
     "status": "PAUSED since 2026-12-01"
    },
@@ -95333,9 +95418,9 @@
     "status": "COLLECTING (24/30)"
    },
    "ICHI|1H": {
-    "n": 54,
-    "rollAvg": 0.139,
-    "rollPF": 1.21,
+    "n": 55,
+    "rollAvg": 0.184,
+    "rollPF": 1.3,
     "threshold": -0.573,
     "base": {
      "src": "bt5y Part A",
