@@ -1,3 +1,27 @@
 name: Key check
-"on": {workflow_dispatch: {}}
-jobs: {check: {runs-on: ubuntu-latest, timeout-minutes: 5, steps: [{uses: actions/checkout@v4}, {uses: actions/setup-node@v4, with: {node-version: "22"}}, {name: Check Gemini keys, env: {GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", GEMINI_API_KEY_2: "${{ secrets.GEMINI_API_KEY_2 }}", GEMINI_API_KEY_3: "${{ secrets.GEMINI_API_KEY_3 }}", GEMINI_API_KEY_4: "${{ secrets.GEMINI_API_KEY_4 }}", GEMINI_API_KEY_5: "${{ secrets.GEMINI_API_KEY_5 }}", OPENROUTER_API_KEY: "${{ secrets.OPENROUTER_API_KEY }}"}, run: node keycheck.js}]}}
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Check Gemini and OpenRouter keys
+        run: node keycheck.js
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+          GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}

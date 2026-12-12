@@ -1,5 +1,56 @@
 name: Lens Bot
-"on": {schedule: [{cron: "7,22,37,52 * * * *"}], workflow_dispatch: {}}
-permissions: {contents: write}
-concurrency: {group: lens-bot, cancel-in-progress: false}
-jobs: {run: {runs-on: ubuntu-latest, timeout-minutes: 20, steps: [{uses: actions/checkout@v4, with: {ref: main}}, {uses: actions/setup-node@v4, with: {node-version: "22"}}, {name: Run bot, env: {GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", GEMINI_API_KEY_2: "${{ secrets.GEMINI_API_KEY_2 }}", GEMINI_API_KEY_3: "${{ secrets.GEMINI_API_KEY_3 }}", GEMINI_API_KEY_4: "${{ secrets.GEMINI_API_KEY_4 }}", GEMINI_API_KEY_5: "${{ secrets.GEMINI_API_KEY_5 }}", OPENROUTER_API_KEY: "${{ secrets.OPENROUTER_API_KEY }}",TELEGRAM_BOT_TOKEN: "${{ secrets.TELEGRAM_BOT_TOKEN }}", TELEGRAM_CHAT_ID: "${{ secrets.TELEGRAM_CHAT_ID }}", OKX_API_KEY: "${{ secrets.OKX_API_KEY }}", OKX_API_SECRET: "${{ secrets.OKX_API_SECRET }}", OKX_API_PASSPHRASE: "${{ secrets.OKX_API_PASSPHRASE }}"}, run: node bot.js}, {name: Commit state, run: "git config user.name lens-bot && git config user.email lens-bot@users.noreply.github.com && git add state.json public/bot.json && (git diff --cached --quiet && echo no-change || git commit -m bot-update) && (git push origin HEAD:main || (git fetch origin main && git rebase -X theirs origin/main && git push origin HEAD:main))"}]}}
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lens-bot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Offline tests
+        run: npm test
+      - name: Syntax check
+        run: |
+          find . -type f -name '*.js' -not -path './node_modules/*' -print0 | xargs -0 -r -n1 node --check
+      - name: Run paper bot
+        run: node bot.js
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
+          GEMINI_API_KEY_5: ${{ secrets.GEMINI_API_KEY_5 }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          NOTES_JSON: ${{ secrets.NOTES_JSON }}
+          NOTES_PASSPHRASE: ${{ secrets.NOTES_PASSPHRASE }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - name: Publish state, public feed, and audit chain
+        run: |
+          git config user.name "lens-bot"
+          git config user.email "lens-bot@users.noreply.github.com"
+          git add state.json public/bot.json
+          if [ -f audit.jsonl ]; then git add audit.jsonl; fi
+          if git diff --cached --quiet; then
+            echo "No state changes to publish."
+            exit 0
+          fi
+          git commit -m "bot: update paper state and public feed"
+          git push origin HEAD:main
