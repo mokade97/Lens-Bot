@@ -4,10 +4,14 @@ process.chdir(path.join(__dirname, '..'));
 // Tests must never append to the production audit log or stage repository files.
 const testAuditDir = fs.mkdtempSync(path.join(os.tmpdir(), 'lens-bot-audit-test-'));
 process.env.AUDIT_FILE = path.join(testAuditDir, 'audit.jsonl');
+const testStateFile = path.join(testAuditDir, 'state.json');
+fs.writeFileSync(testStateFile, '{}');
+process.env.LENS_STATE_FILE = testStateFile;
 process.on('exit', () => { try { fs.rmSync(testAuditDir, { recursive: true, force: true }); } catch (e) { } });
-const bot = require('../bot.js'); const audit = require('../audit.js'); const live = require('../live.js'); const noteAlerts = require('../notealerts.js'); const economicCalendar = require('../economic-calendar.js'); const macroDesk = require('../desk.js'); const { CFG, S, nominate, ruleCheck, manage, lossWindows, riskRail, wR, lens } = bot;
+const bot = require('../bot.js'); const audit = require('../audit.js'); const live = require('../live.js'); const noteAlerts = require('../notealerts.js'); const economicCalendar = require('../economic-calendar.js'); const macroDesk = require('../desk.js'); const stateAudit = require('../tools/audit-state.js'); const { CFG, S, nominate, ruleCheck, manage, lossWindows, riskRail, wR, lens } = bot;
 let pass = 0, fail = 0; const ok = (name, cond, info) => { if (cond) { pass++; console.log('  ✓', name); } else { fail++; console.log('  ✗', name, info == null ? '' : JSON.stringify(info).slice(0, 300)); } };
 const fx = n => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', n + '.json')));
+
 
 async function testNoteAlerts() {
   const rows = noteAlerts.conditions({ BTCUSDT: [
@@ -16,9 +20,9 @@ async function testNoteAlerts() {
     { id: 'bad id', txt: 'close above 102', alert: true, tf: '4H' },
     { id: 'deleted', txt: 'close above 103', alert: true, del: true }
   ] });
-  ok('note alerts require stable opaque IDs; no ID/text fallback is persisted', rows.length === 1 && rows[0].noteId === 'note123' && rows[0].id === 'BTCUSDT|4H|note123', rows);
+  ok('note alerts require stable opaque IDs; no ID/text fallback is persisted', rows.length === 1 && rows[0].noteId !== 'note123' && /^[a-f0-9]{64}$/.test(rows[0].noteId) && rows[0].id === 'BTCUSDT|4H|' + rows[0].noteId, rows);
   const redacted = noteAlerts.safeAlertLog([{ id: 'BTCUSDT|4H|note123|300', noteId: 'note123', bar: 300, ts: 400, sym: 'BTCUSDT', tf: '4H', conf: 90, note: 'private close above 100', trigger: 'private level 100', px: 101, tg: 'ok' }], rows);
-  ok('persisted/public bot alert log redacts note text, exact trigger, and price', redacted.length === 1 && !('note' in redacted[0]) && !('px' in redacted[0]) && !/100|private/.test(JSON.stringify(redacted[0])) && redacted[0].noteId === 'note123');
+  ok('persisted/public bot alert log redacts note IDs, note text, exact trigger, and price', redacted.length === 1 && !('note' in redacted[0]) && !('px' in redacted[0]) && !/private|note123/.test(JSON.stringify(redacted[0])) && !/100/.test(redacted[0].trigger) && redacted[0].noteId === rows[0].noteId);
 
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lens-note-alert-test-'));
   try {
@@ -31,18 +35,22 @@ async function testNoteAlerts() {
     const encrypted = Buffer.concat([cipher.update(plain), cipher.final(), cipher.getAuthTag()]).toString('base64');
     fs.writeFileSync(path.join(dir, 'notes.json'), JSON.stringify({ v: 1, enc: true, salt: saltText, iv: iv.toString('base64'), data: encrypted }));
     const decrypted = noteAlerts.loadNotes(dir, { NOTES_PASSPHRASE: passphrase });
-    ok('encrypted app notes decrypt only with the matching NOTES_PASSPHRASE', decrypted.status === 'ok' && decrypted.notes.BTCUSDT[0].id === 'enc-note' && noteAlerts.loadNotes(dir, {}).status.includes('set secret') && noteAlerts.loadNotes(dir, { NOTES_PASSPHRASE: 'wrong' }).status === 'wrong NOTES_PASSPHRASE');
+    ok('encrypted app notes decrypt only with the matching NOTES_PASSPHRASE', decrypted.status === 'ok' && decrypted.notes.BTCUSDT[0].id === 'enc-note' && noteAlerts.loadNotes(dir, {}).status.includes('NOTES_PASSPHRASE') && noteAlerts.loadNotes(dir, { NOTES_PASSPHRASE: 'wrong' }).status === 'wrong NOTES_PASSPHRASE or invalid encrypted notes');
+    const secretLoaded = noteAlerts.loadNotes(dir, { NOTES_JSON: JSON.stringify({ notes: { BTCUSDT: [{ id: 'secret-note', txt: 'close above 100', alert: true }] } }), GITHUB_ACTIONS: 'true' });
+    ok('private NOTES_JSON secret takes precedence and is accepted by Actions without writing a file', secretLoaded.status === 'ok' && secretLoaded.source === 'NOTES_JSON secret' && secretLoaded.notes.BTCUSDT[0].id === 'secret-note');
 
     const bars = Array.from({ length: 62 }, (_, i) => {
       const c = i === 60 ? 101 : 99;
       return { t: i * 144e5, o: c, h: c + 0.6, l: c - 0.6, c, v: 100 };
     });
     fs.writeFileSync(path.join(dir, 'notes.json'), JSON.stringify({ notes: { BTCUSDT: [{ id: 'note123', txt: 'close above 100', alert: true, tf: '4H' }] } }));
-    const state = { noteAlerts: { seen: { 'BTCUSDT|4H|note123': { bar: 0, until: 0, at: Date.now(), status: 'old' }, 'private note text': { bar: 1, at: Date.now() } }, log: [{ id: 'BTCUSDT|4H|note123|0', noteId: 'note123', bar: 0, ts: 1, sym: 'BTCUSDT', tf: '4H', conf: 80, note: 'old private text', trigger: 'level 100', px: 100 }] } };
+    const refusedPlaintext = noteAlerts.loadNotes(dir, { GITHUB_ACTIONS: 'true' });
+    ok('plaintext notes.json is refused in GitHub Actions', refusedPlaintext.notes && !Object.keys(refusedPlaintext.notes).length && /refused plaintext/.test(refusedPlaintext.status));
+    const state = { noteAlerts: { seen: { 'BTCUSDT|4H|note123': { bar: 0, until: 0, at: Date.now(), status: 'private close above 100' }, 'private note text': { bar: 1, at: Date.now() } }, log: [{ id: 'BTCUSDT|4H|note123|0', noteId: 'note123', bar: 0, ts: 1, sym: 'BTCUSDT', tf: '4H', conf: 80, note: 'old private text', trigger: 'level 100', px: 100 }] } };
     let promptText = '', tgText = '', llmCalls = 0, tgCalls = 0;
     const deps = {
       klinesAny: async () => bars,
-      llm: async prompt => { promptText = prompt; llmCalls++; return { results: [{ id: 'BTCUSDT|4H|note123', met: true, confidence: 92, reason: 'aligned' }] }; },
+      llm: async prompt => { promptText = prompt; llmCalls++; return { results: [{ id: rows[0].id, met: true, confidence: 92, reason: 'aligned' }] }; },
       tgSend: async text => { tgText = text; tgCalls++; },
       log: () => {}
     };
@@ -50,17 +58,83 @@ async function testNoteAlerts() {
     const hit = state.noteAlerts.log[0];
     ok('bot note alert triggers locally on a fresh closed-candle crossing before secondary AI confirmation', llmCalls === 1 && state.noteAlerts.lastRun.hits === 1 && /CHECKED_RULE/.test(promptText) && /close above 100/.test(promptText));
     ok('Telegram may include the private note and exact trigger, but persisted state/public feed contains neither', tgCalls === 1 && /close above 100/.test(tgText) && /100/.test(tgText) && !!hit && !('note' in hit) && !('px' in hit) && !/private note text|close above 100|level 100/.test(JSON.stringify(state.noteAlerts)));
-    ok('legacy note-alert state is scrubbed and dedup keys are constrained to current stable IDs', Object.keys(state.noteAlerts.seen).every(k => k === 'BTCUSDT|4H|note123') && !JSON.stringify(state.noteAlerts).includes('private note text'));
+    ok('legacy note-alert state is scrubbed and dedup keys are constrained to current stable IDs', Object.keys(state.noteAlerts.seen).every(k => k === rows[0].id) && !JSON.stringify(state.noteAlerts).includes('note123') && !JSON.stringify(state.noteAlerts).includes('private note text') && !JSON.stringify(state.noteAlerts).includes('private close above 100'));
     await noteAlerts.run(state, { noteAlerts: { enabled: true, minConf: 70, cooldownBars: 6 } }, deps, dir, {});
     ok('a repeated run on the same closed bar does not call AI or Telegram again', llmCalls === 1 && tgCalls === 1);
     const vetoState = {}; let vetoTelegram = 0;
     await noteAlerts.run(vetoState, { noteAlerts: { enabled: true, minConf: 70 } }, {
       klinesAny: async () => bars,
-      llm: async () => ({ results: [{ id: 'BTCUSDT|4H|note123', met: false, confidence: 99 }] }),
+      llm: async () => ({ results: [{ id: rows[0].id, met: false, confidence: 99 }] }),
       tgSend: async () => { vetoTelegram++; }
     }, dir, {});
     ok('AI is only a secondary veto: a local trigger is not alerted when AI returns met=false', vetoState.noteAlerts.lastRun.hits === 0 && vetoState.noteAlerts.log.length === 0 && vetoTelegram === 0);
+    const malformedState = {};
+    await noteAlerts.run(malformedState, { noteAlerts: { enabled: true, minConf: 70 } }, { klinesAny: async () => bars, llm: async () => ({ results: [{ id: rows[0].id, met: 'true', confidence: 99 }] }) }, dir, {});
+    ok('malformed note-alert AI schema is reported as partial and never becomes an alert', malformedState.noteAlerts.lastRun.status === 'partial' && malformedState.noteAlerts.lastRun.errors.length > 0 && malformedState.noteAlerts.lastRun.hits === 0);
+    const missingProviderState = {};
+    await noteAlerts.run(missingProviderState, { noteAlerts: { enabled: true } }, { klinesAny: async () => bars }, dir, {});
+    ok('missing deps.llm fails closed instead of bypassing the shared LLM budget', missingProviderState.noteAlerts.lastRun.status === 'error' && missingProviderState.noteAlerts.lastRun.errors.some(x => /shared LLM provider not configured/.test(x)) && !JSON.stringify(missingProviderState.noteAlerts).includes('deps.llm is not a function'));
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+}
+
+function testDataQualityAndCalibration() {
+  const previousApply = CFG.applyCalibSizing, previousCalibration = S.calibration;
+  S.calibration = { n: 100, minN: 60, overConfident: ['80-89'], bins: [{ bin: '80-89', lo: 80, hi: 90 }], sizeMult: 0.7 };
+  CFG.applyCalibSizing = false;
+  ok('in-sample calibration is report-only and cannot change sizing by default', bot.calibMult(85) === 1);
+  CFG.applyCalibSizing = true;
+  ok('calibration sizing requires an explicit opt-in', bot.calibMult(85) === 0.7);
+  CFG.applyCalibSizing = previousApply;
+  S.calibration = previousCalibration;
+
+  const duplicateRows = [
+    { id: 'paper-row', sym: 'BTCUSDT', tf: '4H', strategy: 'ICHI', side: 'SHORT', barTime: '2026-01-01T00:00:00.000Z', rr: 1, score: 85 },
+    { id: 'shadow-row', sym: 'BTCUSDT', tf: '4H', strategy: 'ICHI', side: 'SHORT', barTime: '2026-01-01T00:00:00.000Z', rr: -1, score: 85 }
+  ];
+  const calibration = bot.calibration(duplicateRows);
+  ok('calibration removes duplicate paper/shadow signal identities and reports the count', calibration && calibration.n === 1 && calibration.duplicatesRemoved === 1);
+  const malformedRows = bot.uniqueCalibrationRows([{ rr: 1, score: 85 }, { rr: '1', score: 85 }, {}]);
+  ok('calibration reports invalid and unkeyed inputs instead of silently coercing them', malformedRows.rows.length === 1 && malformedRows.invalid === 2 && malformedRows.unkeyed === 1);
+
+  const response = { asset: 'BTCUSDT', timeframe: '1D', side: 'LONG', score: 82, stop_loss: 90, horizon_days: 5, reasons: ['valid'] };
+  ok('AI shadow accepts a well-formed LONG schema', bot.validateAiShadowSignal(response, 'BTCUSDT', 100).ok);
+  ok('AI shadow accepts explicit NONE but rejects unknown sides and malformed JSON', bot.validateAiShadowSignal({ asset: 'BTCUSDT', timeframe: '1D', side: 'NONE', score: 40, horizon_days: 5 }, 'BTCUSDT', 100).ok && !bot.validateAiShadowSignal({ ...response, side: 'BUY' }, 'BTCUSDT', 100).ok && !bot.validateAiShadowSignal({ raw: '{broken' }, 'BTCUSDT', 100).ok);
+  ok('AI shadow requires numeric score/horizon/stop fields instead of coercing strings or null', !bot.validateAiShadowSignal({ ...response, score: '82' }, 'BTCUSDT', 100).ok && !bot.validateAiShadowSignal({ ...response, score: null }, 'BTCUSDT', 100).ok && !bot.validateAiShadowSignal({ ...response, horizon_days: '5' }, 'BTCUSDT', 100).ok && !bot.validateAiShadowSignal({ ...response, stop_loss: '90' }, 'BTCUSDT', 100).ok);
+  ok('AI shadow rejects a stop on the wrong side and a mismatched asset', !bot.validateAiShadowSignal({ ...response, stop_loss: 101 }, 'BTCUSDT', 100).ok && !bot.validateAiShadowSignal({ ...response, asset: 'ETHUSDT' }, 'BTCUSDT', 100).ok);
+
+  const outOfOrder = [
+    { rr: -1, closedAt: '2026-01-03T00:00:00.000Z' },
+    { rr: -1, closedAt: '2026-01-02T00:00:00.000Z' },
+    { rr: 2, closedAt: '2026-01-01T00:00:00.000Z' }
+  ];
+  const chronological = bot.stats(outOfOrder);
+  ok('max drawdown uses chronological timestamps, not the stored array order', chronological && chronological.maxDD === 2 && chronological.drawdownBasis === 'timestamp-ascending', chronological);
+  const numericChronological = bot.stats([{ rr: -3, closedAt: Date.parse('2026-01-01T00:00:00Z') }, { rr: 2, closedAt: Date.parse('2026-01-02T00:00:00Z') }]);
+  ok('chronological drawdown accepts numeric epoch timestamps', numericChronological && numericChronological.maxDD === 3 && numericChronological.drawdownBasis === 'timestamp-ascending', numericChronological);
+
+  const rows = [
+    { id: 'a', sym: 'BTCUSDT', tf: '4H', strategy: 'ICHI', side: 'LONG', rr: 1, openedAt: '2026-01-01T01:00:00Z', closedAt: '2026-01-01T02:00:00Z' },
+    { id: 'b', sym: 'ETHUSDT', tf: '4H', strategy: 'ICHI', side: 'LONG', rr: 1, openedAt: '2026-01-01T03:00:00Z', closedAt: '2026-01-01T04:00:00Z' },
+    { id: 'c', sym: 'SOLUSDT', tf: '1D', strategy: 'LENS', side: 'SHORT', rr: -2, openedAt: '2026-01-02T01:00:00Z', closedAt: '2026-01-02T02:00:00Z' }
+  ];
+  const independent = bot.independence(rows);
+  ok('trade-weighted and equal-weight cluster metrics are explicitly labelled non-comparable', independent && independent.weighting.directlyComparable === false && independent.note.includes('not total trade R'));
+  const quality = bot.metricsAudit(rows, { historyComplete: false, closedCount: 3, legacyRows: 3 }, 3, [rows[0]]);
+  ok('data quality marks capped shadow rows, paper/shadow overlap and incomplete risk history', quality.status === 'DEGRADED' && quality.shadowClosed.atRetentionLimit && quality.paperShadowOverlap.duplicateObservations === 1 && !quality.riskLedger.historyComplete && quality.warnings.length >= 3);
+
+  const audited = stateAudit.auditSnapshot({
+    lastRun: '2026-01-02T03:00:00Z', shadowClosed: rows, closed: [rows[0]],
+    riskLedger: { historyComplete: false, closedCount: 3, legacyRows: 3 },
+    noteAlerts: { lastRun: { status: 'redacted' }, log: [{ note: 'PRIVATE_NOTE_MUST_NOT_LEAK' }] }
+  }, { keepShadow: 3 });
+  ok('offline state audit exposes aggregates/overlap warnings but never serializes note text', audited.readOnly && audited.status === 'DEGRADED' && audited.shadow.tradeWeighted.sumR === 0 && audited.shadow.equalWeightedUtcDaySideClusters.sumR === -1 && audited.paperShadowOverlap.duplicateObservations === 1 && !JSON.stringify(audited).includes('PRIVATE_NOTE_MUST_NOT_LEAK'));
+  const normalizedOverlap = stateAudit.auditSnapshot({
+    shadowClosed: [{ ...rows[0], id: 'shadow-copy', sym: 'btcusdt', tf: '4h', strategy: 'ichi', side: 'long', signalAt: Date.parse('2026-01-01T01:00:00.000Z'), openedAt: undefined }],
+    closed: [rows[0]]
+  }, { keepShadow: 10 });
+  ok('paper/shadow audit normalizes symbol casing and ISO/epoch timestamp formats', normalizedOverlap.paperShadowOverlap.duplicateObservations === 1);
+  const clockAudit = stateAudit.auditSnapshot({ lastRun: '2026-12-12T11:31:08.930Z', shadowClosed: [{ rr: 1, openedAt: '2026-11-17T16:00:00.000Z' }], riskLedger: { historyComplete: true } }, { keepShadow: 600 }, Date.parse('2026-09-20T23:59:59.999Z'));
+  ok('read-only state audit flags future timestamps against an explicit as-of clock', clockAudit.clockSkew.futureTimestampFields === 2 && clockAudit.warnings.some(x => /persisted timestamps/.test(x)));
 }
 
 async function testEconomicCalendar() {
@@ -110,18 +184,22 @@ async function testBotRiskJudgeCalendar() {
 }
 
 async function testLiveRequestLock() {
-  const names = ['OKX_API_KEY', 'OKX_API_SECRET', 'OKX_API_PASSPHRASE'], saved = names.map(k => process.env[k]);
   const priorFetch = global.fetch; let fetchCalls = 0; global.fetch = async () => { fetchCalls++; throw new Error('network should not be called'); };
-  names.forEach(k => { process.env[k] = 'test-only-not-a-credential'; });
   try {
-    const preview = await live._req({ enabled: true, dryRun: true }, 'POST', '/api/v5/trade/order', { sz: '1' });
-    ok('live request bridge returns a local dry-run preview without network access', preview.dryRun === true && preview.request.path === '/api/v5/trade/order' && fetchCalls === 0);
-    let blocked = false; try { await live._req({ enabled: true, dryRun: false }, 'POST', '/api/v5/trade/order', { sz: '1' }); } catch (e) { blocked = /execution locked/.test(e.message); }
-    ok('live request bridge hard-rejects dryRun:false before any network access', blocked && fetchCalls === 0);
-  } finally {
-    names.forEach((k, i) => saved[i] == null ? delete process.env[k] : process.env[k] = saved[i]);
-    global.fetch = priorFetch;
-  }
+    const preview = await live._req({ enabled: true, dryRun: true }, 'POST', '/local-only-preview', { size: '1' });
+    ok('dry-run bridge returns only a local preview without signing credentials or network access', preview.dryRun === true && preview.localOnly === true && preview.request.path === '/local-only-preview' && !('signature' in preview.request) && fetchCalls === 0);
+    let blocked = false; try { await live._req({ enabled: true, dryRun: false }, 'POST', '/local-only-preview', { size: '1' }); } catch (e) { blocked = /execution hard-locked/.test(e.message); }
+    ok('dryRun:false is hard-rejected before any network access', blocked && fetchCalls === 0);
+    const state = { positions: [], live: { events: [], errors: [], open: 0 } };
+    const opened = await live.open(state, { live: { enabled: true, dryRun: true } }, { sym: 'BTCUSDT', cls: 'crypto' }, () => {});
+    ok('open never creates a live position even if config mistakenly enables the flag', opened === null && /execution hard-locked/.test(state.live.gate) && fetchCalls === 0);
+    const legacy = { sym: 'BTCUSDT', live: { status: 'OPEN', dryRun: false, ordId: 'legacy-order' } };
+    const legacyClose = await live.close(state, { live: { enabled: false, dryRun: true } }, legacy, 'SL', () => {});
+    ok('legacy non-dry-run positions remain OPEN and are surfaced as unmanaged', legacyClose.blocked === true && legacy.live.status === 'OPEN' && state.live.unmanaged.length === 1 && fetchCalls === 0);
+    const simulated = { sym: 'ETHUSDT', live: { status: 'OPEN', dryRun: true } };
+    const localClose = await live.close(state, { live: { enabled: false, dryRun: true } }, simulated, 'SL', () => {});
+    ok('local simulation positions can be closed without network access', localClose.ok === true && localClose.localOnly === true && simulated.live.status === 'CLOSED' && fetchCalls === 0);
+  } finally { global.fetch = priorFetch; }
 }
 {
   const invalidStatePath = path.join(testAuditDir, 'invalid-state.json'); fs.writeFileSync(invalidStatePath, '{malformed');
@@ -155,18 +233,14 @@ async function testLiveRequestLock() {
   ok('v2 records can extend a verified legacy chain without hiding its warning', !!migrated && migrated.cv === 2 && mixed.ok && mixed.legacyV1 === 1 && mixed.versionedV2 === 1, mixed);
 }
 {
-  const names = ['OKX_API_KEY', 'OKX_API_SECRET', 'OKX_API_PASSPHRASE']; const saved = names.map(k => process.env[k]);
-  names.forEach(k => { process.env[k] = 'test-only-not-a-credential'; });
-  try {
-    const cfg = { live: { enabled: true, minShadowClusters: 1, minTrades: 1, demo: true, dryRun: true } };
-    const state = { shadowIndep: { clusters: 1 }, stats: { all: { n: 1, avg: 0.2, pf: 1.1 } }, halted: null };
-    const good = live.gate(state, cfg);
-    ok('live gate accepts the actual stats() avg/pf schema (without sending orders)', good.ok, good);
-    const missing = live.gate({ ...state, stats: { all: { n: 1 } } }, cfg);
-    ok('live gate fails closed when performance fields are missing', !missing.ok && /missing or invalid/.test(missing.why), missing);
-    const nonDry = live.gate(state, { live: { ...cfg.live, dryRun: false } });
-    ok('non-dry-run demo/live order submission stays locked until reconciliation is verified', !nonDry.ok && /execution locked/.test(nonDry.why), nonDry);
-  } finally { names.forEach((k, i) => saved[i] == null ? delete process.env[k] : process.env[k] = saved[i]); }
+  const cfg = { live: { enabled: true, minShadowClusters: 1, minTrades: 1, demo: true, dryRun: true } };
+  const state = { shadowIndep: { clusters: 1 }, stats: { all: { n: 1, avg: 0.2, pf: 1.1 } }, halted: null };
+  const enabled = live.gate(state, cfg);
+  ok('exchange gate stays hard-locked even when evidence and dry-run settings pass', !enabled.ok && /execution hard-locked/.test(enabled.why), enabled);
+  const disabled = live.gate(state, { live: { enabled: false, dryRun: true } });
+  ok('live.enabled=false remains explicitly disabled', !disabled.ok && /not boolean true/.test(disabled.why), disabled);
+  const nonDry = live.gate(state, { live: { ...cfg.live, dryRun: false } });
+  ok('non-dry-run exchange request is hard-rejected', !nonDry.ok && /execution hard-locked/.test(nonDry.why), nonDry);
 }
 {
   ok('crypto paper entry is refused when no executable ticker price exists', !bot.paperFillGate('BTCUSDT', null, true).ok);
@@ -376,6 +450,7 @@ console.log('\nv136b flow snapshot (REST, shadow-only)');
       const fr4 = bot.filterReport([{ side: 'SHORT', rr: 1, closedAt: '2026-01-01', volF: { hot: false } }, { side: 'SHORT', rr: -1, closedAt: '2026-01-02', volF: { hot: true } }, { side: 'SHORT', rr: 0.5, closedAt: '2026-01-03' }]);
       const v = fr4.allTime['vol forecast: drop hot days (HAR-RV)']; ok('vol forecast arm: calm kept, hot dropped, missing skipped', v && v.kept.n === 1 && v.dropped.n === 1, v); }
     await testNoteAlerts();
+    testDataQualityAndCalibration();
     await testEconomicCalendar();
     await testBotRiskJudgeCalendar();
     await testLiveRequestLock();

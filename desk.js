@@ -78,6 +78,20 @@ function makeLLM(CFG, S) {
     if (prov === 'openrouter' && orKey) orModels.forEach((m, mi) => slots.push({ prov: 'or', id: `or:${m}`, key: orKey, model: m, ki: 0, mi: pi * 100 + mi })); });
   Object.keys(S.llm.slots).forEach(id => { if (!slots.some(sl => sl.id === id)) delete S.llm.slots[id]; });   // drop slots of removed keys/models
   const st = sl => S.llm.slots[sl.id] = S.llm.slots[sl.id] || { calls: 0, exhausted: false, errors: 0 };
+  // Drop pre-remediation raw provider errors without resetting per-key/model usage counters.
+  if (S.llm.errorSchema !== 1) {
+    S.llm.raw = [];
+    const safeReasons = new Set(['daily quota', 'limit 0 (no free tier?)', 'OpenRouter daily cap', 'model gone/not free — auto list refreshes tomorrow', '429 repeated 10min']);
+    Object.values(S.llm.slots).forEach(x => { if (x && typeof x === 'object') { delete x.lastErr; if (x.reason && !safeReasons.has(x.reason)) x.reason = 'provider failure (details redacted)'; } });
+    S.llm.errorSchema = 1;
+  }
+  const providerErrorSummary = value => {
+    const text = String(value && value.message || value || ''), status = text.match(/\bHTTP\s+([45]\d\d)\b/i);
+    if (status) return 'HTTP ' + status[1];
+    if (/abort|timeout/i.test(text)) return 'request timeout';
+    if (/invalid json/i.test(text)) return 'invalid JSON response';
+    return 'provider request failed (details redacted)';
+  };
   const MODEL_RPD = { 'gemini-3.6-flash': 20, 'gemini-3.8-flash': 20, 'gemini-3.7-flash': 20, 'gemini-3-flash-preview': 20, 'gemini-2.5-flash': 20, 'gemini-3.5-flash-lite': 20, 'gemini-3.1-flash-lite': 20 };   // observed on new free-tier projects (Nov 2026): ~20/day per project per model, even for lite
   const orUsed = () => slots.filter(x => x.prov === 'or').reduce((n, x) => n + (S.llm.slots[x.id] ? S.llm.slots[x.id].calls : 0), 0);
   const budgetOf = sl => { if (sl.prov === 'or') return Math.max(0, (CFG.openrouterDaily || 45) - orUsed() + (S.llm.slots[sl.id] ? S.llm.slots[sl.id].calls : 0)); const mb = CFG.modelBudget && CFG.modelBudget[sl.model]; if (mb) return mb; const rpd = MODEL_RPD[sl.model]; return rpd ? Math.max(1, rpd - 2) : (CFG.dailyLLMBudget || 200); };
@@ -97,17 +111,18 @@ function makeLLM(CFG, S) {
           return J(`https://generativelanguage.googleapis.com/v1beta/models/${sl.model}:generateContent?key=${sl.key}`, 90000, { method: 'POST', body: JSON.stringify(body) }); });
         if (j && j.error && sl.prov === 'or') throw Object.assign(new Error('HTTP ' + (j.error.code || 500) + ' ' + JSON.stringify(j.error).slice(0, 300)), { status: j.error.code });
         const txt = sl.prov === 'or' ? (j.choices && j.choices[0] && j.choices[0].message && (j.choices[0].message.content || '') || '') : (j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts || []).map(t => t.text || '').join(''); const out = json ? parseJ(txt) : txt; if (out && typeof out === 'object') out._model = sl.model; return out; }
-      catch (e) { last = e; const m = String(e.message || e); x.errors++;
-        if (/HTTP 429/.test(m) && sl.prov === 'or') { x.r429 = (x.r429 || 0) + 1; x.lastErr = m.slice(9, 200); if (/per-day|daily|free-models/i.test(m) || x.r429 >= 3) { slots.filter(z => z.prov === 'or').forEach(z => { const y = st(z); y.exhausted = true; y.reason = 'OpenRouter daily cap'; }); } else { x.cooldownUntil = Date.now() + 30000; } continue; }
-        if (/HTTP 429/.test(m)) { x.r429 = (x.r429 || 0) + 1; const q = classify429(m); S.llm.raw = [(sl.id + ' ' + m.replace(/\s+/g, ' ')).slice(0, 900)].concat(S.llm.raw || []).slice(0, 4); x.lastErr = (q.zero ? 'FREE TIER LIMIT 0 — ' : '') + q.kind + (q.quota ? ' ' + q.quota : '') + (q.limit != null ? ' limit:' + q.limit : '') + (q.msg ? ' — ' + q.msg : ''); x.lastErrAt = Date.now();
+      catch (e) { last = e; const m = String(e.message || e), errSummary = providerErrorSummary(m); x.errors++;
+        if (/HTTP 429/.test(m) && sl.prov === 'or') { x.r429 = (x.r429 || 0) + 1; x.lastErr = 'HTTP 429 (OpenRouter rate limit)'; if (/per-day|daily|free-models/i.test(m) || x.r429 >= 3) { slots.filter(z => z.prov === 'or').forEach(z => { const y = st(z); y.exhausted = true; y.reason = 'OpenRouter daily cap'; }); } else { x.cooldownUntil = Date.now() + 30000; } continue; }
+        if (/HTTP 429/.test(m)) { x.r429 = (x.r429 || 0) + 1; const q = classify429(m); S.llm.raw = [(sl.id + ' HTTP 429 (' + (q.zero ? 'limit zero' : q.kind) + ')')].concat(S.llm.raw || []).slice(0, 4); x.lastErr = (q.zero ? 'FREE TIER LIMIT 0 — ' : '') + q.kind + (q.limit != null ? ' limit:' + q.limit : '') + (q.retry != null ? ' retry:' + q.retry + 's' : ''); x.lastErrAt = Date.now();
           if (q.kind === 'daily') { x.d429 = (x.d429 || 0) + 1; if (q.zero || x.d429 >= 2 || x.calls >= budgetOf(sl) * 0.8) { x.exhausted = true; x.reason = q.zero ? 'limit 0 (no free tier?)' : 'daily quota'; S.llm.switched = (S.llm.switched || 0) + 1; } else { x.cooldownUntil = Date.now() + 90000; } continue; }   // per-day quota: confirm twice before giving the slot up for the day
           const wait = Math.min(120000, Math.max(30000, (q.retry || 45) * 1000)); x.cooldownUntil = Date.now() + wait; x.cool = (x.cool || 0) + 1; x.coolAt = x.coolAt || Date.now();   // per-minute / unknown → cool-down ≥30 s, keep slot
           if (x.cool >= 8 && Date.now() - x.coolAt > 10 * 60000) { x.exhausted = true; x.reason = '429 repeated 10min'; }
           if (us.length === 1) await sleep(wait); continue; }
-        if (/HTTP (400|403|404)/.test(m)) { x.exhausted = true; x.reason = sl.prov === 'or' && /404/.test(m) ? 'model gone/not free — auto list refreshes tomorrow' : m.slice(0, 80); continue; }                                            // bad key / unknown model → next slot
+        if (/HTTP (400|403|404)/.test(m)) { x.exhausted = true; x.reason = sl.prov === 'or' && /404/.test(m) ? 'model gone/not free — auto list refreshes tomorrow' : errSummary; continue; }                                            // bad key / unknown model → next slot
         if (/HTTP (503|500)|abort/i.test(m)) { x.cooldownUntil = Date.now() + 60000; if (us.length === 1) await sleep(8000 * (i + 1)); continue; }   // overloaded → cool this slot, try another
-        if (web && i === 0) { web = false; continue; } throw e; }
-    } throw last;
+        if (web && i === 0) { web = false; continue; }
+        const safeError = new Error(errSummary); if (e.status != null) safeError.status = e.status; throw safeError; }
+    } throw new Error(providerErrorSummary(last));
   }
   function parseJ(s) { s = String(s).replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, ''); try { return JSON.parse(s); } catch (e) { const m = String(s).match(/\{[\s\S]*\}/); if (m) { try { return JSON.parse(m[0]); } catch (_) { } } return { raw: String(s).slice(0, 800) }; } }
   const remaining = () => { let left = 0, tot = 0; slots.filter(sl => sl.prov !== 'or').forEach(sl => { const x = st(sl); const b = budgetOf(sl); tot += b; if (!x.exhausted) left += Math.max(0, b - x.calls); }); const ors = slots.filter(sl => sl.prov === 'or'); if (ors.length) { const pool = CFG.openrouterDaily || 45; tot += pool; if (!ors.every(sl => st(sl).exhausted)) left += Math.max(0, pool - orUsed()); } return { left, tot, frac: tot ? left / tot : 0 }; };

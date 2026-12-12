@@ -29,7 +29,8 @@ const PRIO = {}; const CFG = Object.assign({
 }, readJSON(path.join(ROOT, 'config.json'), {}));
 let live = null; try { live = require('./live.js'); } catch (e) { }
 let OF = null; try { OF = require('./orderflow.js'); } catch (e) { }   let FS = null; try { FS = require('./flowsnap.js'); } catch (e) { }   /* v136b #255 REST flow snapshot (shadow-only, works in Actions) */   /* v133 order-flow shadow fields (optional local MCP server) */   /* v132 #228 live 1% bridge (optional) */
-const STATE_FILE = path.join(ROOT, 'state.json');
+// Allow isolated offline tests to inject a temporary state file; production defaults to the repository state.json.
+const STATE_FILE = process.env.LENS_STATE_FILE ? path.resolve(process.env.LENS_STATE_FILE) : path.join(ROOT, 'state.json');
 function readStateFile(file) {
   try {
     const data = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -45,8 +46,47 @@ function stateHistoryConflict(stateLoad, auditFile) {
   if (!blank || !auditFile) return false;
   try { return fs.existsSync(auditFile) && fs.statSync(auditFile).size > 0; } catch (e) { return true; }
 }
+function timestampMs(value) {
+  if (typeof value === 'number' && Number.isFinite(value)) return Math.abs(value) < 1e11 ? value * 1000 : value;
+  if (typeof value !== 'string' || !value.trim()) return NaN;
+  if (/^\d{10,13}$/.test(value.trim())) { const n = Number(value); return value.trim().length === 10 ? n * 1000 : n; }
+  return Date.parse(value);
+}
+function futureTimestampCount(data, asOf = Date.now(), toleranceMs = 5 * 60 * 1000) {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return 0;
+  const cutoff = Number(asOf) + Math.max(0, Number(toleranceMs) || 0); let count = 0;
+  const check = value => { const t = timestampMs(value); if (Number.isFinite(t) && t > cutoff) count++; };
+  ['lastRun'].forEach(k => check(data[k]));
+  ['initializedAt', 'updatedAt'].forEach(k => check(data.riskLedger && data.riskLedger[k]));
+  const rowFields = ['openedAt', 'closedAt', 'signalAt', 'barTime', 'paperFillAt', 'entryTimeMs', 'firstManageBarT', 'lastBarT'];
+  ['closed', 'shadowClosed', 'shadow', 'positions', 'alerts', 'signals'].forEach(name => {
+    if (Array.isArray(data[name])) data[name].forEach(row => { if (row && typeof row === 'object') rowFields.forEach(k => check(row[k])); });
+  });
+  if (data.noteAlerts && data.noteAlerts.lastRun) check(data.noteAlerts.lastRun.at);
+  ['mom', 'aiSig'].forEach(name => {
+    const obj = data[name]; if (!obj || typeof obj !== 'object') return;
+    if (obj.lastRun && typeof obj.lastRun === 'object') { check(obj.lastRun.at); check(obj.lastRun.bar); }
+    ['open', 'closed', 'history'].forEach(k => { if (Array.isArray(obj[k])) obj[k].forEach(row => { if (row && typeof row === 'object') ['ts', 'at', 'openedAt', 'closedAt', 'bar'].forEach(f => check(row[f])); }); });
+  });
+  if (Array.isArray(data.funnelHistory)) data.funnelHistory.forEach(x => { if (x) check(x.at); });
+  return count;
+}
+function stateFutureConflict(data, asOf = Date.now(), toleranceMs = 5 * 60 * 1000) {
+  return futureTimestampCount(data, asOf, toleranceMs) > 0;
+}
+function signalIdentity(row) {
+  if (!row || typeof row !== 'object') return null;
+  const parts = [row.sym, row.tf, row.strategy, row.side].map(value => typeof value === 'string' ? value.trim().toUpperCase() : '');
+  const rawTime = row.barTime || row.signalAt || row.openedAt || '';
+  const time = timestampMs(rawTime);
+  if (parts.every(Boolean) && Number.isFinite(time)) return 'signal:' + JSON.stringify(parts.concat([time]));
+  return row.id ? 'id:' + String(row.id).trim() : null;
+}
 const STATE_LOAD = readStateFile(STATE_FILE);
-const STATE_LOAD_ERROR = STATE_LOAD.error || (stateHistoryConflict(STATE_LOAD, audit && audit.FILE) ? 'state missing/empty while audit history exists' : null);
+const STATE_FUTURE_TIMESTAMPS = futureTimestampCount(STATE_LOAD.data);
+const STATE_LOAD_ERROR = STATE_LOAD.error
+  || (stateHistoryConflict(STATE_LOAD, audit && audit.FILE) ? 'state missing/empty while audit history exists' : null)
+  || (STATE_FUTURE_TIMESTAMPS ? `${STATE_FUTURE_TIMESTAMPS} persisted timestamps are more than five minutes in the future; restore/reconcile time data before resuming` : null);
 const S = Object.assign({ version: 1, positions: [], closed: [], alerts: [], shadow: [], shadowClosed: [], seen: {}, lastRun: null, runs: 0, errors: [], signals: [], retry: {} }, STATE_LOAD.data || {});
 if (STATE_LOAD_ERROR) {
   S.stateLoadFailed = true;
@@ -65,6 +105,15 @@ const safeAuditReason = value => {
   if (!s || s.length > 240 || /(?:api[_ -]?key|secret|token|passphrase|password)\s*[:=]\s*\S+|\bBearer\s+\S+/i.test(s) || /\b[A-Za-z0-9+/_=-]{32,}\b/.test(s)) return null;
   return s;
 };
+function safeProviderFailure(err) {
+  const message = String(err && err.message || err || '');
+  if (/LLM budget exhausted/i.test(message)) return 'LLM budget exhausted';
+  if (/no key|no note-alert LLM key/i.test(message)) return 'LLM key not configured';
+  const status = message.match(/\bHTTP\s+([45]\d\d)\b/i);
+  if (status) return 'provider HTTP ' + status[1];
+  if (/abort|timeout/i.test(message)) return 'provider request timed out';
+  return 'provider request failed (details redacted)';
+}
 
 /* ---------------- data: same exchanges & fallbacks as the app ---------------- */
 async function J(u) { const c = new AbortController(); const t = setTimeout(() => c.abort(), 9000); try { const r = await fetch(u, { signal: c.signal, headers: { 'User-Agent': 'lens-bot/1.0' } }); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); } finally { clearTimeout(t); } }
@@ -157,7 +206,7 @@ TIME_MACHINE: ${JSON.stringify(bt ? { all: bt.all, with_htf: bt.with_htf, agains
 PACKET: ${JSON.stringify(p)}`;
   const llm = desk.makeLLM(CFG, S);
   try { const d = await llm.call(prompt, { temp: 0.2 }); if (d && d.decision) { d.judge = 'judge:' + (d._model || llm.model); d.calendarRisk = calendarRisk; return d; } return fallback('bad JSON'); }
-  catch (e) { return fallback(e.message || e); }
+  catch (e) { return fallback(safeProviderFailure(e)); }
   function fallback(why) { const d = CFG.requireAI !== false ? { decision: 'DEFER', confidence: null, reasons: ['AI در دسترس نبود (' + why + ') — تا اجرای بعدی به تعویق افتاد'], judge: 'deferred' } : { decision: side, confidence: null, reasons: ['قاضی AI در دسترس نبود (' + why + ') — تصمیم موتور قطعی'], concerns: rc.warns, judge: 'rules(fallback)' }; d.calendarRisk = calendarRisk; return d; }
 }
 
@@ -257,17 +306,48 @@ function judgeReport(SC) {
   return { mode: CFG.aiMode || 'shadow', agree: A, against: B, byConf, verdict, detail, calibration: calib, asOf: new Date().toISOString() };
 }
 function confBucket(c) { return c == null ? 'n/a' : c >= 80 ? '80+' : c >= 65 ? '65-79' : c >= 50 ? '50-64' : '<50'; }
-/* v104: how many INDEPENDENT bets are behind the shadow N? Same-direction setups opened in the same UTC day on correlated symbols are one bet, not many.
-   cluster = (day, side); clusterStats treats each cluster's mean R as ONE sample. maxSameDir = largest number of same-direction rows open at once. */
+/* Independent-sample diagnostic. Cluster R is an equal-weighted mean per UTC entry-day × side;
+   it is intentionally not additive to the trade-weighted P/L in shadowStats.all. */
 function independence(SC) {
-  if (!SC.length) return null; const day = x => (x.openedAt || '').slice(0, 10);
-  const cl = {}; SC.forEach(x => { const k = day(x) + ' ' + x.side; (cl[k] = cl[k] || []).push(x); });
-  const clusters = Object.entries(cl).map(([k, a]) => ({ k, n: a.length, rr: +(a.reduce((q, x) => q + x.rr, 0) / a.length).toFixed(2), win: Math.round(100 * a.filter(x => x.rr > 0).length / a.length) })).sort((a, b) => a.k < b.k ? 1 : -1);
-  const cs = stats(clusters.map(c => ({ rr: c.rr })));
-  const byDay = {}; SC.forEach(x => { (byDay[day(x)] = byDay[day(x)] || []).push(x); }); const days = Object.entries(byDay).sort((a, b) => a[0] < b[0] ? 1 : -1).map(([d, a]) => Object.assign({ day: d, long: a.filter(x => x.side === 'LONG').length, short: a.filter(x => x.side === 'SHORT').length }, stats(a)));
-  const ev = []; SC.forEach(x => { ev.push([Date.parse(x.openedAt), 1, x.side]); ev.push([Date.parse(x.closedAt || x.openedAt) + 1, -1, x.side]); }); ev.sort((a, b) => a[0] - b[0]); let L = 0, Sh = 0, mx = 0; ev.forEach(e => { if (e[2] === 'LONG') L += e[1]; else Sh += e[1]; mx = Math.max(mx, L, Sh); });
-  const share = Math.max(...days.map(d => d.n)) / SC.length;
-  return { n: SC.length, clusters: clusters.length, clusterStats: cs, topDayShare: +share.toFixed(2), maxSameDir: mx, days: days.slice(0, 14), recent: clusters.slice(0, 10), warn: clusters.length < 20 || share > 0.4 };
+  const input = Array.isArray(SC) ? SC : [];
+  if (!input.length) return null;
+  const rows = input.filter(x => x && typeof x.rr === 'number' && Number.isFinite(x.rr));
+  const entryMs = x => timestampMs(x.openedAt || x.signalAt || x.barTime || '');
+  const closeMs = x => timestampMs(x.closedAt || '');
+  const dayKey = x => { const t = entryMs(x); return Number.isFinite(t) ? new Date(t).toISOString().slice(0, 10) : null; };
+  const timedRows = rows.filter(x => dayKey(x) !== null);
+  const cl = Object.create(null);
+  timedRows.forEach(x => { const k = dayKey(x) + ' ' + (x.side || 'UNKNOWN'); (cl[k] = cl[k] || []).push(x.rr); });
+  const clusters = Object.entries(cl).map(([k, values]) => ({
+    k, n: values.length, rr: values.reduce((q, v) => q + v, 0) / values.length,
+    win: Math.round(100 * values.filter(v => v > 0).length / values.length)
+  })).sort((a, b) => a.k < b.k ? 1 : -1);
+  const clusterRows = clusters.map(c => ({ rr: c.rr, closedAt: c.k.split(' ')[0] + 'T00:00:00.000Z' }));
+  const cs = stats(clusterRows);
+  const byDay = Object.create(null);
+  timedRows.forEach(x => { const d = dayKey(x); (byDay[d] = byDay[d] || []).push(x); });
+  const days = Object.entries(byDay).sort((a, b) => a[0] < b[0] ? 1 : -1)
+    .map(([d, a]) => Object.assign({ day: d, long: a.filter(x => x.side === 'LONG').length, short: a.filter(x => x.side === 'SHORT').length }, stats(a)));
+  const concurrencyRows = timedRows.filter(x => {
+    const open = entryMs(x), close = closeMs(x);
+    return Number.isFinite(open) && Number.isFinite(close) && close >= open && (x.side === 'LONG' || x.side === 'SHORT');
+  });
+  const ev = [];
+  concurrencyRows.forEach(x => { ev.push([entryMs(x), 1, x.side]); ev.push([closeMs(x) + 1, -1, x.side]); });
+  ev.sort((a, b) => a[0] - b[0]); let L = 0, Sh = 0, mx = 0;
+  ev.forEach(e => { if (e[2] === 'LONG') L += e[1]; else if (e[2] === 'SHORT') Sh += e[1]; mx = Math.max(mx, L, Sh); });
+  const share = timedRows.length && days.length ? Math.max(...days.map(d => d.n || 0)) / timedRows.length : 0;
+  return {
+    n: rows.length, retainedRows: input.length, invalidRRows: input.length - rows.length,
+    missingEntryTimestamp: rows.length - timedRows.length,
+    missingCloseTimestamp: timedRows.filter(x => !Number.isFinite(closeMs(x))).length,
+    invalidDuration: timedRows.filter(x => Number.isFinite(closeMs(x)) && closeMs(x) < entryMs(x)).length,
+    concurrencyRows: concurrencyRows.length,
+    clusters: clusters.length, clusterStats: cs, tradeStats: stats(rows),
+    weighting: { tradeStats: 'each valid closed shadow trade is one observation', clusterStats: 'each UTC entry-day × side cluster mean is one observation, regardless of cluster size', directlyComparable: false },
+    note: 'clusterStats.total is the sum of cluster means, not total trade R; use tradeStats/shadowStats.all for trade-weighted P/L. Rows without a valid entry timestamp are excluded from clusterStats.',
+    topDayShare: +share.toFixed(2), maxSameDir: mx, days: days.slice(0, 14), recent: clusters.slice(0, 10), warn: clusters.length < 20 || share > 0.4 || rows.length !== input.length || timedRows.length !== rows.length
+  };
 }
 /* v104: shadow ↔ live reconciliation — for every rules-approved shadow setup, what did the live book do and how did each bucket perform? */
 function reconcile(SC) {
@@ -311,16 +391,22 @@ function wR(x) {
   return x.rr * (x.riskUSD > 0 ? x.riskUSD / riskBase : 1);
 }
 function ensureRiskLedger() {
-  if (S.riskLedger && S.riskLedger.version === 1 && Number.isFinite(+S.riskLedger.weightedClosedR)) return S.riskLedger;
+  const current = S.riskLedger;
+  const valid = current && current.version === 1 && typeof current.weightedClosedR === 'number' && Number.isFinite(current.weightedClosedR)
+    && Number.isSafeInteger(current.closedCount) && current.closedCount >= 0
+    && typeof current.historyComplete === 'boolean'
+    && Number.isSafeInteger(current.legacyRows) && current.legacyRows >= 0;
+  if (valid) return current;
   const rows = Array.isArray(S.closed) ? S.closed : [];
-  const isFresh = (S.runs || 0) === 0 && !S.lastRun && rows.length === 0;
+  const validRows = rows.filter(x => x && typeof x.rr === 'number' && Number.isFinite(x.rr));
+  const isFresh = !current && (S.runs || 0) === 0 && !S.lastRun && rows.length === 0;
   S.riskLedger = {
     version: 1,
-    weightedClosedR: +rows.reduce((q, x) => q + wR(x), 0).toFixed(6),
+    weightedClosedR: +validRows.reduce((q, x) => q + wR(x), 0).toFixed(6),
     closedCount: rows.length,
     historyComplete: isFresh,
-    legacyRows: rows.filter(x => !(Number.isFinite(+x.riskBaseUSD) && +x.riskBaseUSD > 0)).length,
-    source: isFresh ? 'new-state' : 'legacy-retained-closed',
+    legacyRows: validRows.filter(x => !(Number.isFinite(+x.riskBaseUSD) && +x.riskBaseUSD > 0)).length,
+    source: isFresh ? 'new-state' : current ? 'invalid-ledger-rebuilt-incomplete' : 'legacy-retained-closed',
     initializedAt: new Date().toISOString()
   };
   return S.riskLedger;
@@ -363,7 +449,7 @@ function riskRail(riskUSD, notionalUSD, cls, side, key, sym) {
   // v111 pre-registered stop rule: cumulative live book (risk-weighted R) at or below stopRuleR → no new entries until a human review (forward avgR can never be significant in a practical horizon; only a drawdown stop is)
   if (CFG.stopRuleR != null) {
     const ledger = ensureRiskLedger();
-    if (!ledger.historyComplete) return { status: 'ALERT_ONLY_STOPRULE', why: 'تاریخچهٔ ریسک کامل/مهاجرت‌شده نیست؛ تا seed و تأیید دستی ledger ورود جدید مجاز نیست' };
+    if (ledger.historyComplete !== true) return { status: 'ALERT_ONLY_STOPRULE', why: 'تاریخچهٔ ریسک کامل/مهاجرت‌شده نیست؛ تا seed و تأیید دستی ledger ورود جدید مجاز نیست' };
     const tot = +ledger.weightedClosedR.toFixed(2);
     if (tot <= CFG.stopRuleR) {
       const halt = { since: new Date().toISOString(), totalR: tot, reason: 'stopRuleR', ledgerVersion: ledger.version };
@@ -411,22 +497,49 @@ function manage(pos, k) {
   const altOut = {}; for (const key of ['be', 'tr']) { const a = pos.alt[key]; if (!a.out) closeAlt(a, out, (LG ? closedBars[closedBars.length - 1].c - pos.entry : pos.entry - closedBars[closedBars.length - 1].c) / R, pos.bars); const cR = pos.entry * ((cc.feePct + cc.slipPct + cc.fundPer8h * (a.bars * (TFMS[pos.tf] || 144e5) / 36e5) / 8) / 100) / R; altOut[key] = { out: a.out, rr: +(a.gross - cR).toFixed(2), bars: a.bars }; }
   return { out, rr: +(rr - costR).toFixed(2), gross: +rr.toFixed(2), costR: +costR.toFixed(3), altBE: altOut.be, altTR: altOut.tr };
 }
-/* v158 #357: confidence calibration — does "score 80" actually win more often than "score 60"? Reliability bins + Brier score over closed shadow+live trades (score read as p(win)). Bins with hit% ≥15 pts below the predicted value at n≥15 are over-confident → calibMult 0.7 on size. */
+/* Descriptive confidence calibration only. It is kept separate from sizing unless explicitly enabled after out-of-sample validation. */
+function uniqueCalibrationRows(arr) {
+  const input = Array.isArray(arr) ? arr : [];
+  const rows = [], seen = new Set(); let duplicates = 0, invalid = 0, unkeyed = 0;
+  for (const x of input) {
+    if (!x || typeof x.rr !== 'number' || !Number.isFinite(x.rr) || typeof x.score !== 'number' || !Number.isFinite(x.score) || x.score < 0 || x.score > 100) {
+      invalid++;
+      continue;
+    }
+    const key = signalIdentity(x);
+    if (!key) unkeyed++;
+    if (key && seen.has(key)) { duplicates++; continue; }
+    if (key) seen.add(key);
+    rows.push(x);
+  }
+  return { rows, duplicates, invalid, unkeyed };
+}
 function calibration(arr) {
-  const T = (arr || []).filter(x => x.rr != null && x.score != null && isFinite(+x.score)); if (!T.length) return null;
+  const deduped = uniqueCalibrationRows(arr), T = deduped.rows; if (!T.length) return null;
   const bins = [[0, 60, '<60'], [60, 70, '60-69'], [70, 80, '70-79'], [80, 90, '80-89'], [90, 101, '90+']];
   const rows = bins.map(([a, b, lab]) => { const g = T.filter(x => +x.score >= a && +x.score < b); const n = g.length; if (!n) return { bin: lab, lo: a, hi: b, n: 0 }; const hit = g.filter(x => x.rr > 0).length / n; const pred = g.reduce((q, x) => q + Math.min(99, +x.score) / 100, 0) / n; return { bin: lab, lo: a, hi: b, n, predicted: Math.round(100 * pred), hit: Math.round(100 * hit), gap: Math.round(100 * (hit - pred)), avgR: +(g.reduce((q, x) => q + x.rr, 0) / n).toFixed(2) }; });
   const p = x => Math.min(99, +x.score) / 100, y = x => x.rr > 0 ? 1 : 0; const brier = T.reduce((q, x) => q + (p(x) - y(x)) ** 2, 0) / T.length; const base = T.reduce((q, x) => q + y(x), 0) / T.length; const brierBase = T.reduce((q, x) => q + (base - y(x)) ** 2, 0) / T.length || 1e-9;
   const skill = +(1 - brier / brierBase).toFixed(2); const over = rows.filter(r => r.n >= 15 && r.gap <= -15).map(r => r.bin); const under = rows.filter(r => r.n >= 15 && r.gap >= 15).map(r => r.bin);
   const minN = CFG.calibMinN || 60; const byGrade = by(T.filter(x => x.grade), x => x.grade);
-  /* v160.3 #378 (thesis-ci / DayTradingBench): Brier score of the AI roundtable's own stated confidence, separate from the engine score */
-  let ai = null; try { const A = (arr || []).filter(x => x.rr != null && x.confidence != null && isFinite(+x.confidence) && x.aiDecision && x.aiDecision !== 'DEFER'); if (A.length >= 10) { const pa = x => Math.min(99, Math.max(1, +x.confidence)) / 100; const ya = x => x.rr > 0 ? 1 : 0; const b = A.reduce((q, x) => q + (pa(x) - ya(x)) ** 2, 0) / A.length; const br = A.reduce((q, x) => q + ya(x), 0) / A.length; const bb = A.reduce((q, x) => q + (br - ya(x)) ** 2, 0) / A.length || 1e-9; ai = { n: A.length, brier: +b.toFixed(3), brierBase: +bb.toFixed(3), skill: +(1 - b / bb).toFixed(2), meanConf: Math.round(100 * A.reduce((q, x) => q + pa(x), 0) / A.length), hitRate: Math.round(100 * br), verdict: A.length < 30 ? 'COLLECTING' : (1 - b / bb) > 0.05 ? 'AI confidence has skill' : (A.reduce((q, x) => q + pa(x), 0) / A.length - br) > 0.15 ? 'AI OVER-CONFIDENT (mean confidence far above hit rate)' : 'AI confidence carries no information' }; } } catch (e) { }
-  return { n: T.length, minN, bins: rows, aiConfidence: ai, brier: +brier.toFixed(3), brierBase: +brierBase.toFixed(3), skill, baseRate: Math.round(100 * base), overConfident: over, underConfident: under, byGrade, sizeMult: CFG.calibMult != null ? CFG.calibMult : 0.7, verdict: T.length < minN ? `COLLECTING (${T.length}/${minN})` : over.length ? 'OVER-CONFIDENT: ' + over.join(', ') + ' (sized ×' + (CFG.calibMult != null ? CFG.calibMult : 0.7) + ')' : skill > 0.05 ? 'CALIBRATED — score has skill' : 'NO SKILL — score does not separate winners from losers', note: 'Brier skill = 1 − Brier/Brier(base rate); >0 means the score ranks outcomes better than always guessing the base rate. gap = realised hit% − predicted. Over-confident bins are sized down automatically; a NO SKILL verdict means the score should not drive size at all.' };
+  /* AI confidence uses the same valid, deduplicated closed observations as engine-score calibration. */
+  let ai = null;
+  try {
+    const A = T.filter(x => typeof x.confidence === 'number' && Number.isFinite(x.confidence) && x.confidence >= 0 && x.confidence <= 100 && x.aiDecision && x.aiDecision !== 'DEFER');
+    if (A.length >= 10) {
+      const pa = x => Math.min(99, Math.max(1, x.confidence)) / 100, ya = x => x.rr > 0 ? 1 : 0;
+      const b = A.reduce((q, x) => q + (pa(x) - ya(x)) ** 2, 0) / A.length;
+      const br = A.reduce((q, x) => q + ya(x), 0) / A.length;
+      const bb = A.reduce((q, x) => q + (br - ya(x)) ** 2, 0) / A.length || 1e-9;
+      const mean = A.reduce((q, x) => q + pa(x), 0) / A.length;
+      ai = { n: A.length, brier: +b.toFixed(3), brierBase: +bb.toFixed(3), skill: +(1 - b / bb).toFixed(2), meanConf: Math.round(100 * mean), hitRate: Math.round(100 * br), verdict: A.length < 30 ? 'COLLECTING' : (1 - b / bb) > 0.05 ? 'AI confidence has skill' : (mean - br) > 0.15 ? 'AI OVER-CONFIDENT (mean confidence far above hit rate)' : 'AI confidence carries no information' };
+    }
+  } catch (e) { }
+  return { n: T.length, minN, duplicatesRemoved: deduped.duplicates, invalidRows: deduped.invalid, unkeyedRows: deduped.unkeyed, sizingApplied: CFG.applyCalibSizing === true, bins: rows, aiConfidence: ai, brier: +brier.toFixed(3), brierBase: +brierBase.toFixed(3), skill, baseRate: Math.round(100 * base), overConfident: over, underConfident: under, byGrade, sizeMult: CFG.calibMult != null ? CFG.calibMult : 0.7, verdict: T.length < minN ? `COLLECTING (${T.length}/${minN})` : over.length ? 'OVER-CONFIDENT: ' + over.join(', ') + ' (proposed ×' + (CFG.calibMult != null ? CFG.calibMult : 0.7) + ')' : skill > 0.05 ? 'CALIBRATED — score has skill' : 'NO SKILL — score does not separate winners from losers', note: 'Brier skill = 1 − Brier/Brier(base rate); >0 means the score ranks outcomes better than always guessing the base rate. gap = realised hit% − predicted. Calibration is report-only by default; proposed size changes are not applied unless applyCalibSizing is explicitly enabled after out-of-sample validation.' };
 }
 /* v160.5 Carver buffering: a size multiplier only moves when it leaves a ±band around the last value used for that symbol — kills size churn
    from day-to-day vol noise without changing the target itself. Pure. */
 function bufferMult(prev, next, band) { band = band == null ? (CFG.volBuffer != null ? CFG.volBuffer : 0.1) : band; if (prev == null || !isFinite(prev)) return next; if (Math.abs(next - prev) <= band * Math.max(1e-9, Math.abs(prev))) return prev; return next; }
-function calibMult(score) { try { const C = S.calibration; if (!C || C.n < C.minN || !C.overConfident.length || score == null) return 1; const r = C.bins.find(b => +score >= b.lo && +score < b.hi); return r && C.overConfident.includes(r.bin) ? C.sizeMult : 1; } catch (e) { return 1; } }
+function calibMult(score) { if (CFG.applyCalibSizing !== true) return 1; try { const C = S.calibration; if (!C || C.n < C.minN || !Array.isArray(C.overConfident) || !C.overConfident.length || score == null) return 1; const r = C.bins.find(b => +score >= b.lo && +score < b.hi); return r && C.overConfident.includes(r.bin) ? C.sizeMult : 1; } catch (e) { return 1; } }
 /* v158 #359: live-vs-backtest drift kill-switch. Per concept key (strategy|tf): the last `driftWindow` (30) closed trades vs a baseline — earlier trades of the same key when ≥60 exist, else the 5-year Monte Carlo (bt5y/REPORT_partA.md, pooled avgR after costs with per-trade σ≈1.1). Pause when rolling avgR < baseline mean − 2·σ/√n OR rolling PF < 0.8. A paused key goes shadow-only (ALERT_ONLY_DRIFT) until an audited one-time human resume: set the key in CFG.driftResume and a fresh CFG.driftResumeReason. */
 const DRIFT_BASE = { '1D': { mean: -0.065, sd: 1.1 }, '4H': { mean: -0.072, sd: 1.1 }, '1H': { mean: -0.208, sd: 1.0 } };
 function driftGuard() {
@@ -454,8 +567,49 @@ function driftGuard() {
   });
   D.report = rep; D.window = W; D.note = 'auto-pause of a concept (strategy|TF) whose rolling 30-trade avgR falls 2 standard errors below its baseline or whose PF < 0.8; resume is a one-time audited manual action requiring CFG.driftResume plus a fresh CFG.driftResumeReason — the point is to stop, look, and decide whether the market or rule changed.'; return D;
 }
-function stats(arr) { const n = arr.length; if (!n) return null; const w = arr.filter(x => x.rr > 0).length, sum = arr.reduce((s, x) => s + x.rr, 0); const g = arr.filter(x => x.rr > 0).reduce((s, x) => s + x.rr, 0), l = -arr.filter(x => x.rr < 0).reduce((s, x) => s + x.rr, 0); let eq = 0, pk = 0, dd = 0; arr.slice().reverse().forEach(x => { eq += x.rr; pk = Math.max(pk, eq); dd = Math.max(dd, pk - eq); }); return { n, win: Math.round(100 * w / n), avg: +(sum / n).toFixed(2), total: +sum.toFixed(2), pf: l ? +(g / l).toFixed(2) : null, maxDD: +dd.toFixed(2) }; }
+function stats(arr) {
+  const input = Array.isArray(arr) ? arr : [], valid = input.filter(x => x && typeof x.rr === 'number' && Number.isFinite(x.rr)); const n = valid.length;
+  if (!n) return null;
+  const vals = valid.map(x => x.rr), w = vals.filter(x => x > 0).length, sum = vals.reduce((s, x) => s + x, 0);
+  const g = vals.filter(x => x > 0).reduce((s, x) => s + x, 0), l = -vals.filter(x => x < 0).reduce((s, x) => s + x, 0);
+  const time = x => timestampMs(x.closedAt || x.openedAt || x.signalAt || x.barTime || '');
+  const fullyTimed = valid.every(x => Number.isFinite(time(x)));
+  const ordered = valid.slice();
+  if (fullyTimed) ordered.sort((a, b) => time(a) - time(b)); else ordered.reverse();
+  let eq = 0, pk = 0, dd = 0;
+  ordered.forEach(x => { eq += +x.rr; pk = Math.max(pk, eq); dd = Math.max(dd, pk - eq); });
+  return { n, invalid: input.length - n, win: Math.round(100 * w / n), avg: +(sum / n).toFixed(2), total: +sum.toFixed(2), pf: l ? +(g / l).toFixed(2) : null, maxDD: +dd.toFixed(2), drawdownBasis: fullyTimed ? 'timestamp-ascending' : 'legacy-input-reversed' };
+}
 function by(arr, f) { const m = {}; arr.forEach(x => { const k = f(x) || '—'; (m[k] = m[k] || []).push(x); }); const o = {}; Object.entries(m).forEach(([k, a]) => o[k] = stats(a)); return o; }
+function metricsAudit(SC, ledger, retentionLimit, paperRows) {
+  const rows = Array.isArray(SC) ? SC : [], paper = Array.isArray(paperRows) ? paperRows : [], cap = Number(retentionLimit) > 0 ? Number(retentionLimit) : 600;
+  const ids = new Set(); let duplicates = 0, invalidR = 0, missingId = 0, missingTime = 0;
+  const paperIdentities = new Set(paper.map(signalIdentity).filter(Boolean));
+  const paperShadowOverlaps = rows.filter(x => { const key = signalIdentity(x); return key && paperIdentities.has(key); }).length;
+  for (const x of rows) {
+    if (!x || typeof x.rr !== 'number' || !Number.isFinite(x.rr)) invalidR++;
+    if (!x || typeof x.id !== 'string' || !x.id.trim()) missingId++;
+    else if (ids.has(x.id)) duplicates++; else ids.add(x.id);
+    if (!x || !Number.isFinite(timestampMs(x.openedAt || x.signalAt || x.barTime || '')) || !Number.isFinite(timestampMs(x.closedAt || ''))) missingTime++;
+  }
+  const atRetentionLimit = rows.length >= cap;
+  const riskComplete = !!(ledger && ledger.historyComplete === true);
+  const warnings = [];
+  if (invalidR) warnings.push(`${invalidR} shadow rows have invalid R values`);
+  if (missingId || duplicates) warnings.push(`${missingId} rows lack IDs; ${duplicates} duplicate IDs`);
+  if (missingTime) warnings.push(`${missingTime} rows lack valid open/close timestamps`);
+  if (atRetentionLimit) warnings.push(`shadowClosed is at its ${cap}-row retention limit; treat it as a retained window, not full history`);
+  if (paperShadowOverlaps) warnings.push(`${paperShadowOverlaps} paper/shadow signal identities overlap; calibration deduplicates them, but review the source records`);
+  if (!riskComplete) warnings.push('riskLedger.historyComplete is false; preserve fail-closed risk controls until source history is reconciled');
+  return {
+    status: warnings.length ? 'DEGRADED' : 'OK', assessedAt: new Date().toISOString(),
+    shadowClosed: { retained: rows.length, retentionLimit: cap, atRetentionLimit, invalidR, missingId, duplicateIds: duplicates, missingTimestamps: missingTime },
+    paperShadowOverlap: { duplicateObservations: paperShadowOverlaps, identity: 'symbol × timeframe × strategy × side × signal/open time' },
+    riskLedger: { historyComplete: riskComplete, closedCount: ledger && Number.isFinite(+ledger.closedCount) ? +ledger.closedCount : null, legacyRows: ledger && Number.isFinite(+ledger.legacyRows) ? +ledger.legacyRows : null },
+    metricWeighting: { tradeStats: 'trade-weighted', clusterStats: 'equal-weighted UTC entry-day × side cluster means', directlyComparable: false },
+    warnings
+  };
+}
 
 
 /* ===== v135 #245: SIGNAL ≠ paper trade. Every deep-analysed setup becomes one versioned signal record (schema sig/1) that answers three questions separately:
@@ -527,6 +681,28 @@ async function momentumArm(U) {
   log(`MOM ${key}: published ${picks.map(x => x.sym + ' ' + (x.ret * 100).toFixed(0) + '%').join(', ')}`);
 }
 /* optional bot-side push for ACTIVE signals (works while the app is closed): env TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID, or config.push.telegram {token,chatId}. Off unless configured. */
+function validateAiShadowSignal(d, sym, entry) {
+  if (!d || typeof d !== 'object' || Array.isArray(d) || typeof d.raw === 'string') return { ok: false, reason: 'invalid_json_or_object' };
+  const side = String(d.side || '').trim().toUpperCase();
+  if (!['LONG', 'SHORT', 'NONE'].includes(side)) return { ok: false, reason: 'invalid_side' };
+  const score = d.score;
+  if (typeof score !== 'number' || !Number.isFinite(score) || score < 0 || score > 100) return { ok: false, reason: 'invalid_score' };
+  if (typeof d.asset !== 'string' || d.asset.trim().toUpperCase() !== String(sym).toUpperCase()) return { ok: false, reason: 'asset_mismatch' };
+  if (typeof d.timeframe !== 'string' || d.timeframe.trim().toUpperCase() !== '1D') return { ok: false, reason: 'timeframe_mismatch' };
+  const horizon = d.horizon_days;
+  if (typeof horizon !== 'number' || !Number.isInteger(horizon) || horizon < 2 || horizon > 7) return { ok: false, reason: 'invalid_horizon' };
+  const strategies = ['TEP', 'VAB', 'ICHI', 'OTHER'];
+  const strategy = strategies.includes(String(d.strategy || '').toUpperCase()) ? String(d.strategy).toUpperCase() : 'OTHER';
+  const regime = ['BULL', 'BEAR', 'RANGE'].includes(String(d.regime || '').toUpperCase()) ? String(d.regime).toUpperCase() : 'UNKNOWN';
+  const reasons = Array.isArray(d.reasons) ? d.reasons.filter(x => typeof x === 'string').slice(0, 3).map(x => x.slice(0, 240)) : [];
+  const invalidation = typeof d.invalidation_reason === 'string' ? d.invalidation_reason.slice(0, 240) : null;
+  if (side === 'NONE') return { ok: true, value: { side, score, strategy, regime, horizonDays: horizon, reasons, invalidation, stopLoss: null } };
+  const stopLoss = d.stop_loss, px = entry;
+  if (typeof px !== 'number' || !Number.isFinite(px) || px <= 0 || typeof stopLoss !== 'number' || !Number.isFinite(stopLoss) || stopLoss <= 0) return { ok: false, reason: 'invalid_entry_or_stop' };
+  if ((side === 'LONG' && stopLoss >= px) || (side === 'SHORT' && stopLoss <= px)) return { ok: false, reason: 'stop_on_wrong_side' };
+  return { ok: true, value: { side, score, strategy, regime, horizonDays: horizon, reasons, invalidation, stopLoss } };
+}
+
 /* v137g: AI SHADOW SIGNAL ARM — the skill.txt <signal_protocol> is asked, once per closed daily bar, to produce its OWN signals on a short candidate list
    (top momentum + top turnover + metals). Every answer is RECORDED and later SETTLED against real 1H highs/lows (stop / tp1 / time-exit in R).
    Report-only: never pushed to Telegram, never a position, never a filter. Purpose = after ≥ aiShadow.minN samples we can see with numbers whether the AI deserves to publish. */
@@ -554,7 +730,7 @@ async function aiSignalArm(U) {
     const nMom = A.topMomentum != null ? A.topMomentum : 3, nVol = A.topVolume != null ? A.topVolume : 3;
     const byVol = (S.allCryptos || []).slice(0, nVol).map(r => r.sym); const byMom = S.mom && S.mom.lastRun ? S.mom.lastRun.picks.slice(0, nMom).map(x => x.sym) : [];
     const metals = A.includeMetals === false ? [] : ['XAUUSDT', 'XAGUSDT']; const cands = Array.from(new Set([].concat(byVol, byMom, metals))).filter(sym => !S.aiSig.open.some(o => o.sym === sym)).slice(0, A.maxCandidates || 8);
-    S.aiSig.lastKey = key; S.aiSig.lastRun = { at: new Date().toISOString(), bar: key, candidates: cands, asked: 0, signals: 0, errors: [] };
+    S.aiSig.lastKey = key; S.aiSig.lastRun = { at: new Date().toISOString(), bar: key, schema: 'ai-shadow/v1', candidates: cands, asked: 0, signals: 0, invalidResponses: 0, errors: [] };
     for (const sym of cands) {
       try {
         const k = await klinesAny(sym, '1D', 260); if (!k || k.length < 60) continue; const i = k.length - 2; if (k[i].t !== last.t && !isForex(sym)) continue;
@@ -563,14 +739,22 @@ async function aiSignalArm(U) {
         const ctx = { asset: sym, timeframe: '1D', last_close: k[i].c, ema20: ema(20), ema50: ema(50), ema200: ema(200), atr14: +atr.toPrecision(5), atr_pct: +(atr / k[i].c * 100).toFixed(2), ret_7d: +((k[i].c / k[i - 7].c - 1) * 100).toFixed(1), ret_30d: +((k[i].c / k[i - 30].c - 1) * 100).toFixed(1), range_30d: { high: hi, low: lo }, btc_above_ema200: null, candles_last_40: k.slice(i - 39, i + 1).map(b => [new Date(b.t).toISOString().slice(0, 10), b.o, b.h, b.l, b.c, Math.round(b.v)]) };
         { const bc = btc.slice(0, btc.length - 1).map(b => b.c); let e = bc[0]; const m = 2 / 201; for (const c of bc) e = c * m + e * (1 - m); ctx.btc_above_ema200 = last.c > e; }
         const prompt = (desk.SKILL || '') + `\n\n<role>You are the SIGNAL GENERATOR of a research desk. Apply the <signal_protocol> strictly to the data below (closed daily candles only; no flowsnap/corr data is available — score Flow & Risk Rails from price/volume only and say so). Horizon: swing, 2–7 days. Always name the better side with its honest score; answer side NONE only when score < ${A.minScore != null ? A.minScore : 50} (we record every answer and judge the ≥70 band separately, so a 55 is useful data, not a signal). Never invent numbers; entry = next open ≈ last_close, stop must be ATR-based beyond structure, tp1 = 1.5R. Reply with ONE JSON object only, text fields in Persian:</role>\n{"asset":"${sym}","timeframe":"1D","regime":"Bull|Bear|Range","strategy":"TEP|VAB|ICHI|OTHER","side":"LONG|SHORT|NONE","score":0-100,"entry":number,"stop_loss":number,"tp1":number,"tp2":number,"horizon_days":2-7,"reasons":["max 3"],"invalidation_reason":"one line"}\nDATA: ${JSON.stringify(ctx)}`;
-        S.aiSig.lastRun.asked++; const d = await llm.call(prompt, { temp: 0.2 }); if (!d || !d.side) { S.aiSig.lastRun.errors.push(sym + ': bad JSON'); continue; }
-        const rec = { sym, bar: key, ts: new Date().toISOString(), model: d._model || llm.model, side: d.side, score: +d.score || 0, strategy: d.strategy || null, regime: d.regime || null, reasons: (d.reasons || []).slice(0, 3), invalidation: d.invalidation_reason || null };
-        if (d.side !== 'LONG' && d.side !== 'SHORT') { S.aiSig.closed.unshift(Object.assign(rec, { out: 'NONE', r: null, closedAt: rec.ts })); continue; }
-        const entry = k[i].c, stop = +d.stop_loss; if (!(stop > 0) || (d.side === 'LONG' ? stop >= entry : stop <= entry)) { S.aiSig.closed.unshift(Object.assign(rec, { out: 'INVALID', r: null, closedAt: rec.ts, note: 'stop on wrong side' })); continue; }
-        const R = Math.abs(entry - stop); const tp1 = +(d.side === 'LONG' ? entry + 1.5 * R : entry - 1.5 * R).toPrecision(8); const hold = Math.min(7, Math.max(2, +d.horizon_days || 5));
+        S.aiSig.lastRun.asked++;
+        const response = await llm.call(prompt, { temp: 0.2 });
+        const checked = validateAiShadowSignal(response, sym, k[i].c);
+        if (!checked.ok) {
+          S.aiSig.lastRun.invalidResponses++;
+          S.aiSig.lastRun.errors.push(sym + ': invalid_json_or_schema (' + checked.reason + ')');
+          continue; // invalid model output is not a NONE signal and never enters the scorecard
+        }
+        const d = checked.value;
+        const rec = { sym, bar: key, ts: new Date().toISOString(), model: response._model || llm.model, side: d.side, score: d.score, strategy: d.strategy, regime: d.regime, reasons: d.reasons, invalidation: d.invalidation };
+        if (d.side === 'NONE') { S.aiSig.closed.unshift(Object.assign(rec, { out: 'NONE', r: null, closedAt: rec.ts })); continue; }
+        const entry = k[i].c, stop = d.stopLoss;
+        const R = Math.abs(entry - stop); const tp1 = +(d.side === 'LONG' ? entry + 1.5 * R : entry - 1.5 * R).toPrecision(8); const hold = d.horizonDays;
         Object.assign(rec, { entry, stop, tp1, slPct: +(R / entry * 100).toFixed(2), after: last.t + 864e5, expiresAt: new Date(last.t + 864e5 * (hold + 1)).toISOString(), sizing: sizing(entry, stop) });
         S.aiSig.open.push(rec); S.aiSig.lastRun.signals++;
-      } catch (e) { S.aiSig.lastRun.errors.push(sym + ': ' + (e.message || e)); }
+      } catch (e) { S.aiSig.lastRun.errors.push(sym + ': ' + safeProviderFailure(e)); }
     }
     log(`AI-shadow ${key}: asked ${S.aiSig.lastRun.asked}, signals ${S.aiSig.lastRun.signals} (${S.aiSig.open.map(o => o.side[0] + ' ' + o.sym).join(', ')})`);
   }
@@ -594,8 +778,8 @@ async function pushSignals() {
       const txt = `${icon} #${r.sym} ${r.tf} ${r.side} (${r.strategy})\n💰 Entry: ${r.entry}  🛑 SL: ${r.stop}\n🎯 T1: ${r.t1}  T2: ${r.t2}  R:R ${r.rr}\n💼 Account: $${acct} | Risk: ${effRiskPct}% ($${riskUSD})\n⚡ Leverage: ${lev}x isolated | Margin: $${margin} | Size: $${notional}${z.qty ? ' (' + z.qty + ' ' + r.sym.replace(/USDT$/, '') + ')' : ''}\n🛡 SL ${slDistPct}% · liquidation ≈ ${z.liqPct}% away${r.hold ? '\n⏱ Hold: ' + r.hold : ''}\npaper: ${r.paperResult} | exp: ${exp}${warnLine}${whyLine}`;
       const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text: txt }) });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) S.errors.push('telegram: ' + (data.description || res.status));
-    } catch (e) { S.errors.push('telegram: ' + (e.message || e)); }
+      if (!res.ok || !data.ok) S.errors.push('telegram: send failed (HTTP ' + res.status + ', response details redacted)');
+    } catch (_) { S.errors.push('telegram: request failed (details redacted)'); }
   }}
 
 /* v111b: phase-B nomination as a pure function (testable): klines → candidate cards. ctx = { extendedN } counters. */
@@ -640,7 +824,7 @@ function nominate(sym, cls, tf, k, p, ctx) {
 }
 /* ---------------- main ---------------- */
 async function main() {
-  if (STATE_LOAD_ERROR) { console.error('FATAL: state initialization is unsafe (invalid file or audit history without state); no scan or state overwrite performed. Restore/reconcile before retrying.'); return; }
+  if (STATE_LOAD_ERROR) { console.error('FATAL: state initialization is unsafe (invalid, time-conflicted, or inconsistent with audit history); no scan or state overwrite performed. Restore/reconcile before retrying.'); return; }
   try { await desk.resolveOpenRouter(CFG, S); } catch (e) { }
   ensureRiskLedger(); // migrate once before incrementing runs; legacy/incomplete history remains fail-closed
   const started = Date.now(); S.runs++; S.errors = []; const newAlerts = [];
@@ -778,10 +962,14 @@ async function main() {
   try { await momentumArm(U); } catch (e) { S.errors.push('mom: ' + (e.message || e)); }
   try { await aiSignalArm(U); } catch (e) { S.errors.push('aiShadow: ' + (e.message || e)); }
   try { await pushSignals(); } catch (e) { }
-  /* v138: notebook alerts — 🔔 conditions from notes.json (synced by the app), AI-confirmed, pushed to Telegram independent of the app */
-  try { const na = require('./notealerts.js'); const tgc = (CFG.push && CFG.push.telegram) || {}; const token = process.env.TELEGRAM_BOT_TOKEN || tgc.token, chat = process.env.TELEGRAM_CHAT_ID || tgc.chatId;
+  /* v138 remediation: private notebook alerts use the shared LLM budget/provider chain and never persist note text or exact prices. */
+  try { const na = require('./notealerts.js'); const tgc = (CFG.push && CFG.push.telegram) || {}; const token = process.env.TELEGRAM_BOT_TOKEN || tgc.token, chat = process.env.TELEGRAM_CHAT_ID || tgc.chatId; const noteLLM = desk.makeLLM(CFG, S);
     const tgSend = async txt => { if (!token || !chat) throw new Error('telegram not configured'); const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text: txt, disable_web_page_preview: true }) }); const data = await res.json().catch(() => ({})); if (!res.ok || !data.ok) throw new Error(data.description || ('HTTP ' + res.status)); };
-    await na.run(S, CFG, { klinesAny, tgSend, log }, ROOT, process.env); } catch (e) { S.errors.push('noteAlerts: ' + (e.message || e)); }
+    const noteLlmCall = promptText => {
+      if (!desk.geminiKeys().length && !process.env.OPENROUTER_API_KEY) throw new Error('no note-alert LLM key configured');
+      return noteLLM.call(promptText, { temp: 0.2 });
+    };
+    await na.run(S, CFG, { klinesAny, llm: noteLlmCall, tgSend, log }, ROOT, process.env); } catch (_) { S.errors.push('noteAlerts: note-alert processing failed (details redacted)'); }
   S.funnel = Object.assign({ at: new Date().toISOString() }, FUN); S.funnelHistory = (S.funnelHistory || []).concat([S.funnel]).slice(-48);
   S.coverage = { classes: (CFG.universe && CFG.universe.classes) || ['crypto', 'metal', 'forex'], shadowClasses: CFG.shadowClasses || [], timeframes: CFG.timeframes, shadowTimeframes: CFG.shadowTimeframes || [], paperStrategies: CFG.liveStrategies || null, labStrategies: CFG.labStrategiesByTf || CFG.labStrategies || ['ICHI'], liveSides: CFG.liveSides || null, aiMode: CFG.aiMode || 'shadow', paperTrade: CFG.paperTrade !== false, realOrders: false, executionMode: 'dry-run-only', maxExtAtr: CFG.maxExtAtr ?? null, maxShadowDeep: CFG.maxShadowDeep == null ? 2 : CFG.maxShadowDeep, sizing: { account: CFG.account, riskPct: CFG.riskPct, note: 'v136 #253: single account contract — the app offers one-tap sync to these values; sizes in the app are computed from the app account' }, note: 'ACTIVE signals come only from classes/timeframes/strategies/sides NOT listed as shadow; everything else is watch-only by policy, not by data.' };
   S.lastRun = new Date().toISOString(); S.durationSec = Math.round((Date.now() - started) / 1000); S.dataSrc = dataSrc;
@@ -793,14 +981,14 @@ async function main() {
   { const all = S.closed.concat(SC).filter(x => x.altBE && x.altTR); const pair = key => { const d = all.map(x => x[key].rr - x.rr); const n = d.length; if (!n) return null; const m = d.reduce((q, v) => q + v, 0) / n; const sd = Math.sqrt(d.reduce((q, v) => q + (v - m) ** 2, 0) / (n - 1 || 1)); return { n, avgBase: +(all.reduce((q, x) => q + x.rr, 0) / n).toFixed(3), avgAlt: +(all.reduce((q, x) => q + x[key].rr, 0) / n).toFixed(3), diff: +m.toFixed(3), se: +(sd / Math.sqrt(n)).toFixed(3), t: sd ? +(m / (sd / Math.sqrt(n))).toFixed(2) : null }; }; S.altExits = { note: 'paired shadow A/B of exit variants on the same trades (v111): BE after T1 / 3×ATR chandelier vs base — decision only after ≥100 pairs', beAfterT1: pair('altBE'), trail3atr: pair('altTR') }; }
   S.dayGateAB = dayGateReport(S.closed);   /* v133 */
   S.sessionSplit = sessionSplit([].concat(S.closed || [], (S.shadow || []).filter(x => x.closedAt)));   /* v156 #346 */
-  S.shadowIndep = independence(SC); S.reconcile = reconcile(SC);
+  S.shadowIndep = independence(SC); S.reconcile = reconcile(SC); S.dataQuality = metricsAudit(SC, S.riskLedger, CFG.keepShadow || 600, S.closed);
   S.equityR = +(S.closed.reduce((s, x) => s + x.rr, 0)).toFixed(2); S.equityUSD = +(S.closed.reduce((s, x) => s + x.rr * (x.riskUSD || 0), 0)).toFixed(2);
-  S.config = { symbols: U.map(x => x.sym), universe: Object.assign({}, S.universeInfo || {}, { total: U.length, crypto: U.filter(x => x.cls === 'crypto').length, metal: U.filter(x => x.cls === 'metal').length, forex: U.filter(x => x.cls === 'forex').length, stock: U.filter(x => x.cls === 'stock').length }), scan: S.scan, timeframes: CFG.timeframes, minScore: CFG.minScore, account: CFG.account, riskPct: CFG.riskPct, maxOpen: CFG.maxOpen, rails: { maxSameDirCrypto: CFG.maxSameDirCrypto ?? null, fill: S.fillStats ? { n: S.fillStats.n, avgSlipPct: +(S.fillStats.sumSlip / S.fillStats.n).toFixed(3), worstSlipPct: +S.fillStats.worst.toFixed(3) } : null, maxOpenRiskPct: CFG.maxOpenRiskPct ?? null, dailyLossR: CFG.dailyLossR ?? null, weeklyLossR: CFG.weeklyLossR ?? null, maxNotionalMult: CFG.maxNotionalMult ?? null, minNotionalUSD: CFG.minNotionalUSD ?? null, maxOpenByTf: CFG.maxOpenByTf || null, exposure: openExposure(), loss: lossWindows(), hits: S.railHits || {} }, judge: CFG.useGemini && (desk.geminiKeys().length || process.env.OPENROUTER_API_KEY) ? (CFG.roundtable ? 'roundtable:' : '') + CFG.geminiModel : 'rules-only', llmToday: S.llm ? S.llm.calls : 0, keys: desk.geminiKeys().length, models: CFG.geminiModels || [CFG.geminiModel], openrouterModels: CFG.openrouterModels || [], slots: S.llm && S.llm.slots ? Object.keys(S.llm.slots).length : 0, slotsExhausted: S.llm && S.llm.slots ? Object.values(S.llm.slots).filter(k => k.exhausted).length : 0, active: S.llm && S.llm.active || null, slotTable: S.llm && S.llm.slots ? Object.entries(S.llm.slots).map(([id, x]) => ({ id, calls: x.calls, errors: x.errors, exhausted: !!x.exhausted, reason: x.reason || null, lastErr: x.lastErr || null, cooling: !!(x.cooldownUntil && x.cooldownUntil > Date.now()) })) : [], llmRaw: S.llm && S.llm.raw || [], llmBudget: (() => { try { return desk.makeLLM(CFG, S).remaining(); } catch (e) { return null; } })(), requireAI: CFG.requireAI !== false, paperTrade: CFG.paperTrade !== false, maxExtAtr: CFG.maxExtAtr || null, deferred: S.alerts.filter(a => a.status === 'DEFERRED_AI').length, liveBook: { timeframes: CFG.timeframes, shadowTimeframes: CFG.shadowTimeframes || [], shadowClasses: CFG.shadowClasses || [], liveStrategies: CFG.liveStrategies || null, sideSizeMult: CFG.sideSizeMult || null, q4Size: CFG.q4Size != null ? CFG.q4Size : 0.5, cooldownBars: CFG.cooldownBars != null ? CFG.cooldownBars : 6, cooldownSkipped: S.cooldownSkipped || 0, aiTextStripped: S.aiTextStripped || 0 } };
+  S.config = { symbols: U.map(x => x.sym), universe: Object.assign({}, S.universeInfo || {}, { total: U.length, crypto: U.filter(x => x.cls === 'crypto').length, metal: U.filter(x => x.cls === 'metal').length, forex: U.filter(x => x.cls === 'forex').length, stock: U.filter(x => x.cls === 'stock').length }), scan: S.scan, timeframes: CFG.timeframes, minScore: CFG.minScore, account: CFG.account, riskPct: CFG.riskPct, maxOpen: CFG.maxOpen, calibrationSizing: CFG.applyCalibSizing === true, rails: { maxSameDirCrypto: CFG.maxSameDirCrypto ?? null, fill: S.fillStats ? { n: S.fillStats.n, avgSlipPct: +(S.fillStats.sumSlip / S.fillStats.n).toFixed(3), worstSlipPct: +S.fillStats.worst.toFixed(3) } : null, maxOpenRiskPct: CFG.maxOpenRiskPct ?? null, dailyLossR: CFG.dailyLossR ?? null, weeklyLossR: CFG.weeklyLossR ?? null, maxNotionalMult: CFG.maxNotionalMult ?? null, minNotionalUSD: CFG.minNotionalUSD ?? null, maxOpenByTf: CFG.maxOpenByTf || null, exposure: openExposure(), loss: lossWindows(), hits: S.railHits || {} }, judge: CFG.useGemini && (desk.geminiKeys().length || process.env.OPENROUTER_API_KEY) ? (CFG.roundtable ? 'roundtable:' : '') + CFG.geminiModel : 'rules-only', llmToday: S.llm ? S.llm.calls : 0, keys: desk.geminiKeys().length, models: CFG.geminiModels || [CFG.geminiModel], openrouterModels: CFG.openrouterModels || [], slots: S.llm && S.llm.slots ? Object.keys(S.llm.slots).length : 0, slotsExhausted: S.llm && S.llm.slots ? Object.values(S.llm.slots).filter(k => k.exhausted).length : 0, active: S.llm && S.llm.active || null, slotTable: S.llm && S.llm.slots ? Object.entries(S.llm.slots).map(([id, x]) => ({ id, calls: x.calls, errors: x.errors, exhausted: !!x.exhausted, reason: x.reason || null, lastErr: x.lastErr || null, cooling: !!(x.cooldownUntil && x.cooldownUntil > Date.now()) })) : [], llmRaw: S.llm && S.llm.raw || [], llmBudget: (() => { try { return desk.makeLLM(CFG, S).remaining(); } catch (e) { return null; } })(), requireAI: CFG.requireAI !== false, paperTrade: CFG.paperTrade !== false, maxExtAtr: CFG.maxExtAtr || null, deferred: S.alerts.filter(a => a.status === 'DEFERRED_AI').length, liveBook: { timeframes: CFG.timeframes, shadowTimeframes: CFG.shadowTimeframes || [], shadowClasses: CFG.shadowClasses || [], liveStrategies: CFG.liveStrategies || null, sideSizeMult: CFG.sideSizeMult || null, q4Size: CFG.q4Size != null ? CFG.q4Size : 0.5, cooldownBars: CFG.cooldownBars != null ? CFG.cooldownBars : 6, cooldownSkipped: S.cooldownSkipped || 0, aiTextStripped: S.aiTextStripped || 0 } };
   fs.writeFileSync(STATE_FILE, JSON.stringify(S, null, 1));
-  const pub = { v: 2, lastRun: S.lastRun, noteAlerts: S.noteAlerts ? { lastRun: S.noteAlerts.lastRun, log: (S.noteAlerts.log || []).slice(0, 60) } : null, signals: S.signals.slice(0, 80), mom: S.mom ? { lastRun: S.mom.lastRun, history: (S.mom.history || []).slice(-8) } : null, sessionSplit: S.sessionSplit || null, calibration: S.calibration || null, drift: S.drift ? { paused: S.drift.paused, report: S.drift.report, window: S.drift.window, note: S.drift.note } : null, aiShadow: S.aiSig ? { lastRun: S.aiSig.lastRun, stats: S.aiSig.stats, open: S.aiSig.open, closed: S.aiSig.closed.slice(0, 40) } : null, funnel: S.funnel, funnelHistory: (S.funnelHistory || []).slice(-12), coverage: S.coverage, durationSec: S.durationSec, dataSrc, config: S.config, equityR: S.equityR, equityUSD: S.equityUSD, stats: S.stats, shadowStats: S.shadowStats, judgeReport: S.judgeReport, filterReport: S.filterReport, live: S.live || null, altExits: S.altExits, halted: S.halted || null, riskLedger: S.riskLedger || null, flags: S.flags || null, shadowIndep: S.shadowIndep, reconcile: S.reconcile, shadow: S.shadow.slice(0, 60), shadowClosed: S.shadowClosed.slice(0, 60), positions: S.positions, alerts: S.alerts.slice(0, 40), closed: S.closed.slice(0, 60), errors: S.errors.slice(0, 10) };
+  const pub = { v: 2, lastRun: S.lastRun, noteAlerts: S.noteAlerts ? { lastRun: S.noteAlerts.lastRun, log: (S.noteAlerts.log || []).slice(0, 60) } : null, signals: S.signals.slice(0, 80), mom: S.mom ? { lastRun: S.mom.lastRun, history: (S.mom.history || []).slice(-8) } : null, sessionSplit: S.sessionSplit || null, calibration: S.calibration || null, drift: S.drift ? { paused: S.drift.paused, report: S.drift.report, window: S.drift.window, note: S.drift.note } : null, aiShadow: S.aiSig ? { lastRun: S.aiSig.lastRun, stats: S.aiSig.stats, open: S.aiSig.open, closed: S.aiSig.closed.slice(0, 40) } : null, funnel: S.funnel, funnelHistory: (S.funnelHistory || []).slice(-12), coverage: S.coverage, durationSec: S.durationSec, dataSrc, config: S.config, equityR: S.equityR, equityUSD: S.equityUSD, stats: S.stats, shadowStats: S.shadowStats, judgeReport: S.judgeReport, filterReport: S.filterReport, live: S.live || null, altExits: S.altExits, halted: S.halted || null, riskLedger: S.riskLedger || null, dataQuality: S.dataQuality || null, flags: S.flags || null, shadowIndep: S.shadowIndep, reconcile: S.reconcile, shadow: S.shadow.slice(0, 60), shadowClosed: S.shadowClosed.slice(0, 60), positions: S.positions, alerts: S.alerts.slice(0, 40), closed: S.closed.slice(0, 60), errors: S.errors.slice(0, 10) };
   fs.mkdirSync(path.join(ROOT, 'public'), { recursive: true }); fs.writeFileSync(path.join(ROOT, 'public', 'bot.json'), JSON.stringify(pub));
   if (skippedForTime) log('time budget reached — deferred', skippedForTime, 'candidates to next run'); S.scan && (S.scan.timeSkipped = skippedForTime);
   log(`done in ${S.durationSec}s · open ${S.positions.length} · closed ${S.closed.length} · new alerts ${newAlerts.length} · equity ${S.equityR}R · src ${dataSrc} · errors ${S.errors.length}`);
   if (S.errors.length) console.log(S.errors.join('\n'));
 }
-if (require.main === module) main(); else module.exports = { CFG, S, PRIO, TFMS, FUN, STATE_LOAD_ERROR, readStateFile, stateHistoryConflict, shadowWhy, harRv, sigRecord, sigStatusMap, nominate, ruleCheck, manage, lossWindows, riskRail, clusterOf, clusterHeat, CLUSTERS, wR, baseRiskUSD, ensureRiskLedger, addClosedRisk, resumeRiskHalt, firstFullBarOpenAt, paperFillGate, costsOf, shadowRecord, stats, lens, setupScore, filterReport, dayGate, dayGateReport, calibration, calibMult, driftGuard, bufferMult, corrHeat, judge };
+if (require.main === module) main(); else module.exports = { CFG, S, PRIO, TFMS, FUN, STATE_LOAD_ERROR, STATE_FUTURE_TIMESTAMPS, readStateFile, stateHistoryConflict, timestampMs, futureTimestampCount, stateFutureConflict, shadowWhy, harRv, sigRecord, sigStatusMap, nominate, ruleCheck, manage, lossWindows, riskRail, clusterOf, clusterHeat, CLUSTERS, wR, baseRiskUSD, ensureRiskLedger, addClosedRisk, resumeRiskHalt, firstFullBarOpenAt, paperFillGate, costsOf, shadowRecord, stats, lens, setupScore, filterReport, dayGate, dayGateReport, calibration, uniqueCalibrationRows, calibMult, driftGuard, bufferMult, corrHeat, independence, metricsAudit, validateAiShadowSignal, judge };

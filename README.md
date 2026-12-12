@@ -25,13 +25,15 @@
 
 ## راه‌اندازی (۵ دقیقه، رایگان)
 1. در GitHub یک ریپوی **Public** جدید بساز (مثلاً `lens-bot`) و همه‌ی این پوشه را در آن آپلود کن (شامل پوشه‌ی مخفی `.github`).
-2. کلید دوم Gemini را از <https://aistudio.google.com/apikey> بگیر → در ریپو: **Settings → Secrets and variables → Actions → New repository secret** → نام `GEMINI_API_KEY`.
-3. تب **Actions** → اگر پرسید، Enable کن → ورک‌فلو «Lens Bot» → **Run workflow** (اجرای اول). از این به بعد خودش هر ۱۵ دقیقه اجرا می‌شود (GitHub گاهی چند دقیقه تأخیر دارد).
+2. در **Settings → Secrets and variables → Actions**، کلید Gemini را با نام `GEMINI_API_KEY` ذخیره کن. برای هشدارهای دفترچه، JSON یادداشت‌ها را (در صورت تمایل) در Secret با نام `NOTES_JSON` بگذار؛ هیچ فایل plaintext یادداشت را commit نکن. کلیدهای Telegram اختیاری‌اند. کلیدهای OKX معامله را اضافه نکن.
+3. تب **Actions** → Enable → ورک‌فلو «Lens Bot» → **Run workflow**. ابتدا تست آفلاین و بررسی syntax اجرا می‌شوند؛ اگر شکست بخورند ربات اجرا نمی‌شود. زمان‌بندی هر ۱۵ دقیقه است (GitHub گاهی چند دقیقه تأخیر دارد).
 4. آدرس raw فایل را کپی کن:
    `https://raw.githubusercontent.com/USERNAME/lens-bot/main/public/bot.json`
    و در اپ → ⚙️ تنظیمات → «🤖 آدرس bot.json» بچسبان. کارت 🤖 در تب اپ پر می‌شود و ستاپ‌های جدید هنگام باز بودن اپ toast/نوتیف می‌دهند.
 
-> ریپوی Private هم می‌شود ولی raw URL نیاز به توکن دارد؛ ساده‌تر: Public (محتوا فقط آمار معامله‌ی مجازی است، کلید هرگز در فایل‌ها نیست).
+> این ریپو Public است؛ فرض کنید تمام فایل‌های tracked قابل‌مشاهده‌اند. یادداشت‌های شخصی را فقط در **Settings → Secrets and variables → Actions → New repository secret** با نام `NOTES_JSON` بگذارید (مقدار: JSON کامل notebook با ساختار `{ "notes": { ... } }`). هرگز `notes.json` خام را commit نکنید؛ ربات در Actions فایل plaintext را رد می‌کند. اگر Secret تنظیم نشود، هشدارهای دفترچه اجرا نمی‌شوند. یادداشت‌های قبلاً commit‌شده ممکن است در تاریخچهٔ Git باقی بمانند؛ حذف فایل فعلی به‌تنهایی تاریخچه را پاک نمی‌کند. پاک‌سازی تاریخچه به بازنویسی/force-push نیاز دارد و باید جداگانه، با نسخهٔ پشتیبان و تأیید مالک انجام شود.
+>
+> **سفارش واقعی پشتیبانی نمی‌شود.** ورک‌فلو هیچ کلید OKX نمی‌گیرد و پل اجرا hard-lock شده است؛ `live.enabled` را خاموش نگه دارید و کلید معاملهٔ صرافی را به GitHub Secrets اضافه نکنید.
 
 ## چند کلید Gemini (سهمیه‌ی بیشتر)
 Secretهای `GEMINI_API_KEY`, `GEMINI_API_KEY_2`, `GEMINI_API_KEY_3` (هر کدام که داری). ربات با کلید اول کار می‌کند و به‌محض **429 (سهمیه تمام)** یا رسیدن به `dailyLLMBudget` همان روز، به کلید بعدی می‌رود؛ فردا همه ریست می‌شوند. وضعیت در bot.json: `keys`, `activeKey`, `keysExhausted`.
@@ -127,7 +129,7 @@ GitHub cron را «تلاش می‌کند» اجرا کند و در ریپوها
 - `slipBlock` / `slipBlockN` / `slipBlockR`: symbols whose average entry slippage (R) ate the edge are alert-only (`ALERT_ONLY_SLIP`).
 - `filterReport` (weekly shadow→decision report, published in bot.json): per-filter WITH vs WITHOUT, clustered; `filterMinClusters` (20).
 - `corrCheck` / `corrMax` (0.8) / `corrMult` (0.5): 30-day return correlation with same-direction open positions halves risk.
-- **`live.js` — Live 1 % bridge (OKX).** Disabled by default. To enable: add repo secrets `OKX_API_KEY`, `OKX_API_SECRET`, `OKX_API_PASSPHRASE` (trade permission only, IP-restricted), then in `config.json`: `live.enabled:true` with `dryRun:true` (signs + logs, sends nothing) → after a week set `dryRun:false` with `demo:true` (OKX demo trading header) → only after weeks of clean demo set `demo:false`. Gates (shadow clusters ≥20, paper n≥30, avgR>0, PF>1) are re-checked on every run and shown in the app's Bot tab.
+- پل اجرا در نسخهٔ فعلی **hard-lock شده و فقط شبیه‌سازی محلی دارد**؛ کد مسیر ارسال سفارش احراز‌شده ندارد. Workflow کلید OKX دریافت نمی‌کند. `live.enabled` باید `false` بماند؛ این ریپو برای سفارش واقعی/دمو نیست.
 
 
 ### v132e — Setup Scorecard shadow field
@@ -201,3 +203,11 @@ The no-model cousin of "TimesFM sizes down when tomorrow's vol runs hot" (Gemini
 
 ## v137g — بازوی سایهٔ سیگنال AI (فقط گزارش)
 هر بار که کندل روزانه بسته می‌شود، AI با همان `skill.txt` و بخش `<signal_protocol>` روی حداکثر ۸ کاندید (۳ برتر MOM + ۳ پرحجم‌ترین + XAU/XAG) سیگنال خودش را می‌سازد (side/score/stop؛ tp1=1.5R؛ افق ۲–۷ روز). هر پاسخ ثبت و سپس با کندل‌های واقعی ۱ساعته تسویه می‌شود (SL = −1.05R، T1 = +1.5R، انقضا = بسته‌شدن با قیمت بازار). خروجی در `bot.json.aiShadow` {lastRun, stats{all,long,short,score80,verdict}, open, closed}. هرگز به تلگرام نمی‌رود و پوزیشن نمی‌سازد. پس از `aiShadow.minN=25` نمونه، `verdict` می‌گوید CANDIDATE یا NOT BETTER. اگر بودجهٔ LLM زیر ۳۰٪ باشد آن روز رد می‌شود.
+
+## v138.2 — اصلاحات ایمنی، کیفیت داده و اعتبارسنجی
+- `applyCalibSizing:false`: کالیبراسیون امتیاز فقط گزارش است و دیگر به‌طور خودکار اندازهٔ ریسک را تغییر نمی‌دهد. سطرهای تکراری سیگنال در کالیبراسیون حذف و تعدادشان گزارش می‌شود؛ فعال‌سازی اندازه‌گذاری بر پایهٔ کالیبراسیون فقط پس از ارزیابی خارج‌ازنمونه و با opt-in صریح ممکن است.
+- `dataQuality` در snapshot، ناقص‌بودن دفتر ریسک، سقف نگه‌داری ۶۰۰ سایه، هم‌پوشانی paper/shadow، شناسه‌های تکراری و timestamp/R نامعتبر را آشکار می‌کند. `npm run audit:state -- [state-path] [config-path] <ISO-8601-as-of>` ممیزی فقط‌خواندنی با ساعت مرجع صریح اجرا می‌کند و timestampهای آینده را گزارش می‌دهد. دفتر `riskLedger` قدیمی ناقص **خودکار کامل اعلام نمی‌شود**؛ تا ارائه و تطبیق تاریخچهٔ معتبر، rail fail-closed باقی می‌ماند.
+- `stats.maxDD` بر اساس زمان بسته‌شدن محاسبه می‌شود. `shadowStats.all` معامله‌وزن است؛ `shadowIndep.clusterStats` میانگین خوشه‌های روز UTC × جهت را با وزن برابر می‌سنجد و عمداً با جمع R معامله‌وزن قابل‌جمع/مقایسه نیست.
+- پاسخ AI سایه schema-validated است؛ `NONE` فقط برای پاسخ صریح `side=NONE` ثبت می‌شود. JSON نامعتبر، جهت ناشناخته یا stop ناسازگار به‌عنوان معامله شمرده نمی‌شود و هیچ‌وقت وارد تصمیم ورود نمی‌شود.
+- یادداشت‌ها از Secret خصوصی `NOTES_JSON` خوانده می‌شوند؛ متن/قیمت/تریگر یادداشت در `state.json` و `public/bot.json` ذخیره نمی‌شود. snapshot فعلی redacted شده و `notes.json` خام از شاخه حذف/ignore شده است.
+- Actions روی Node 24 runtimeهای pin‌شده اجرا می‌شود، برنامه با Node 22 تست می‌شود؛ `npm test` و `node --check` پیش از اجرای ربات الزامی‌اند. هیچ Secret سفارش OKX به workflow داده نمی‌شود؛ پل واقعی hard-lock است.
