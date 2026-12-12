@@ -58,7 +58,9 @@ function futureTimestampCount(data, asOf = Date.now(), toleranceMs = 5 * 60 * 10
   const check = value => { const t = timestampMs(value); if (Number.isFinite(t) && t > cutoff) count++; };
   ['lastRun'].forEach(k => check(data[k]));
   ['initializedAt', 'updatedAt'].forEach(k => check(data.riskLedger && data.riskLedger[k]));
-  const rowFields = ['openedAt', 'closedAt', 'signalAt', 'barTime', 'paperFillAt', 'entryTimeMs', 'firstManageBarT', 'lastBarT'];
+  // firstManageBarT is a scheduled candle boundary and can legitimately be in the future.
+  // Only audit observed event timestamps for wall-clock skew.
+  const rowFields = ['openedAt', 'closedAt', 'signalAt', 'barTime', 'paperFillAt', 'entryTimeMs', 'lastBarT'];
   ['closed', 'shadowClosed', 'shadow', 'positions', 'alerts', 'signals'].forEach(name => {
     if (Array.isArray(data[name])) data[name].forEach(row => { if (row && typeof row === 'object') rowFields.forEach(k => check(row[k])); });
   });
@@ -824,7 +826,11 @@ function nominate(sym, cls, tf, k, p, ctx) {
 }
 /* ---------------- main ---------------- */
 async function main() {
-  if (STATE_LOAD_ERROR) { console.error('FATAL: state initialization is unsafe (invalid, time-conflicted, or inconsistent with audit history); no scan or state overwrite performed. Restore/reconcile before retrying.'); return; }
+  if (STATE_LOAD_ERROR) {
+    console.error('FATAL: state initialization is unsafe (invalid, time-conflicted, or inconsistent with audit history); no scan or state overwrite performed. Restore/reconcile before retrying.');
+    process.exitCode = 1;
+    return;
+  }
   try { await desk.resolveOpenRouter(CFG, S); } catch (e) { }
   ensureRiskLedger(); // migrate once before incrementing runs; legacy/incomplete history remains fail-closed
   const started = Date.now(); S.runs++; S.errors = []; const newAlerts = [];

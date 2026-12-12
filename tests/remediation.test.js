@@ -1,5 +1,6 @@
 'use strict';
 const assert = require('assert');
+const { spawnSync } = require('child_process');
 const crypto = require('crypto');
 const fs = require('fs');
 const os = require('os');
@@ -166,9 +167,33 @@ test('persisted timestamps beyond the accepted clock skew make state fail closed
   assert.strictEqual(bot.stateFutureConflict(state, asOf), true);
   assert.strictEqual(bot.futureTimestampCount({ lastRun: '2026-09-20T23:55:00.000Z' }, asOf), 0);
   assert.strictEqual(bot.stateFutureConflict({ lastRun: '2026-09-20T23:55:00.000Z' }, asOf), false);
+
+  const futureSchedule = {
+    lastRun: '2026-09-20T23:55:00.000Z',
+    shadow: [{ openedAt: '2026-09-20T20:00:00.000Z', firstManageBarT: Date.parse('2026-09-21T00:00:00.000Z') }]
+  };
+  assert.strictEqual(bot.futureTimestampCount(futureSchedule, asOf), 0);
+  assert.strictEqual(bot.stateFutureConflict(futureSchedule, asOf), false);
+  assert.strictEqual(auditSnapshot(futureSchedule, { keepShadow: 600 }, asOf).clockSkew.futureTimestampFields, 0);
 });
 
-test('malformed risk-ledger metadata cannot be auto-marked complete', () => {
+test('unsafe state guard returns a failing process status instead of a green workflow', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lens-remediation-unsafe-state-'));
+  try {
+    const stateFile = path.join(dir, 'unsafe.json');
+    fs.writeFileSync(stateFile, JSON.stringify({ lastRun: '2099-01-01T00:00:00.000Z' }));
+    const child = spawnSync(process.execPath, [path.join(__dirname, '..', 'bot.js')], {
+      encoding: 'utf8',
+      env: { ...process.env, LENS_STATE_FILE: stateFile, AUDIT_FILE: path.join(dir, 'audit.jsonl') }
+    });
+    assert.ifError(child.error);
+    assert.strictEqual(child.status, 1, child.stderr);
+    assert.match(child.stderr, /FATAL: state initialization is unsafe/);
+    assert(!child.stdout.includes('universe:'));
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('malformed risk-ledger metadata cannot be auto-marked complete', () => { 
   const saved = { runs: bot.S.runs, lastRun: bot.S.lastRun, closed: bot.S.closed, riskLedger: bot.S.riskLedger };
   try {
     bot.S.runs = 0;

@@ -19,7 +19,9 @@ function persistedTimestampCount(data, asOf = Date.now(), toleranceMs = 5 * 60 *
   const check = value => { const t = timestampMs(value); if (Number.isFinite(t) && t > cutoff) count++; };
   check(data.lastRun);
   ['initializedAt', 'updatedAt'].forEach(k => check(data.riskLedger && data.riskLedger[k]));
-  const rowFields = ['openedAt', 'closedAt', 'signalAt', 'barTime', 'paperFillAt', 'entryTimeMs', 'firstManageBarT', 'lastBarT'];
+  // firstManageBarT is a planned candle boundary, not an observed event timestamp;
+  // it is expected to be in the future for open positions and pending shadow rows.
+  const rowFields = ['openedAt', 'closedAt', 'signalAt', 'barTime', 'paperFillAt', 'entryTimeMs', 'lastBarT'];
   ['closed', 'shadowClosed', 'shadow', 'positions', 'alerts', 'signals'].forEach(name => {
     if (Array.isArray(data[name])) data[name].forEach(row => { if (row && typeof row === 'object') rowFields.forEach(k => check(row[k])); });
   });
