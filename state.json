@@ -1091,6 +1091,110 @@
  ],
  "alerts": [
   {
+   "ts": "2026-12-23T03:01:26.247Z",
+   "barTime": "2026-12-23T02:00:00.000Z",
+   "sym": "SHIBUSDT",
+   "cls": "crypto",
+   "tf": "1H",
+   "side": "LONG",
+   "score": 62,
+   "strategy": "ICHI",
+   "of": null,
+   "fs": {
+    "src": "okx-rest",
+    "at": "2026-12-23T03:01:26.247Z",
+    "funding": 0.0001,
+    "oiUsd": 4908911,
+    "lsRatio": 1.68,
+    "taker1h": 0.638,
+    "oiChg1hPct": -0.79,
+    "fundAligned": false,
+    "crowdAligned": false,
+    "oiRising": false,
+    "takerAligned": true,
+    "ms": 208
+   },
+   "lab": {
+    "best": {
+     "id": "EMA_X",
+     "name": "EMA 20/50 crossover + HTF",
+     "avg_r": 0.62,
+     "n": 13,
+     "verdict": "EDGE_UNCONFIRMED"
+    },
+    "mine": {
+     "n": 4,
+     "avg_r": -0.9,
+     "verdict": "INSUFFICIENT"
+    }
+   },
+   "quad": "Q4",
+   "regime": "HIGH_VOLATILITY",
+   "htf": "NEUTRAL",
+   "adx": 25.8,
+   "setupScore": 4,
+   "event": "CANDLE",
+   "sweep": null,
+   "entry": 0.00000318,
+   "stop": 0.00000313,
+   "t1": 0.00000327,
+   "t2": 0.00000336,
+   "rr": 3.6,
+   "fails": [],
+   "warns": [
+    "رژیم Q4 (آشوب) — نیم‌سایز",
+    "الگوی HEAD AND SHOULDERS خلاف جهت",
+    "ناحیه‌ی BREAKER فقط 0×ATR جلوتر",
+    "Time Machine (رکورد ستاپ LENS همین نماد): منفی (31× · -0.56R)"
+   ],
+   "tm": {
+    "n": 31,
+    "win": 23,
+    "avg": -0.56,
+    "pf": 0.35
+   },
+   "src": "okx",
+   "volF": {
+    "rvD": 4.06,
+    "rvW": 3.34,
+    "rvM": 4.09,
+    "fc": 3.87,
+    "ratio": 0.9,
+    "hot": false,
+    "days": 43
+   },
+   "chase": 0,
+   "hourUtc": 2,
+   "volMultRaw": 0.92,
+   "volMult": 1,
+   "sideMult": 1,
+   "corrMult": 1,
+   "evidenceMult": 0.5,
+   "calibMult": 1,
+   "evidenceWhy": "1H x0.5",
+   "size": 10000000,
+   "riskUSD": 0.5,
+   "riskBaseUSD": 2,
+   "sizeMult": 0.5,
+   "notionalUSD": 31.8,
+   "status": "ALERT_ONLY_SHADOW",
+   "aiMode": "shadow",
+   "aiDecision": "WAIT",
+   "aiAgrees": false,
+   "judge": "judge:gemini-3.5-flash-lite (shadow)",
+   "reasons": [
+    "تایم‌فریم 1H فقط سایه (بک‌تست ۵ ساله: 1H منفی)"
+   ],
+   "concerns": [
+    "رژیم Q4 (آشوب) — نیم‌سایز",
+    "الگوی HEAD AND SHOULDERS خلاف جهت",
+    "ناحیه‌ی BREAKER فقط 0×ATR جلوتر",
+    "Time Machine (رکورد ستاپ LENS همین نماد): منفی (31× · -0.56R)"
+   ],
+   "confidence": 35,
+   "pT1": 25
+  },
+  {
    "ts": "2026-12-23T01:46:09.176Z",
    "barTime": "2026-12-22T20:00:00.000Z",
    "sym": "STRKUSDT",
@@ -6258,87 +6362,6 @@
    ],
    "confidence": 45,
    "pT1": 35
-  },
-  {
-   "ts": "2026-12-22T16:16:08.924Z",
-   "barTime": "2026-12-22T15:00:00.000Z",
-   "sym": "OPUSDT",
-   "cls": "crypto",
-   "tf": "1H",
-   "side": "LONG",
-   "score": 62,
-   "strategy": "LENS",
-   "of": null,
-   "fs": {
-    "src": "okx-rest",
-    "at": "2026-12-22T16:16:08.923Z",
-    "funding": -0.00018,
-    "oiUsd": 3542538,
-    "lsRatio": 2.03,
-    "taker1h": 0.463,
-    "oiChg1hPct": 0.42,
-    "fundAligned": true,
-    "crowdAligned": false,
-    "oiRising": false,
-    "takerAligned": null,
-    "ms": 217
-   },
-   "lab": {
-    "best": {
-     "id": "BB_MR",
-     "name": "Bollinger mean-reversion",
-     "avg_r": -0.09,
-     "n": 21,
-     "verdict": "NEGATIVE"
-    },
-    "mine": {
-     "n": 20,
-     "avg_r": -0.42,
-     "verdict": "NEGATIVE"
-    }
-   },
-   "quad": "Q3",
-   "regime": "RANGE",
-   "htf": "DOWN",
-   "adx": 27.4,
-   "setupScore": 0,
-   "event": "CANDLE",
-   "sweep": "ENTRY_TRIGGERED",
-   "entry": 0.06022,
-   "stop": 0.05911687,
-   "t1": 0.0618747,
-   "t2": 0.0635294,
-   "rr": 3,
-   "fails": [
-    "خلاف سوگیری تایم‌فریم بالاتر",
-    "آزمایشگاه استراتژی: Lens setup روی این نماد منفی است (20× · -0.42R)",
-    "Time Machine: منفی (20× · -0.42R)"
-   ],
-   "warns": [],
-   "tm": {
-    "n": 20,
-    "win": 40,
-    "avg": -0.42,
-    "pf": 0.4
-   },
-   "src": "okx",
-   "volF": {
-    "rvD": 3.68,
-    "rvW": 3.58,
-    "rvM": 5.39,
-    "fc": 4.24,
-    "ratio": 0.62,
-    "hot": false,
-    "days": 42
-   },
-   "chase": 0,
-   "hourUtc": 15,
-   "status": "REJECTED_RULES",
-   "reasons": [
-    "خلاف سوگیری تایم‌فریم بالاتر",
-    "آزمایشگاه استراتژی: Lens setup روی این نماد منفی است (20× · -0.42R)",
-    "Time Machine: منفی (20× · -0.42R)"
-   ]
   }
  ],
  "shadow": [
@@ -11914,81 +11937,6 @@
    }
   },
   {
-   "id": "XDPUSDT|1H|LONG|2026-12-21T09:00:00.000Z",
-   "sym": "XDPUSDT",
-   "cls": "crypto",
-   "tf": "1H",
-   "side": "LONG",
-   "strategy": "LENS",
-   "quad": "Q2",
-   "score": 84,
-   "chase": 0,
-   "adx": 48.5,
-   "htf": "UP",
-   "setupScore": 5,
-   "of": null,
-   "fs": {
-    "src": "okx-rest",
-    "at": "2026-12-21T10:01:28.104Z",
-    "funding": 0.000368,
-    "oiUsd": 820040,
-    "lsRatio": 0.74,
-    "taker1h": 0.584,
-    "oiChg1hPct": 2.36,
-    "fundAligned": false,
-    "crowdAligned": true,
-    "oiRising": true,
-    "takerAligned": true,
-    "ms": 143
-   },
-   "entry": 0.012545,
-   "stop": 0.01180997,
-   "t1": 0.01364754,
-   "t2": 0.01475009,
-   "verdict": "RULES_REJECTED",
-   "hourUtc": 9,
-   "volF": {
-    "rvD": 22.76,
-    "rvW": 11.29,
-    "rvM": 8.79,
-    "fc": 16.39,
-    "ratio": 3.48,
-    "hot": true,
-    "days": 43
-   },
-   "aiDecision": null,
-   "aiSize": null,
-   "confidence": null,
-   "pT1": null,
-   "signalAt": "2026-12-21T10:01:28.104Z",
-   "openedAt": "2026-12-21T10:01:28.104Z",
-   "entryTimeMs": 1797847288104,
-   "barTime": "2026-12-21T09:00:00.000Z",
-   "firstManageBarT": 1797850800000,
-   "lastBarT": 1797987600000,
-   "bars": 39,
-   "t1hit": true,
-   "mtm": 0.41,
-   "live": "REJECTED_RULES",
-   "alt": {
-    "be": {
-     "sl": 0.012545,
-     "t1hit": true,
-     "out": "T1_THEN_SL",
-     "bars": 10,
-     "gross": 0.75
-    },
-    "tr": {
-     "sl": 0.012410071428571428,
-     "ext": 0.014503,
-     "t1hit": true,
-     "out": "T1_THEN_SL",
-     "bars": 11,
-     "gross": 0.66
-    }
-   }
-  },
-  {
    "id": "INITUSDT|4H|SHORT|2026-12-21T08:00:00.000Z",
    "sym": "INITUSDT",
    "cls": "crypto",
@@ -12187,10 +12135,10 @@
    "entryTimeMs": 1797858967917,
    "barTime": "2026-12-21T12:00:00.000Z",
    "firstManageBarT": 1797861600000,
-   "lastBarT": 1797987600000,
-   "bars": 36,
+   "lastBarT": 1797991200000,
+   "bars": 37,
    "t1hit": true,
-   "mtm": 0.05,
+   "mtm": -0.67,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -12262,10 +12210,10 @@
    "entryTimeMs": 1797861682278,
    "barTime": "2026-12-21T13:00:00.000Z",
    "firstManageBarT": 1797865200000,
-   "lastBarT": 1797987600000,
-   "bars": 35,
+   "lastBarT": 1797991200000,
+   "bars": 36,
    "t1hit": false,
-   "mtm": -0.04,
+   "mtm": -0.11,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -12565,10 +12513,10 @@
    "entryTimeMs": 1797890478741,
    "barTime": "2026-12-21T21:00:00.000Z",
    "firstManageBarT": 1797894000000,
-   "lastBarT": 1797987600000,
-   "bars": 27,
+   "lastBarT": 1797991200000,
+   "bars": 28,
    "t1hit": true,
-   "mtm": 0.48,
+   "mtm": 0.65,
    "live": "ALERT_ONLY_SHADOW",
    "alt": {
     "be": {
@@ -12709,10 +12657,10 @@
    "entryTimeMs": 1797901304270,
    "barTime": "2026-12-22T00:00:00.000Z",
    "firstManageBarT": 1797904800000,
-   "lastBarT": 1797987600000,
-   "bars": 24,
+   "lastBarT": 1797991200000,
+   "bars": 25,
    "t1hit": true,
-   "mtm": 0.13,
+   "mtm": 0.11,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -12928,10 +12876,10 @@
    "entryTimeMs": 1797912973451,
    "barTime": "2026-12-22T03:00:00.000Z",
    "firstManageBarT": 1797915600000,
-   "lastBarT": 1797987600000,
-   "bars": 21,
+   "lastBarT": 1797991200000,
+   "bars": 22,
    "t1hit": false,
-   "mtm": -0.1,
+   "mtm": 0.06,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -13069,10 +13017,10 @@
    "entryTimeMs": 1797934566040,
    "barTime": "2026-12-22T09:00:00.000Z",
    "firstManageBarT": 1797937200000,
-   "lastBarT": 1797987600000,
-   "bars": 15,
+   "lastBarT": 1797991200000,
+   "bars": 16,
    "t1hit": false,
-   "mtm": -0.22,
+   "mtm": -0.01,
    "live": "ALERT_ONLY_SHADOW",
    "alt": {
     "be": {
@@ -13080,7 +13028,7 @@
      "t1hit": false
     },
     "tr": {
-     "sl": 0.19625642857142855,
+     "sl": 0.19615785714285713,
      "ext": 0.12014,
      "t1hit": false
     }
@@ -13138,10 +13086,10 @@
    "entryTimeMs": 1797938158793,
    "barTime": "2026-12-22T10:00:00.000Z",
    "firstManageBarT": 1797940800000,
-   "lastBarT": 1797987600000,
-   "bars": 14,
+   "lastBarT": 1797991200000,
+   "bars": 15,
    "t1hit": false,
-   "mtm": -0.2,
+   "mtm": -0.37,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -13414,10 +13362,10 @@
    "entryTimeMs": 1797943571977,
    "barTime": "2026-12-22T11:00:00.000Z",
    "firstManageBarT": 1797944400000,
-   "lastBarT": 1797987600000,
-   "bars": 13,
+   "lastBarT": 1797991200000,
+   "bars": 14,
    "t1hit": true,
-   "mtm": 2.29,
+   "mtm": 2.07,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -13425,7 +13373,7 @@
      "t1hit": true
     },
     "tr": {
-     "sl": 0.10347357142857143,
+     "sl": 0.10350785714285714,
      "ext": 0.11146,
      "t1hit": true
     }
@@ -13483,10 +13431,10 @@
    "entryTimeMs": 1797947163885,
    "barTime": "2026-12-22T12:00:00.000Z",
    "firstManageBarT": 1797948000000,
-   "lastBarT": 1797987600000,
-   "bars": 12,
+   "lastBarT": 1797991200000,
+   "bars": 13,
    "t1hit": false,
-   "mtm": 1.02,
+   "mtm": 1.31,
    "live": "ALERT_ONLY_SHADOW",
    "alt": {
     "be": {
@@ -13494,8 +13442,8 @@
      "t1hit": false
     },
     "tr": {
-     "sl": 1.3541428571428573,
-     "ext": 1.0202,
+     "sl": 1.315407142857143,
+     "ext": 1.0021,
      "t1hit": false
     }
    }
@@ -13610,10 +13558,10 @@
    "entryTimeMs": 1797952599785,
    "barTime": "2026-12-22T14:00:00.000Z",
    "firstManageBarT": 1797955200000,
-   "lastBarT": 1797987600000,
-   "bars": 10,
+   "lastBarT": 1797991200000,
+   "bars": 11,
    "t1hit": true,
-   "mtm": 1.69,
+   "mtm": 1.61,
    "live": "ALERT_ONLY_SHADOW",
    "alt": {
     "be": {
@@ -13682,10 +13630,10 @@
    "entryTimeMs": 1797966965106,
    "barTime": "2026-12-22T18:00:00.000Z",
    "firstManageBarT": 1797969600000,
-   "lastBarT": 1797987600000,
-   "bars": 6,
+   "lastBarT": 1797991200000,
+   "bars": 7,
    "t1hit": true,
-   "mtm": 1.27,
+   "mtm": 1.43,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -13867,15 +13815,18 @@
    "entryTimeMs": 1797970563339,
    "barTime": "2026-12-22T19:00:00.000Z",
    "firstManageBarT": 1797973200000,
-   "lastBarT": 1797987600000,
-   "bars": 5,
+   "lastBarT": 1797991200000,
+   "bars": 6,
    "t1hit": true,
-   "mtm": 0.43,
+   "mtm": 0.32,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
      "sl": 0.4451,
-     "t1hit": true
+     "t1hit": true,
+     "out": "T1_THEN_SL",
+     "bars": 6,
+     "gross": 0.75
     },
     "tr": {
      "sl": 0.44660714285714287,
@@ -13939,10 +13890,10 @@
    "entryTimeMs": 1797974166501,
    "barTime": "2026-12-22T20:00:00.000Z",
    "firstManageBarT": 1797976800000,
-   "lastBarT": 1797987600000,
-   "bars": 4,
+   "lastBarT": 1797991200000,
+   "bars": 5,
    "t1hit": true,
-   "mtm": -0.19,
+   "mtm": -0.18,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -13959,81 +13910,6 @@
      "out": "T1_THEN_SL",
      "bars": 3,
      "gross": 0.96
-    }
-   }
-  },
-  {
-   "id": "DOTUSDT|1H|LONG|2026-12-22T20:00:00.000Z",
-   "sym": "DOTUSDT",
-   "cls": "crypto",
-   "tf": "1H",
-   "side": "LONG",
-   "strategy": "LENS",
-   "quad": "Q4",
-   "score": 70,
-   "chase": 0,
-   "adx": 39.1,
-   "htf": "DOWN",
-   "setupScore": 3,
-   "of": null,
-   "fs": {
-    "src": "okx-rest",
-    "at": "2026-12-22T21:31:18.971Z",
-    "funding": -0.000076,
-    "oiUsd": 6340783,
-    "lsRatio": 2.06,
-    "taker1h": 0.364,
-    "oiChg1hPct": 1.36,
-    "fundAligned": null,
-    "crowdAligned": false,
-    "oiRising": true,
-    "takerAligned": false,
-    "ms": 239
-   },
-   "entry": 0.5514,
-   "stop": 0.54079277,
-   "t1": 0.56731084,
-   "t2": 0.58322168,
-   "verdict": "RULES_REJECTED",
-   "hourUtc": 20,
-   "volF": {
-    "rvD": 4.88,
-    "rvW": 3.51,
-    "rvM": 5.33,
-    "fc": 4.66,
-    "ratio": 0.76,
-    "hot": false,
-    "days": 42
-   },
-   "aiDecision": null,
-   "aiSize": null,
-   "confidence": null,
-   "pT1": null,
-   "signalAt": "2026-12-22T21:31:18.971Z",
-   "openedAt": "2026-12-22T21:31:18.971Z",
-   "entryTimeMs": 1797975078971,
-   "barTime": "2026-12-22T20:00:00.000Z",
-   "firstManageBarT": 1797976800000,
-   "lastBarT": 1797987600000,
-   "bars": 4,
-   "t1hit": true,
-   "mtm": -0.43,
-   "live": "REJECTED_RULES",
-   "alt": {
-    "be": {
-     "sl": 0.5514,
-     "t1hit": true,
-     "out": "T1_THEN_SL",
-     "bars": 3,
-     "gross": 0.75
-    },
-    "tr": {
-     "sl": 0.5510571428571428,
-     "ext": 0.5781,
-     "t1hit": true,
-     "out": "T1_THEN_SL",
-     "bars": 3,
-     "gross": 0.73
     }
    }
   },
@@ -14089,10 +13965,10 @@
    "entryTimeMs": 1797975080815,
    "barTime": "2026-12-22T20:00:00.000Z",
    "firstManageBarT": 1797976800000,
-   "lastBarT": 1797987600000,
-   "bars": 4,
+   "lastBarT": 1797991200000,
+   "bars": 5,
    "t1hit": false,
-   "mtm": -0.43,
+   "mtm": -0.52,
    "live": "REJECTED_RULES",
    "alt": {
     "be": {
@@ -14103,156 +13979,6 @@
      "sl": 0.00654159,
      "ext": 0.007538,
      "t1hit": false
-    }
-   }
-  },
-  {
-   "id": "PENGUUSDT|1H|LONG|2026-12-22T20:00:00.000Z",
-   "sym": "PENGUUSDT",
-   "cls": "crypto",
-   "tf": "1H",
-   "side": "LONG",
-   "strategy": "LENS",
-   "quad": "Q4",
-   "score": 70,
-   "chase": 0,
-   "adx": 40.6,
-   "htf": "DOWN",
-   "setupScore": 2,
-   "of": null,
-   "fs": {
-    "src": "okx-rest",
-    "at": "2026-12-22T21:46:08.272Z",
-    "funding": 0.00005,
-    "oiUsd": 3906282,
-    "lsRatio": 1.36,
-    "taker1h": 0.542,
-    "oiChg1hPct": 1.51,
-    "fundAligned": null,
-    "crowdAligned": false,
-    "oiRising": true,
-    "takerAligned": null,
-    "ms": 443
-   },
-   "entry": 0.003179,
-   "stop": 0.0031189,
-   "t1": 0.00326915,
-   "t2": 0.0033593,
-   "verdict": "RULES_REJECTED",
-   "hourUtc": 20,
-   "volF": {
-    "rvD": 4.85,
-    "rvW": 3.59,
-    "rvM": 5.28,
-    "fc": 4.65,
-    "ratio": 0.78,
-    "hot": false,
-    "days": 42
-   },
-   "aiDecision": null,
-   "aiSize": null,
-   "confidence": null,
-   "pT1": null,
-   "signalAt": "2026-12-22T21:46:08.272Z",
-   "openedAt": "2026-12-22T21:46:08.272Z",
-   "entryTimeMs": 1797975968272,
-   "barTime": "2026-12-22T20:00:00.000Z",
-   "firstManageBarT": 1797976800000,
-   "lastBarT": 1797987600000,
-   "bars": 4,
-   "t1hit": true,
-   "mtm": -0.38,
-   "live": "REJECTED_RULES",
-   "alt": {
-    "be": {
-     "sl": 0.003179,
-     "t1hit": true,
-     "out": "T1_THEN_SL",
-     "bars": 3,
-     "gross": 0.75
-    },
-    "tr": {
-     "sl": 0.003191214285714286,
-     "ext": 0.003335,
-     "t1hit": true,
-     "out": "T1_THEN_SL",
-     "bars": 3,
-     "gross": 0.85
-    }
-   }
-  },
-  {
-   "id": "SUIUSDT|1H|LONG|2026-12-22T20:00:00.000Z",
-   "sym": "SUIUSDT",
-   "cls": "crypto",
-   "tf": "1H",
-   "side": "LONG",
-   "strategy": "LENS",
-   "quad": "Q4",
-   "score": 70,
-   "chase": 0,
-   "adx": 28.8,
-   "htf": "DOWN",
-   "setupScore": 3,
-   "of": null,
-   "fs": {
-    "src": "okx-rest",
-    "at": "2026-12-22T21:46:10.455Z",
-    "funding": 0.000089,
-    "oiUsd": 15618423,
-    "lsRatio": 2.63,
-    "taker1h": 0.514,
-    "oiChg1hPct": 0.5,
-    "fundAligned": null,
-    "crowdAligned": false,
-    "oiRising": true,
-    "takerAligned": null,
-    "ms": 214
-   },
-   "entry": 0.5678,
-   "stop": 0.55786277,
-   "t1": 0.58270585,
-   "t2": 0.59761169,
-   "verdict": "RULES_REJECTED",
-   "hourUtc": 20,
-   "volF": {
-    "rvD": 4.5,
-    "rvW": 3.65,
-    "rvM": 4.88,
-    "fc": 4.38,
-    "ratio": 0.81,
-    "hot": false,
-    "days": 42
-   },
-   "aiDecision": null,
-   "aiSize": null,
-   "confidence": null,
-   "pT1": null,
-   "signalAt": "2026-12-22T21:46:10.455Z",
-   "openedAt": "2026-12-22T21:46:10.455Z",
-   "entryTimeMs": 1797975970455,
-   "barTime": "2026-12-22T20:00:00.000Z",
-   "firstManageBarT": 1797976800000,
-   "lastBarT": 1797987600000,
-   "bars": 4,
-   "t1hit": true,
-   "mtm": -0.42,
-   "live": "REJECTED_RULES",
-   "alt": {
-    "be": {
-     "sl": 0.5678,
-     "t1hit": true,
-     "out": "T1_THEN_SL",
-     "bars": 3,
-     "gross": 0.75
-    },
-    "tr": {
-     "sl": 0.571492857142857,
-     "ext": 0.5962,
-     "t1hit": true,
-     "out": "T1_THEN_SL",
-     "bars": 3,
-     "gross": 0.94
     }
    }
   },
@@ -14308,10 +14034,10 @@
    "entryTimeMs": 1797979570153,
    "barTime": "2026-12-22T21:00:00.000Z",
    "firstManageBarT": 1797980400000,
-   "lastBarT": 1797987600000,
-   "bars": 3,
+   "lastBarT": 1797991200000,
+   "bars": 4,
    "t1hit": false,
-   "mtm": -0.22,
+   "mtm": -0.37,
    "live": "ALERT_ONLY_SHADOW",
    "alt": {
     "be": {
@@ -14377,8 +14103,8 @@
    "entryTimeMs": 1797981368673,
    "barTime": "2026-12-22T22:00:00.000Z",
    "firstManageBarT": 1797984000000,
-   "lastBarT": 1797987600000,
-   "bars": 2,
+   "lastBarT": 1797991200000,
+   "bars": 3,
    "t1hit": false,
    "mtm": -0.64,
    "live": "REJECTED_RULES",
@@ -14446,10 +14172,10 @@
    "entryTimeMs": 1797982280726,
    "barTime": "2026-12-22T22:00:00.000Z",
    "firstManageBarT": 1797984000000,
-   "lastBarT": 1797987600000,
-   "bars": 2,
+   "lastBarT": 1797991200000,
+   "bars": 3,
    "t1hit": false,
-   "mtm": -0.36,
+   "mtm": -0.59,
    "live": "ALERT_ONLY_SHADOW",
    "alt": {
     "be": {
@@ -14792,11 +14518,22 @@
    "entryTimeMs": 1797987691605,
    "barTime": "2026-12-23T00:00:00.000Z",
    "firstManageBarT": 1797991200000,
-   "lastBarT": 1797984000000,
-   "bars": 0,
+   "lastBarT": 1797991200000,
+   "bars": 1,
    "t1hit": false,
-   "mtm": 0,
-   "live": "ALERT_ONLY_SHADOW"
+   "mtm": -0.12,
+   "live": "ALERT_ONLY_SHADOW",
+   "alt": {
+    "be": {
+     "sl": 3628.2325845,
+     "t1hit": false
+    },
+    "tr": {
+     "sl": 3628.2325845,
+     "ext": 3604.5,
+     "t1hit": false
+    }
+   }
   },
   {
    "id": "PENGUUSDT|4H|LONG|2026-12-22T20:00:00.000Z",
@@ -15261,9 +14998,427 @@
    "t1hit": false,
    "mtm": 0,
    "live": "ALERT_ONLY_SHADOW"
+  },
+  {
+   "id": "SHIBUSDT|1H|LONG|2026-12-23T02:00:00.000Z",
+   "sym": "SHIBUSDT",
+   "cls": "crypto",
+   "tf": "1H",
+   "side": "LONG",
+   "strategy": "ICHI",
+   "quad": "Q4",
+   "score": 62,
+   "chase": 0,
+   "adx": 25.8,
+   "htf": "NEUTRAL",
+   "setupScore": 4,
+   "of": null,
+   "fs": {
+    "src": "okx-rest",
+    "at": "2026-12-23T03:01:26.247Z",
+    "funding": 0.0001,
+    "oiUsd": 4908911,
+    "lsRatio": 1.68,
+    "taker1h": 0.638,
+    "oiChg1hPct": -0.79,
+    "fundAligned": false,
+    "crowdAligned": false,
+    "oiRising": false,
+    "takerAligned": true,
+    "ms": 208
+   },
+   "entry": 0.00000318,
+   "stop": 0.00000313,
+   "t1": 0.00000327,
+   "t2": 0.00000336,
+   "verdict": "SHADOW_ONLY",
+   "hourUtc": 2,
+   "volF": {
+    "rvD": 4.06,
+    "rvW": 3.34,
+    "rvM": 4.09,
+    "fc": 3.87,
+    "ratio": 0.9,
+    "hot": false,
+    "days": 43
+   },
+   "aiDecision": "WAIT",
+   "aiSize": null,
+   "confidence": 35,
+   "pT1": 25,
+   "signalAt": "2026-12-23T03:01:26.247Z",
+   "openedAt": "2026-12-23T03:01:26.247Z",
+   "entryTimeMs": 1797994886247,
+   "barTime": "2026-12-23T02:00:00.000Z",
+   "firstManageBarT": 1797998400000,
+   "lastBarT": 1797991200000,
+   "bars": 0,
+   "t1hit": false,
+   "mtm": 0,
+   "live": "ALERT_ONLY_SHADOW"
   }
  ],
  "shadowClosed": [
+  {
+   "id": "SUIUSDT|1H|LONG|2026-12-22T20:00:00.000Z",
+   "sym": "SUIUSDT",
+   "cls": "crypto",
+   "tf": "1H",
+   "side": "LONG",
+   "strategy": "LENS",
+   "quad": "Q4",
+   "score": 70,
+   "chase": 0,
+   "adx": 28.8,
+   "htf": "DOWN",
+   "setupScore": 3,
+   "of": null,
+   "fs": {
+    "src": "okx-rest",
+    "at": "2026-12-22T21:46:10.455Z",
+    "funding": 0.000089,
+    "oiUsd": 15618423,
+    "lsRatio": 2.63,
+    "taker1h": 0.514,
+    "oiChg1hPct": 0.5,
+    "fundAligned": null,
+    "crowdAligned": false,
+    "oiRising": true,
+    "takerAligned": null,
+    "ms": 214
+   },
+   "entry": 0.5678,
+   "stop": 0.55786277,
+   "t1": 0.58270585,
+   "t2": 0.59761169,
+   "verdict": "RULES_REJECTED",
+   "hourUtc": 20,
+   "volF": {
+    "rvD": 4.5,
+    "rvW": 3.65,
+    "rvM": 4.88,
+    "fc": 4.38,
+    "ratio": 0.81,
+    "hot": false,
+    "days": 42
+   },
+   "aiDecision": null,
+   "aiSize": null,
+   "confidence": null,
+   "pT1": null,
+   "signalAt": "2026-12-22T21:46:10.455Z",
+   "openedAt": "2026-12-22T21:46:10.455Z",
+   "entryTimeMs": 1797975970455,
+   "barTime": "2026-12-22T20:00:00.000Z",
+   "firstManageBarT": 1797976800000,
+   "lastBarT": 1797991200000,
+   "bars": 5,
+   "t1hit": true,
+   "mtm": -0.42,
+   "live": "REJECTED_RULES",
+   "alt": {
+    "be": {
+     "sl": 0.5678,
+     "t1hit": true,
+     "out": "T1_THEN_SL",
+     "bars": 3,
+     "gross": 0.75
+    },
+    "tr": {
+     "sl": 0.571492857142857,
+     "ext": 0.5962,
+     "t1hit": true,
+     "out": "T1_THEN_SL",
+     "bars": 3,
+     "gross": 0.94
+    }
+   },
+   "out": "T1_THEN_SL",
+   "rr": 0.08,
+   "gross": 0.25,
+   "costR": 0.175,
+   "altBE": {
+    "out": "T1_THEN_SL",
+    "rr": 0.58,
+    "bars": 3
+   },
+   "altTR": {
+    "out": "T1_THEN_SL",
+    "rr": 0.77,
+    "bars": 3
+   },
+   "closedAt": "2026-12-23T03:01:03.440Z"
+  },
+  {
+   "id": "PENGUUSDT|1H|LONG|2026-12-22T20:00:00.000Z",
+   "sym": "PENGUUSDT",
+   "cls": "crypto",
+   "tf": "1H",
+   "side": "LONG",
+   "strategy": "LENS",
+   "quad": "Q4",
+   "score": 70,
+   "chase": 0,
+   "adx": 40.6,
+   "htf": "DOWN",
+   "setupScore": 2,
+   "of": null,
+   "fs": {
+    "src": "okx-rest",
+    "at": "2026-12-22T21:46:08.272Z",
+    "funding": 0.00005,
+    "oiUsd": 3906282,
+    "lsRatio": 1.36,
+    "taker1h": 0.542,
+    "oiChg1hPct": 1.51,
+    "fundAligned": null,
+    "crowdAligned": false,
+    "oiRising": true,
+    "takerAligned": null,
+    "ms": 443
+   },
+   "entry": 0.003179,
+   "stop": 0.0031189,
+   "t1": 0.00326915,
+   "t2": 0.0033593,
+   "verdict": "RULES_REJECTED",
+   "hourUtc": 20,
+   "volF": {
+    "rvD": 4.85,
+    "rvW": 3.59,
+    "rvM": 5.28,
+    "fc": 4.65,
+    "ratio": 0.78,
+    "hot": false,
+    "days": 42
+   },
+   "aiDecision": null,
+   "aiSize": null,
+   "confidence": null,
+   "pT1": null,
+   "signalAt": "2026-12-22T21:46:08.272Z",
+   "openedAt": "2026-12-22T21:46:08.272Z",
+   "entryTimeMs": 1797975968272,
+   "barTime": "2026-12-22T20:00:00.000Z",
+   "firstManageBarT": 1797976800000,
+   "lastBarT": 1797991200000,
+   "bars": 5,
+   "t1hit": true,
+   "mtm": -0.38,
+   "live": "REJECTED_RULES",
+   "alt": {
+    "be": {
+     "sl": 0.003179,
+     "t1hit": true,
+     "out": "T1_THEN_SL",
+     "bars": 3,
+     "gross": 0.75
+    },
+    "tr": {
+     "sl": 0.003191214285714286,
+     "ext": 0.003335,
+     "t1hit": true,
+     "out": "T1_THEN_SL",
+     "bars": 3,
+     "gross": 0.85
+    }
+   },
+   "out": "T1_THEN_SL",
+   "rr": 0.09,
+   "gross": 0.25,
+   "costR": 0.162,
+   "altBE": {
+    "out": "T1_THEN_SL",
+    "rr": 0.59,
+    "bars": 3
+   },
+   "altTR": {
+    "out": "T1_THEN_SL",
+    "rr": 0.69,
+    "bars": 3
+   },
+   "closedAt": "2026-12-23T03:01:03.418Z"
+  },
+  {
+   "id": "DOTUSDT|1H|LONG|2026-12-22T20:00:00.000Z",
+   "sym": "DOTUSDT",
+   "cls": "crypto",
+   "tf": "1H",
+   "side": "LONG",
+   "strategy": "LENS",
+   "quad": "Q4",
+   "score": 70,
+   "chase": 0,
+   "adx": 39.1,
+   "htf": "DOWN",
+   "setupScore": 3,
+   "of": null,
+   "fs": {
+    "src": "okx-rest",
+    "at": "2026-12-22T21:31:18.971Z",
+    "funding": -0.000076,
+    "oiUsd": 6340783,
+    "lsRatio": 2.06,
+    "taker1h": 0.364,
+    "oiChg1hPct": 1.36,
+    "fundAligned": null,
+    "crowdAligned": false,
+    "oiRising": true,
+    "takerAligned": false,
+    "ms": 239
+   },
+   "entry": 0.5514,
+   "stop": 0.54079277,
+   "t1": 0.56731084,
+   "t2": 0.58322168,
+   "verdict": "RULES_REJECTED",
+   "hourUtc": 20,
+   "volF": {
+    "rvD": 4.88,
+    "rvW": 3.51,
+    "rvM": 5.33,
+    "fc": 4.66,
+    "ratio": 0.76,
+    "hot": false,
+    "days": 42
+   },
+   "aiDecision": null,
+   "aiSize": null,
+   "confidence": null,
+   "pT1": null,
+   "signalAt": "2026-12-22T21:31:18.971Z",
+   "openedAt": "2026-12-22T21:31:18.971Z",
+   "entryTimeMs": 1797975078971,
+   "barTime": "2026-12-22T20:00:00.000Z",
+   "firstManageBarT": 1797976800000,
+   "lastBarT": 1797991200000,
+   "bars": 5,
+   "t1hit": true,
+   "mtm": -0.43,
+   "live": "REJECTED_RULES",
+   "alt": {
+    "be": {
+     "sl": 0.5514,
+     "t1hit": true,
+     "out": "T1_THEN_SL",
+     "bars": 3,
+     "gross": 0.75
+    },
+    "tr": {
+     "sl": 0.5510571428571428,
+     "ext": 0.5781,
+     "t1hit": true,
+     "out": "T1_THEN_SL",
+     "bars": 3,
+     "gross": 0.73
+    }
+   },
+   "out": "T1_THEN_SL",
+   "rr": 0.09,
+   "gross": 0.25,
+   "costR": 0.159,
+   "altBE": {
+    "out": "T1_THEN_SL",
+    "rr": 0.59,
+    "bars": 3
+   },
+   "altTR": {
+    "out": "T1_THEN_SL",
+    "rr": 0.57,
+    "bars": 3
+   },
+   "closedAt": "2026-12-23T03:01:03.297Z"
+  },
+  {
+   "id": "XDPUSDT|1H|LONG|2026-12-21T09:00:00.000Z",
+   "sym": "XDPUSDT",
+   "cls": "crypto",
+   "tf": "1H",
+   "side": "LONG",
+   "strategy": "LENS",
+   "quad": "Q2",
+   "score": 84,
+   "chase": 0,
+   "adx": 48.5,
+   "htf": "UP",
+   "setupScore": 5,
+   "of": null,
+   "fs": {
+    "src": "okx-rest",
+    "at": "2026-12-21T10:01:28.104Z",
+    "funding": 0.000368,
+    "oiUsd": 820040,
+    "lsRatio": 0.74,
+    "taker1h": 0.584,
+    "oiChg1hPct": 2.36,
+    "fundAligned": false,
+    "crowdAligned": true,
+    "oiRising": true,
+    "takerAligned": true,
+    "ms": 143
+   },
+   "entry": 0.012545,
+   "stop": 0.01180997,
+   "t1": 0.01364754,
+   "t2": 0.01475009,
+   "verdict": "RULES_REJECTED",
+   "hourUtc": 9,
+   "volF": {
+    "rvD": 22.76,
+    "rvW": 11.29,
+    "rvM": 8.79,
+    "fc": 16.39,
+    "ratio": 3.48,
+    "hot": true,
+    "days": 43
+   },
+   "aiDecision": null,
+   "aiSize": null,
+   "confidence": null,
+   "pT1": null,
+   "signalAt": "2026-12-21T10:01:28.104Z",
+   "openedAt": "2026-12-21T10:01:28.104Z",
+   "entryTimeMs": 1797847288104,
+   "barTime": "2026-12-21T09:00:00.000Z",
+   "firstManageBarT": 1797850800000,
+   "lastBarT": 1797991200000,
+   "bars": 40,
+   "t1hit": true,
+   "mtm": 0.41,
+   "live": "REJECTED_RULES",
+   "alt": {
+    "be": {
+     "sl": 0.012545,
+     "t1hit": true,
+     "out": "T1_THEN_SL",
+     "bars": 10,
+     "gross": 0.75
+    },
+    "tr": {
+     "sl": 0.012410071428571428,
+     "ext": 0.014503,
+     "t1hit": true,
+     "out": "T1_THEN_SL",
+     "bars": 11,
+     "gross": 0.66
+    }
+   },
+   "out": "TIMEOUT",
+   "rr": 0.81,
+   "gross": 0.87,
+   "costR": 0.06,
+   "altBE": {
+    "out": "T1_THEN_SL",
+    "rr": 0.7,
+    "bars": 10
+   },
+   "altTR": {
+    "out": "T1_THEN_SL",
+    "rr": 0.61,
+    "bars": 11
+   },
+   "closedAt": "2026-12-23T03:01:01.961Z"
+  },
   {
    "id": "PONSUSDT|1H|LONG|2026-12-22T22:00:00.000Z",
    "sym": "PONSUSDT",
@@ -68541,358 +68696,9 @@
     "bars": 10
    },
    "closedAt": "2026-12-15T16:00:57.941Z"
-  },
-  {
-   "id": "UMAUSDT|1D|LONG|2026-12-09T16:00:00.000Z",
-   "sym": "UMAUSDT",
-   "cls": "crypto",
-   "tf": "1D",
-   "side": "LONG",
-   "strategy": "LENS",
-   "quad": "Q4",
-   "score": 70,
-   "chase": 0,
-   "adx": 57.4,
-   "htf": "DOWN",
-   "setupScore": 1,
-   "of": null,
-   "fs": {
-    "src": "okx-rest",
-    "at": "2026-12-10T16:16:03.078Z",
-    "funding": -0.002019,
-    "oiUsd": 1200198,
-    "lsRatio": 0.88,
-    "taker1h": 0.53,
-    "oiChg1hPct": -11.28,
-    "fundAligned": true,
-    "crowdAligned": null,
-    "oiRising": false,
-    "takerAligned": null,
-    "ms": 195
-   },
-   "entry": 0.2481,
-   "stop": 0.21035923,
-   "t1": 0.30471116,
-   "t2": 0.36132232,
-   "verdict": "RULES_REJECTED",
-   "hourUtc": 16,
-   "volF": {
-    "rvD": 23.88,
-    "rvW": 11.98,
-    "rvM": 8.06,
-    "fc": 17.05,
-    "ratio": 4.47,
-    "hot": true,
-    "days": 998
-   },
-   "aiDecision": null,
-   "aiSize": null,
-   "confidence": null,
-   "pT1": null,
-   "signalAt": "2026-12-10T16:16:03.078Z",
-   "openedAt": "2026-12-10T16:16:03.078Z",
-   "entryTimeMs": 1796919363078,
-   "barTime": "2026-12-09T16:00:00.000Z",
-   "firstManageBarT": 1796947200000,
-   "lastBarT": 1797264000000,
-   "bars": 4,
-   "t1hit": false,
-   "mtm": -0.89,
-   "live": "REJECTED_RULES",
-   "alt": {
-    "be": {
-     "sl": 0.21035923,
-     "t1hit": false,
-     "out": "SL",
-     "bars": 4,
-     "gross": -1
-    },
-    "tr": {
-     "sl": 0.21035923,
-     "ext": 0.2424,
-     "t1hit": false,
-     "out": "SL",
-     "bars": 4,
-     "gross": -1
-    }
-   },
-   "out": "SL",
-   "rr": -1.03,
-   "gross": -1,
-   "costR": 0.028,
-   "altBE": {
-    "out": "SL",
-    "rr": -1.03,
-    "bars": 4
-   },
-   "altTR": {
-    "out": "SL",
-    "rr": -1.03,
-    "bars": 4
-   },
-   "closedAt": "2026-12-15T16:00:56.709Z"
-  },
-  {
-   "id": "MEMEUSDT|1H|LONG|2026-12-15T09:00:00.000Z",
-   "sym": "MEMEUSDT",
-   "cls": "crypto",
-   "tf": "1H",
-   "side": "LONG",
-   "strategy": "LENS",
-   "quad": "Q4",
-   "score": 78,
-   "chase": 1,
-   "adx": 47.6,
-   "htf": "NEUTRAL",
-   "setupScore": 6,
-   "of": null,
-   "fs": {
-    "src": "okx-rest",
-    "at": "2026-12-15T10:16:04.420Z",
-    "funding": -0.008056,
-    "oiUsd": 2280596,
-    "lsRatio": 1.68,
-    "taker1h": 0.568,
-    "oiChg1hPct": 9.85,
-    "fundAligned": true,
-    "crowdAligned": false,
-    "oiRising": true,
-    "takerAligned": true,
-    "ms": 425
-   },
-   "entry": 0.0003812,
-   "stop": 0.00035798,
-   "t1": 0.00041604,
-   "t2": 0.00045087,
-   "verdict": "RULES_REJECTED",
-   "hourUtc": 9,
-   "volF": {
-    "rvD": 32.17,
-    "rvW": 14.7,
-    "rvM": 16.76,
-    "fc": 23.73,
-    "ratio": 2,
-    "hot": true,
-    "days": 43
-   },
-   "aiDecision": null,
-   "aiSize": null,
-   "confidence": null,
-   "pT1": null,
-   "signalAt": "2026-12-15T10:16:04.420Z",
-   "openedAt": "2026-12-15T10:16:04.420Z",
-   "entryTimeMs": 1797329764420,
-   "barTime": "2026-12-15T09:00:00.000Z",
-   "firstManageBarT": 1797332400000,
-   "lastBarT": 1797343200000,
-   "bars": 4,
-   "t1hit": false,
-   "mtm": -0.59,
-   "live": "REJECTED_RULES",
-   "alt": {
-    "be": {
-     "sl": 0.00035798,
-     "t1hit": false,
-     "out": "SL",
-     "bars": 4,
-     "gross": -1
-    },
-    "tr": {
-     "sl": 0.00035798,
-     "ext": 0.0003872,
-     "t1hit": false,
-     "out": "SL",
-     "bars": 4,
-     "gross": -1
-    }
-   },
-   "out": "SL",
-   "rr": -1.05,
-   "gross": -1,
-   "costR": 0.05,
-   "altBE": {
-    "out": "SL",
-    "rr": -1.05,
-    "bars": 4
-   },
-   "altTR": {
-    "out": "SL",
-    "rr": -1.05,
-    "bars": 4
-   },
-   "closedAt": "2026-12-15T15:01:01.405Z"
-  },
-  {
-   "id": "XAGUSDT|1H|LONG|2026-12-15T07:00:00.000Z",
-   "sym": "XAGUSDT",
-   "cls": "metal",
-   "tf": "1H",
-   "side": "LONG",
-   "strategy": "LENS",
-   "quad": "Q4",
-   "score": 62,
-   "chase": 0,
-   "adx": 30.5,
-   "htf": "DOWN",
-   "setupScore": 2,
-   "of": null,
-   "fs": null,
-   "entry": 42.94,
-   "stop": 42.4524363,
-   "t1": 43.67134556,
-   "t2": 44.40269111,
-   "verdict": "RULES_REJECTED",
-   "hourUtc": 7,
-   "volF": {
-    "rvD": 2.38,
-    "rvW": 2.24,
-    "rvM": 3.09,
-    "fc": 2.57,
-    "ratio": 0.69,
-    "hot": false,
-    "days": 43
-   },
-   "aiDecision": null,
-   "aiSize": null,
-   "confidence": null,
-   "pT1": null,
-   "signalAt": "2026-12-15T08:03:52.732Z",
-   "openedAt": "2026-12-15T08:03:52.732Z",
-   "entryTimeMs": 1797321832732,
-   "barTime": "2026-12-15T07:00:00.000Z",
-   "firstManageBarT": 1797325200000,
-   "lastBarT": 1797343200000,
-   "bars": 6,
-   "t1hit": false,
-   "mtm": -0.86,
-   "live": "REJECTED_RULES",
-   "alt": {
-    "be": {
-     "sl": 42.4524363,
-     "t1hit": false,
-     "out": "SL",
-     "bars": 6,
-     "gross": -1
-    },
-    "tr": {
-     "sl": 42.4524363,
-     "ext": 43.34,
-     "t1hit": false,
-     "out": "SL",
-     "bars": 6,
-     "gross": -1
-    }
-   },
-   "out": "SL",
-   "rr": -1.27,
-   "gross": -1,
-   "costR": 0.271,
-   "altBE": {
-    "out": "SL",
-    "rr": -1.27,
-    "bars": 6
-   },
-   "altTR": {
-    "out": "SL",
-    "rr": -1.27,
-    "bars": 6
-   },
-   "closedAt": "2026-12-15T15:01:01.231Z"
-  },
-  {
-   "id": "STRKUSDT|1H|LONG|2026-12-15T06:00:00.000Z",
-   "sym": "STRKUSDT",
-   "cls": "crypto",
-   "tf": "1H",
-   "side": "LONG",
-   "strategy": "LENS",
-   "quad": "Q4",
-   "score": 48,
-   "chase": 0,
-   "adx": 26.4,
-   "htf": "DOWN",
-   "setupScore": 4,
-   "of": null,
-   "fs": {
-    "src": "okx-rest",
-    "at": "2026-12-15T07:16:02.282Z",
-    "funding": -0.000555,
-    "oiUsd": 12536849,
-    "lsRatio": 2.17,
-    "taker1h": 0.515,
-    "oiChg1hPct": 7.73,
-    "fundAligned": true,
-    "crowdAligned": false,
-    "oiRising": true,
-    "takerAligned": null,
-    "ms": 201
-   },
-   "entry": 0.0408,
-   "stop": 0.03838907,
-   "t1": 0.04441639,
-   "t2": 0.04803278,
-   "verdict": "RULES_REJECTED",
-   "hourUtc": 6,
-   "volF": {
-    "rvD": 16.6,
-    "rvW": 10.56,
-    "rvM": 13.78,
-    "fc": 14.16,
-    "ratio": 1.06,
-    "hot": false,
-    "days": 43
-   },
-   "aiDecision": null,
-   "aiSize": null,
-   "confidence": null,
-   "pT1": null,
-   "signalAt": "2026-12-15T07:16:02.282Z",
-   "openedAt": "2026-12-15T07:16:02.282Z",
-   "entryTimeMs": 1797318962282,
-   "barTime": "2026-12-15T06:00:00.000Z",
-   "firstManageBarT": 1797321600000,
-   "lastBarT": 1797336000000,
-   "bars": 5,
-   "t1hit": false,
-   "mtm": 1.1,
-   "live": "REJECTED_RULES",
-   "alt": {
-    "be": {
-     "sl": 0.03838907,
-     "t1hit": true,
-     "out": "T2",
-     "bars": 5,
-     "gross": 2.25
-    },
-    "tr": {
-     "sl": 0.03838907,
-     "ext": 0.04378,
-     "t1hit": true,
-     "out": "T2",
-     "bars": 5,
-     "gross": 2.25
-    }
-   },
-   "out": "T2",
-   "rr": 2.2,
-   "gross": 2.25,
-   "costR": 0.052,
-   "altBE": {
-    "out": "T2",
-    "rr": 2.2,
-    "bars": 5
-   },
-   "altTR": {
-    "out": "T2",
-    "rr": 2.2,
-    "bars": 5
-   },
-   "closedAt": "2026-12-15T13:00:57.928Z"
   }
  ],
  "seen": {
-  "ADAUSDT|1H|LENS|SHORT|2026-12-09T02:00:00.000Z": 1796785276218,
-  "ARBUSDT|1H|LENS|SHORT|2026-12-09T02:00:00.000Z": 1796785278120,
   "ONDOUSDT|1H|LENS|SHORT|2026-12-09T02:00:00.000Z": 1796786155051,
   "PONSUSDT|1H|LENS|LONG|2026-12-09T02:00:00.000Z": 1796786156985,
   "BCHUSDT|1H|LENS|SHORT|2026-12-09T02:00:00.000Z": 1796787064202,
@@ -70503,12 +70309,138 @@
   "XPLUSDT|4H|LENS|LONG|2026-12-22T20:00:00.000Z": 1797989475082,
   "XRPUSDT|4H|LENS|LONG|2026-12-22T20:00:00.000Z": 1797989476915,
   "TRXUSDT|4H|LENS|LONG|2026-12-22T20:00:00.000Z": 1797990366575,
-  "STRKUSDT|4H|LENS|LONG|2026-12-22T20:00:00.000Z": 1797990368886
+  "STRKUSDT|4H|LENS|LONG|2026-12-22T20:00:00.000Z": 1797990368886,
+  "BCHUSDT|1H|ICHI|LONG|2026-12-23T02:00:00.000Z": 1797994884262,
+  "SHIBUSDT|1H|ICHI|LONG|2026-12-23T02:00:00.000Z": 1797994885968
  },
- "lastRun": "2026-12-23T02:52:25.451Z",
- "runs": 3438,
+ "lastRun": "2026-12-23T03:01:29.313Z",
+ "runs": 3439,
  "errors": [],
  "signals": [
+  {
+   "v": "sig/1",
+   "id": "SHIBUSDT|1H|ICHI|LONG|2026-12-23T02:00:00.000Z",
+   "ts": "2026-12-23T03:01:28.784Z",
+   "sym": "SHIBUSDT",
+   "cls": "crypto",
+   "tf": "1H",
+   "side": "LONG",
+   "strategy": "ICHI",
+   "stratVer": "ICHI@v137b",
+   "barClose": "2026-12-23T03:00:00.000Z",
+   "expiresAt": "2026-12-23T04:00:00.000Z",
+   "entry": 0.00000318,
+   "entryZone": [
+    0.0000031675,
+    0.0000031925
+   ],
+   "stop": 0.00000313,
+   "t1": 0.00000327,
+   "t2": 0.00000336,
+   "rr": 3.6,
+   "invalidation": "close beyond stop 0.00000313",
+   "src": "okx",
+   "status": "ALERT_ONLY_SHADOW",
+   "why": [
+    "تایم‌فریم 1H فقط سایه (بک‌تست ۵ ساله: 1H منفی)"
+   ],
+   "warns": [
+    "رژیم Q4 (آشوب) — نیم‌سایز",
+    "الگوی HEAD AND SHOULDERS خلاف جهت",
+    "ناحیه‌ی BREAKER فقط 0×ATR جلوتر",
+    "Time Machine (رکورد ستاپ LENS همین نماد): منفی (31× · -0.56R)"
+   ],
+   "htf": "NEUTRAL",
+   "quad": "Q4",
+   "lab": {
+    "n": 4,
+    "avg_r": -0.9,
+    "verdict": "INSUFFICIENT"
+   },
+   "ai": {
+    "decision": "WAIT",
+    "confidence": 35,
+    "mode": "shadow",
+    "size": null,
+    "counterparty": null
+   },
+   "chase": 0,
+   "volF": {
+    "fc": 3.87,
+    "ratio": 0.9,
+    "hot": false
+   },
+   "flow": {
+    "funding": 0.0001,
+    "lsRatio": 1.68,
+    "oiChg1hPct": -0.79,
+    "taker1h": 0.638
+   },
+   "sizing": {
+    "acct": 100,
+    "riskPct": 0.5,
+    "riskUSD": 0.5,
+    "slPct": 1.57,
+    "notional": 31.8,
+    "lev": 1,
+    "margin": 31.8,
+    "liqPct": 99.5,
+    "qty": 10000000
+   },
+   "setupValid": true,
+   "publishPolicy": "SHADOW",
+   "paperResult": "N_A"
+  },
+  {
+   "v": "sig/1",
+   "id": "BCHUSDT|1H|ICHI|LONG|2026-12-23T02:00:00.000Z",
+   "ts": "2026-12-23T03:01:24.288Z",
+   "sym": "BCHUSDT",
+   "cls": "crypto",
+   "tf": "1H",
+   "side": "LONG",
+   "strategy": "ICHI",
+   "stratVer": "ICHI@v137b",
+   "barClose": "2026-12-23T03:00:00.000Z",
+   "expiresAt": "2026-12-23T04:00:00.000Z",
+   "entry": 180.66,
+   "entryZone": [
+    179.66171,
+    181.65829
+   ],
+   "stop": 176.66685322,
+   "t1": 186.64972017,
+   "t2": 192.63944035,
+   "rr": null,
+   "invalidation": "close beyond stop 176.66685322",
+   "src": "okx",
+   "status": "REJECTED_LAB",
+   "why": [
+    "آزمایشگاه استراتژی روی دادهٔ کامل: NEGATIVE (10× · -0.73R)"
+   ],
+   "warns": [],
+   "htf": "NEUTRAL",
+   "quad": null,
+   "lab": null,
+   "ai": null,
+   "chase": 0,
+   "volF": null,
+   "flow": null,
+   "sizing": {
+    "acct": 100,
+    "riskPct": 2,
+    "riskUSD": 2,
+    "slPct": 2.21,
+    "notional": 90.49,
+    "lev": 2,
+    "margin": 45.24,
+    "liqPct": 49.5,
+    "qty": 0.500886
+   },
+   "setupValid": false,
+   "publishPolicy": "REJECTED",
+   "paperResult": "N_A"
+  },
   {
    "v": "sig/1",
    "id": "STRKUSDT|4H|LENS|LONG|2026-12-22T20:00:00.000Z",
@@ -90504,145 +90436,10 @@
    "setupValid": false,
    "publishPolicy": "REJECTED",
    "paperResult": "N_A"
-  },
-  {
-   "v": "sig/1",
-   "id": "PONSUSDT|4H|LENS|LONG|2026-12-20T12:00:00.000Z",
-   "ts": "2026-12-20T17:46:10.291Z",
-   "sym": "PONSUSDT",
-   "cls": "crypto",
-   "tf": "4H",
-   "side": "LONG",
-   "strategy": "LENS",
-   "stratVer": "LENS@v137b",
-   "barClose": "2026-12-20T16:00:00.000Z",
-   "expiresAt": "2026-12-20T20:00:00.000Z",
-   "entry": 0.16225,
-   "entryZone": [
-    0.15867662,
-    0.16582338
-   ],
-   "stop": 0.14795648,
-   "t1": 0.18369027,
-   "t2": 0.20513055,
-   "rr": 3,
-   "invalidation": "close beyond stop 0.14795648",
-   "src": "okx",
-   "status": "REJECTED_RULES",
-   "why": [
-    "آزمایشگاه استراتژی: Lens setup روی این نماد منفی است (15× · -0.17R)"
-   ],
-   "warns": [
-    "واگرایی منظم خلاف جهت (RSI/MACD)",
-    "الگوی RISING WEDGE خلاف جهت",
-    "Time Machine منفی (15× · -0.17R)"
-   ],
-   "htf": "NEUTRAL",
-   "quad": "Q2",
-   "lab": {
-    "n": 15,
-    "avg_r": -0.17,
-    "verdict": "NEGATIVE"
-   },
-   "ai": null,
-   "chase": 0,
-   "volF": {
-    "fc": 8.45,
-    "ratio": 0.54,
-    "hot": false
-   },
-   "flow": {
-    "funding": 0.000015,
-    "lsRatio": 1.51,
-    "oiChg1hPct": -4.63,
-    "taker1h": 0.374
-   },
-   "sizing": {
-    "acct": 100,
-    "riskPct": 2,
-    "riskUSD": 2,
-    "slPct": 8.81,
-    "notional": 22.7,
-    "lev": 1,
-    "margin": 22.7,
-    "liqPct": 99.5,
-    "qty": 139.908
-   },
-   "setupValid": false,
-   "publishPolicy": "REJECTED",
-   "paperResult": "N_A"
-  },
-  {
-   "v": "sig/1",
-   "id": "BTWUSDT|1D|LENS|SHORT|2026-12-19T16:00:00.000Z",
-   "ts": "2026-12-20T17:46:08.800Z",
-   "sym": "BTWUSDT",
-   "cls": "crypto",
-   "tf": "1D",
-   "side": "SHORT",
-   "strategy": "LENS",
-   "stratVer": "LENS@v137b",
-   "barClose": "2026-12-20T16:00:00.000Z",
-   "expiresAt": "2026-12-21T16:00:00.000Z",
-   "entry": 1.5261,
-   "entryZone": [
-    1.2288297,
-    1.8233703
-   ],
-   "stop": 2.71518109,
-   "t1": -0.25752163,
-   "t2": -2.04114326,
-   "rr": 3,
-   "invalidation": "close beyond stop 2.71518109",
-   "src": "okx",
-   "status": "ALERT_ONLY_SHADOW",
-   "why": [
-    "استراتژی LENS فقط سایه (بک‌تست: بدون لبه بعد از هزینه)"
-   ],
-   "warns": [
-    "رژیم Q4 (آشوب) — نیم‌سایز",
-    "ناحیه‌ی FVG فقط 0.88×ATR جلوتر"
-   ],
-   "htf": "NEUTRAL",
-   "quad": "Q4",
-   "lab": null,
-   "ai": {
-    "decision": "WAIT",
-    "confidence": 45,
-    "mode": "shadow",
-    "size": null,
-    "counterparty": null
-   },
-   "chase": 0,
-   "volF": {
-    "fc": 57.25,
-    "ratio": 5.43,
-    "hot": true
-   },
-   "flow": {
-    "funding": -0.000582,
-    "lsRatio": 1.09,
-    "oiChg1hPct": 12.18,
-    "taker1h": 0.515
-   },
-   "sizing": {
-    "acct": 100,
-    "riskPct": 1.2,
-    "riskUSD": 1.2,
-    "slPct": 77.92,
-    "notional": 1.54,
-    "lev": 1,
-    "margin": 1.54,
-    "liqPct": 99.5,
-    "qty": 1.00911
-   },
-   "setupValid": true,
-   "publishPolicy": "SHADOW",
-   "paperResult": "N_A"
   }
  ],
  "retry": {},
- "durationSec": 21,
+ "durationSec": 32,
  "dataSrc": "okx",
  "stats": {
   "all": {
@@ -91043,8 +90840,8 @@
    "ONDOUSDT",
    "ENAUSDT",
    "UNIUSDT",
-   "SUIUSDT",
    "PUMPUSDT",
+   "SUIUSDT",
    "BCHUSDT",
    "FILUSDT",
    "LTCUSDT",
@@ -91091,7 +90888,7 @@
    "cryptoListed": 271,
    "stocksListed": 286,
    "cryptoTop": 60,
-   "minVolUSD": 5081569,
+   "minVolUSD": 5096790,
    "total": 62,
    "crypto": 60,
    "metal": 2,
@@ -91101,11 +90898,11 @@
   "scan": {
    "symbols": 62,
    "pairs": 186,
-   "candidates": 0,
-   "deep": 0,
+   "candidates": 2,
+   "deep": 2,
    "extended": 5,
    "byClass": {
-    "crypto": 0,
+    "crypto": 2,
     "metal": 0,
     "forex": 0,
     "stock": 0
@@ -91151,7 +90948,7 @@
    }
   },
   "judge": "roundtable:gemini-3.5-flash-lite",
-  "llmToday": 4,
+  "llmToday": 5,
   "keys": 3,
   "models": [
    "gemini-3.5-flash-lite",
@@ -91166,7 +90963,7 @@
   ],
   "slots": 13,
   "slotsExhausted": 0,
-  "active": "k1:gemini-3.5-flash-lite",
+  "active": "k2:gemini-3.5-flash-lite",
   "slotTable": [
    {
     "id": "k1:gemini-3.5-flash-lite",
@@ -91179,7 +90976,7 @@
    },
    {
     "id": "k2:gemini-3.5-flash-lite",
-    "calls": 1,
+    "calls": 2,
     "errors": 0,
     "exhausted": false,
     "reason": null,
@@ -91288,9 +91085,9 @@
   ],
   "llmRaw": [],
   "llmBudget": {
-   "left": 203,
+   "left": 202,
    "tot": 207,
-   "frac": 0.9806763285024155
+   "frac": 0.9758454106280193
   },
   "requireAI": true,
   "paperTrade": true,
@@ -91313,7 +91110,7 @@
    "sideSizeMult": {},
    "q4Size": 0.5,
    "cooldownBars": 6,
-   "cooldownSkipped": 28742,
+   "cooldownSkipped": 28749,
    "aiTextStripped": 36
   }
  },
@@ -91321,16 +91118,16 @@
   "cryptoListed": 271,
   "stocksListed": 286,
   "cryptoTop": 60,
-  "minVolUSD": 5081569
+  "minVolUSD": 5096790
  },
  "scan": {
   "symbols": 62,
   "pairs": 186,
-  "candidates": 0,
-  "deep": 0,
+  "candidates": 2,
+  "deep": 2,
   "extended": 5,
   "byClass": {
-   "crypto": 0,
+   "crypto": 2,
    "metal": 0,
    "forex": 0,
    "stock": 0
@@ -91339,7 +91136,7 @@
  "llm": {
   "day": "2026-12-23",
   "v": 6,
-  "calls": 4,
+  "calls": 5,
   "slots": {
    "k1:gemini-3.5-flash-lite": {
     "calls": 2,
@@ -91347,7 +91144,7 @@
     "errors": 0
    },
    "k2:gemini-3.5-flash-lite": {
-    "calls": 1,
+    "calls": 2,
     "exhausted": false,
     "errors": 0
    },
@@ -91409,7 +91206,7 @@
   },
   "raw": [],
   "errorSchema": 1,
-  "active": "k1:gemini-3.5-flash-lite"
+  "active": "k2:gemini-3.5-flash-lite"
  },
  "macroCache": {
   "crypto": {
@@ -92285,13 +92082,23 @@
    "n": 600,
    "invalid": 0,
    "win": 38,
-   "avg": -0.18,
-   "total": -105.73,
-   "pf": 0.74,
-   "maxDD": 107.93,
+   "avg": -0.17,
+   "total": -103.51,
+   "pf": 0.75,
+   "maxDD": 104.58,
    "drawdownBasis": "timestamp-ascending"
   },
   "byVerdict": {
+   "RULES_REJECTED": {
+    "n": 366,
+    "invalid": 0,
+    "win": 42,
+    "avg": -0.08,
+    "total": -30.76,
+    "pf": 0.87,
+    "maxDD": 36.89,
+    "drawdownBasis": "timestamp-ascending"
+   },
    "SHADOW_ONLY": {
     "n": 224,
     "invalid": 0,
@@ -92300,16 +92107,6 @@
     "total": -72.52,
     "pf": 0.57,
     "maxDD": 72.52,
-    "drawdownBasis": "timestamp-ascending"
-   },
-   "RULES_REJECTED": {
-    "n": 366,
-    "invalid": 0,
-    "win": 42,
-    "avg": -0.09,
-    "total": -32.98,
-    "pf": 0.86,
-    "maxDD": 40.24,
     "drawdownBasis": "timestamp-ascending"
    },
    "AI_REJECTED": {
@@ -92359,11 +92156,11 @@
    "no AI": {
     "n": 448,
     "invalid": 0,
-    "win": 39,
+    "win": 40,
     "avg": -0.14,
-    "total": -63.77,
+    "total": -61.55,
     "pf": 0.79,
-    "maxDD": 65.97,
+    "maxDD": 62.62,
     "drawdownBasis": "timestamp-ascending"
    },
    "AI against/WAIT": {
@@ -92409,21 +92206,21 @@
   },
   "byChase": {
    "normal": {
-    "n": 438,
+    "n": 439,
     "invalid": 0,
-    "win": 39,
+    "win": 40,
     "avg": -0.15,
-    "total": -66.25,
-    "pf": 0.77,
-    "maxDD": 68.45,
+    "total": -65.08,
+    "pf": 0.78,
+    "maxDD": 66.15,
     "drawdownBasis": "timestamp-ascending"
    },
    "extended": {
-    "n": 162,
+    "n": 161,
     "invalid": 0,
-    "win": 33,
+    "win": 34,
     "avg": -0.24,
-    "total": -39.48,
+    "total": -38.43,
     "pf": 0.66,
     "maxDD": 45.15,
     "drawdownBasis": "timestamp-ascending"
@@ -92434,10 +92231,10 @@
     "n": 501,
     "invalid": 0,
     "win": 37,
-    "avg": -0.2,
-    "total": -98.4,
+    "avg": -0.19,
+    "total": -96.18,
     "pf": 0.72,
-    "maxDD": 100.6,
+    "maxDD": 97.25,
     "drawdownBasis": "timestamp-ascending"
    },
    "ICHI": {
@@ -92472,6 +92269,26 @@
    }
   },
   "byQuad": {
+   "Q4": {
+    "n": 157,
+    "invalid": 0,
+    "win": 43,
+    "avg": -0.12,
+    "total": -18.56,
+    "pf": 0.81,
+    "maxDD": 31.88,
+    "drawdownBasis": "timestamp-ascending"
+   },
+   "Q2": {
+    "n": 109,
+    "invalid": 0,
+    "win": 34,
+    "avg": -0.21,
+    "total": -22.54,
+    "pf": 0.71,
+    "maxDD": 23.35,
+    "drawdownBasis": "timestamp-ascending"
+   },
    "Q3": {
     "n": 249,
     "invalid": 0,
@@ -92480,16 +92297,6 @@
     "total": -33.82,
     "pf": 0.8,
     "maxDD": 40.26,
-    "drawdownBasis": "timestamp-ascending"
-   },
-   "Q4": {
-    "n": 158,
-    "invalid": 0,
-    "win": 41,
-    "avg": -0.13,
-    "total": -19.97,
-    "pf": 0.8,
-    "maxDD": 35.23,
     "drawdownBasis": "timestamp-ascending"
    },
    "Q1": {
@@ -92501,19 +92308,29 @@
     "pf": 0.56,
     "maxDD": 34.03,
     "drawdownBasis": "timestamp-ascending"
-   },
-   "Q2": {
-    "n": 108,
-    "invalid": 0,
-    "win": 33,
-    "avg": -0.22,
-    "total": -23.35,
-    "pf": 0.7,
-    "maxDD": 23.35,
-    "drawdownBasis": "timestamp-ascending"
    }
   },
   "byHour": {
+   "20Z": {
+    "n": 39,
+    "invalid": 0,
+    "win": 46,
+    "avg": -0.3,
+    "total": -11.71,
+    "pf": 0.48,
+    "maxDD": 12.94,
+    "drawdownBasis": "timestamp-ascending"
+   },
+   "09Z": {
+    "n": 24,
+    "invalid": 0,
+    "win": 50,
+    "avg": -0.13,
+    "total": -3.09,
+    "pf": 0.77,
+    "maxDD": 8.67,
+    "drawdownBasis": "timestamp-ascending"
+   },
    "22Z": {
     "n": 15,
     "invalid": 0,
@@ -92532,16 +92349,6 @@
     "total": 5.38,
     "pf": 1.26,
     "maxDD": 10.34,
-    "drawdownBasis": "timestamp-ascending"
-   },
-   "20Z": {
-    "n": 36,
-    "invalid": 0,
-    "win": 42,
-    "avg": -0.33,
-    "total": -11.97,
-    "pf": 0.47,
-    "maxDD": 12.94,
     "drawdownBasis": "timestamp-ascending"
    },
    "08Z": {
@@ -92595,13 +92402,13 @@
     "drawdownBasis": "timestamp-ascending"
    },
    "16Z": {
-    "n": 62,
+    "n": 61,
     "invalid": 0,
     "win": 34,
-    "avg": -0.24,
-    "total": -15.05,
-    "pf": 0.65,
-    "maxDD": 15.05,
+    "avg": -0.23,
+    "total": -14.02,
+    "pf": 0.67,
+    "maxDD": 14.02,
     "drawdownBasis": "timestamp-ascending"
    },
    "13Z": {
@@ -92612,16 +92419,6 @@
     "total": -11.04,
     "pf": 0.36,
     "maxDD": 11.04,
-    "drawdownBasis": "timestamp-ascending"
-   },
-   "09Z": {
-    "n": 24,
-    "invalid": 0,
-    "win": 46,
-    "avg": -0.21,
-    "total": -4.95,
-    "pf": 0.65,
-    "maxDD": 9.55,
     "drawdownBasis": "timestamp-ascending"
    },
    "14Z": {
@@ -92665,13 +92462,13 @@
     "drawdownBasis": "timestamp-ascending"
    },
    "07Z": {
-    "n": 15,
+    "n": 14,
     "invalid": 0,
-    "win": 27,
-    "avg": -0.65,
-    "total": -9.7,
-    "pf": 0.21,
-    "maxDD": 9.7,
+    "win": 29,
+    "avg": -0.6,
+    "total": -8.43,
+    "pf": 0.24,
+    "maxDD": 8.43,
     "drawdownBasis": "timestamp-ascending"
    },
    "05Z": {
@@ -92705,12 +92502,12 @@
     "drawdownBasis": "timestamp-ascending"
    },
    "06Z": {
-    "n": 16,
+    "n": 15,
     "invalid": 0,
-    "win": 25,
-    "avg": -0.29,
-    "total": -4.72,
-    "pf": 0.64,
+    "win": 20,
+    "avg": -0.46,
+    "total": -6.92,
+    "pf": 0.48,
     "maxDD": 7.84,
     "drawdownBasis": "timestamp-ascending"
    },
@@ -92755,7 +92552,7 @@
     "drawdownBasis": "timestamp-ascending"
    }
   },
-  "open": 142,
+  "open": 139,
   "dupSkipped": 1418
  },
  "shadowDup": 1418,
@@ -92796,7 +92593,7 @@
    },
    "note": "skill>0 = judge beats the base rate; well-calibrated when pred≈real per bucket"
   },
-  "asOf": "2026-12-23T02:52:25.460Z"
+  "asOf": "2026-12-23T03:01:29.321Z"
  },
  "shadowIndep": {
   "n": 600,
@@ -92810,21 +92607,21 @@
   "clusterStats": {
    "n": 33,
    "invalid": 0,
-   "win": 39,
-   "avg": -0.08,
-   "total": -2.51,
-   "pf": 0.81,
-   "maxDD": 7.46,
+   "win": 42,
+   "avg": -0.06,
+   "total": -2.11,
+   "pf": 0.84,
+   "maxDD": 7.32,
    "drawdownBasis": "timestamp-ascending"
   },
   "tradeStats": {
    "n": 600,
    "invalid": 0,
    "win": 38,
-   "avg": -0.18,
-   "total": -105.73,
-   "pf": 0.74,
-   "maxDD": 107.93,
+   "avg": -0.17,
+   "total": -103.51,
+   "pf": 0.75,
+   "maxDD": 104.58,
    "drawdownBasis": "timestamp-ascending"
   },
   "weighting": {
@@ -92838,27 +92635,27 @@
   "days": [
    {
     "day": "2026-12-22",
-    "long": 28,
+    "long": 31,
     "short": 36,
-    "n": 64,
+    "n": 67,
     "invalid": 0,
-    "win": 16,
-    "avg": -0.8,
-    "total": -51.41,
+    "win": 19,
+    "avg": -0.76,
+    "total": -51.15,
     "pf": 0.17,
     "maxDD": 51.41,
     "drawdownBasis": "timestamp-ascending"
    },
    {
     "day": "2026-12-21",
-    "long": 13,
+    "long": 14,
     "short": 42,
-    "n": 55,
+    "n": 56,
     "invalid": 0,
-    "win": 27,
-    "avg": -0.39,
-    "total": -21.4,
-    "pf": 0.48,
+    "win": 29,
+    "avg": -0.37,
+    "total": -20.59,
+    "pf": 0.5,
     "maxDD": 22.77,
     "drawdownBasis": "timestamp-ascending"
    },
@@ -92929,15 +92726,15 @@
    },
    {
     "day": "2026-12-15",
-    "long": 29,
+    "long": 26,
     "short": 25,
-    "n": 54,
+    "n": 51,
     "invalid": 0,
-    "win": 28,
-    "avg": -0.45,
-    "total": -24.53,
-    "pf": 0.42,
-    "maxDD": 30.38,
+    "win": 27,
+    "avg": -0.48,
+    "total": -24.41,
+    "pf": 0.39,
+    "maxDD": 28.06,
     "drawdownBasis": "timestamp-ascending"
    },
    {
@@ -92994,14 +92791,14 @@
    },
    {
     "day": "2026-12-10",
-    "long": 4,
+    "long": 3,
     "short": 4,
-    "n": 8,
+    "n": 7,
     "invalid": 0,
-    "win": 63,
-    "avg": 0.25,
-    "total": 1.98,
-    "pf": 1.81,
+    "win": 71,
+    "avg": 0.43,
+    "total": 3.01,
+    "pf": 3.12,
     "maxDD": 1.03,
     "drawdownBasis": "timestamp-ascending"
    },
@@ -93028,9 +92825,9 @@
    },
    {
     "k": "2026-12-22 LONG",
-    "n": 28,
-    "rr": -0.6192857142857143,
-    "win": 18
+    "n": 31,
+    "rr": -0.5509677419354839,
+    "win": 26
    },
    {
     "k": "2026-12-21 SHORT",
@@ -93040,9 +92837,9 @@
    },
    {
     "k": "2026-12-21 LONG",
-    "n": 13,
-    "rr": -0.7315384615384614,
-    "win": 15
+    "n": 14,
+    "rr": -0.6214285714285713,
+    "win": 21
    },
    {
     "k": "2026-12-20 SHORT",
@@ -95424,7 +95221,7 @@
    "side": "SHORT"
   },
   "SHIBUSDT|1H|ICHI": {
-   "t": 1797634800000,
+   "t": 1797991200000,
    "side": "LONG"
   },
   "WETUSDT|1H|ICHI": {
@@ -96036,24 +95833,24 @@
    "side": "LONG"
   }
  },
- "cooldownSkipped": 28742,
+ "cooldownSkipped": 28749,
  "altExits": {
   "note": "paired shadow A/B of exit variants on the same trades (v111): BE after T1 / 3×ATR chandelier vs base — decision only after ≥100 pairs",
   "beAfterT1": {
    "n": 607,
-   "avgBase": -0.178,
-   "avgAlt": -0.16,
-   "diff": 0.019,
-   "se": 0.01,
-   "t": 1.79
+   "avgBase": -0.175,
+   "avgAlt": -0.154,
+   "diff": 0.021,
+   "se": 0.011,
+   "t": 1.99
   },
   "trail3atr": {
    "n": 607,
-   "avgBase": -0.178,
-   "avgAlt": -0.145,
-   "diff": 0.033,
+   "avgBase": -0.175,
+   "avgAlt": -0.138,
+   "diff": 0.036,
    "se": 0.018,
-   "t": 1.91
+   "t": 2.04
   }
  },
  "aiTextStripped": 36,
@@ -96065,16 +95862,16 @@
  "cumR": 10.23,
  "cumUSD": 98.23,
  "filterReport": {
-  "generatedAt": "2026-12-23T02:52:25.460Z",
+  "generatedAt": "2026-12-23T03:01:29.321Z",
   "minClusters": 20,
   "week": {
    "AI judge (keep only agree)": {
     "all": {
-     "n": 146,
-     "clusters": 15,
-     "avg": -0.243,
-     "clAvg": -0.22,
-     "sum": -35.45
+     "n": 145,
+     "clusters": 14,
+     "avg": -0.251,
+     "clAvg": -0.303,
+     "sum": -36.39
     },
     "kept": {
      "n": 0,
@@ -96083,14 +95880,14 @@
      "sum": 0
     },
     "dropped": {
-     "n": 146,
-     "clusters": 15,
-     "avg": -0.243,
-     "clAvg": -0.22,
-     "sum": -35.45
+     "n": 145,
+     "clusters": 14,
+     "avg": -0.251,
+     "clAvg": -0.303,
+     "sum": -36.39
     },
     "verdict": "inconclusive",
-    "why": "need ≥20 clusters on both arms (have 0/15)"
+    "why": "need ≥20 clusters on both arms (have 0/14)"
    },
    "AI size: drop HALF-size calls": {
     "all": {
@@ -96116,118 +95913,118 @@
    },
    "vol forecast: drop hot days (HAR-RV)": {
     "all": {
-     "n": 549,
+     "n": 551,
      "clusters": 16,
-     "avg": -0.139,
-     "clAvg": -0.209,
-     "sum": -76.04
+     "avg": -0.136,
+     "clAvg": -0.193,
+     "sum": -74.82
     },
     "kept": {
-     "n": 428,
+     "n": 429,
      "clusters": 16,
-     "avg": -0.137,
-     "clAvg": -0.198,
-     "sum": -58.59
+     "avg": -0.136,
+     "clAvg": -0.189,
+     "sum": -58.18
     },
     "dropped": {
-     "n": 121,
+     "n": 122,
      "clusters": 15,
-     "avg": -0.144,
-     "clAvg": -0.086,
-     "sum": -17.45
+     "avg": -0.136,
+     "clAvg": -0.021,
+     "sum": -16.64
     },
     "verdict": "inconclusive",
     "why": "need ≥20 clusters on both arms (have 16/15)"
    },
    "ADX < 30": {
     "all": {
-     "n": 555,
+     "n": 557,
      "clusters": 16,
-     "avg": -0.142,
-     "clAvg": -0.217,
-     "sum": -79
+     "avg": -0.14,
+     "clAvg": -0.201,
+     "sum": -77.78
     },
     "kept": {
-     "n": 319,
+     "n": 320,
      "clusters": 16,
      "avg": -0.032,
-     "clAvg": -0.08,
-     "sum": -10.34
+     "clAvg": -0.075,
+     "sum": -10.26
     },
     "dropped": {
-     "n": 236,
+     "n": 237,
      "clusters": 16,
-     "avg": -0.291,
-     "clAvg": -0.287,
-     "sum": -68.66
+     "avg": -0.285,
+     "clAvg": -0.227,
+     "sum": -67.52
     },
     "verdict": "inconclusive",
     "why": "need ≥20 clusters on both arms (have 16/16)"
    },
    "HTF aligned": {
     "all": {
-     "n": 555,
+     "n": 557,
      "clusters": 16,
-     "avg": -0.142,
-     "clAvg": -0.217,
-     "sum": -79
+     "avg": -0.14,
+     "clAvg": -0.201,
+     "sum": -77.78
     },
     "kept": {
-     "n": 284,
+     "n": 283,
      "clusters": 16,
-     "avg": -0.185,
-     "clAvg": -0.272,
-     "sum": -52.59
+     "avg": -0.182,
+     "clAvg": -0.262,
+     "sum": -51.63
     },
     "dropped": {
-     "n": 271,
+     "n": 274,
      "clusters": 16,
-     "avg": -0.097,
-     "clAvg": -0.073,
-     "sum": -26.41
+     "avg": -0.095,
+     "clAvg": -0.058,
+     "sum": -26.15
     },
     "verdict": "inconclusive",
     "why": "need ≥20 clusters on both arms (have 16/16)"
    },
    "exclude Q4": {
     "all": {
-     "n": 558,
+     "n": 560,
      "clusters": 16,
-     "avg": -0.147,
-     "clAvg": -0.222,
-     "sum": -82.17
+     "avg": -0.145,
+     "clAvg": -0.206,
+     "sum": -80.95
     },
     "kept": {
-     "n": 420,
+     "n": 419,
      "clusters": 16,
-     "avg": -0.18,
-     "clAvg": -0.203,
-     "sum": -75.41
+     "avg": -0.178,
+     "clAvg": -0.189,
+     "sum": -74.45
     },
     "dropped": {
-     "n": 138,
+     "n": 141,
      "clusters": 16,
-     "avg": -0.049,
-     "clAvg": 0.142,
-     "sum": -6.76
+     "avg": -0.046,
+     "clAvg": 0.157,
+     "sum": -6.5
     },
     "verdict": "inconclusive",
     "why": "need ≥20 clusters on both arms (have 16/16)"
    },
    "no extended entries": {
     "all": {
-     "n": 558,
+     "n": 560,
      "clusters": 16,
-     "avg": -0.147,
-     "clAvg": -0.222,
-     "sum": -82.17
+     "avg": -0.145,
+     "clAvg": -0.206,
+     "sum": -80.95
     },
     "kept": {
-     "n": 403,
+     "n": 405,
      "clusters": 16,
-     "avg": -0.113,
-     "clAvg": -0.155,
-     "sum": -45.64
+     "avg": -0.11,
+     "clAvg": -0.142,
+     "sum": -44.42
     },
     "dropped": {
      "n": 155,
@@ -96241,50 +96038,50 @@
    },
    "setup score ≥4": {
     "all": {
-     "n": 547,
+     "n": 549,
      "clusters": 16,
-     "avg": -0.139,
-     "clAvg": -0.216,
-     "sum": -76.08
+     "avg": -0.136,
+     "clAvg": -0.2,
+     "sum": -74.86
     },
     "kept": {
-     "n": 334,
+     "n": 333,
      "clusters": 16,
-     "avg": -0.186,
-     "clAvg": -0.313,
-     "sum": -62.16
+     "avg": -0.184,
+     "clAvg": -0.304,
+     "sum": -61.2
     },
     "dropped": {
-     "n": 213,
+     "n": 216,
      "clusters": 16,
-     "avg": -0.065,
-     "clAvg": -0.032,
-     "sum": -13.92
+     "avg": -0.063,
+     "clAvg": -0.009,
+     "sum": -13.66
     },
     "verdict": "inconclusive",
     "why": "need ≥20 clusters on both arms (have 16/16)"
    },
    "setup score ≥5": {
     "all": {
-     "n": 547,
+     "n": 549,
      "clusters": 16,
-     "avg": -0.139,
-     "clAvg": -0.216,
-     "sum": -76.08
+     "avg": -0.136,
+     "clAvg": -0.2,
+     "sum": -74.86
     },
     "kept": {
      "n": 172,
      "clusters": 16,
-     "avg": -0.182,
-     "clAvg": -0.261,
-     "sum": -31.39
+     "avg": -0.183,
+     "clAvg": -0.244,
+     "sum": -31.52
     },
     "dropped": {
-     "n": 375,
+     "n": 377,
      "clusters": 16,
-     "avg": -0.119,
-     "clAvg": -0.178,
-     "sum": -44.69
+     "avg": -0.115,
+     "clAvg": -0.161,
+     "sum": -43.34
     },
     "verdict": "inconclusive",
     "why": "need ≥20 clusters on both arms (have 16/16)"
@@ -96401,11 +96198,11 @@
    },
    "flow: funding aligned (contrarian)": {
     "all": {
-     "n": 237,
+     "n": 238,
      "clusters": 16,
-     "avg": -0.107,
-     "clAvg": -0.164,
-     "sum": -25.38
+     "avg": -0.103,
+     "clAvg": -0.15,
+     "sum": -24.57
     },
     "kept": {
      "n": 125,
@@ -96415,89 +96212,89 @@
      "sum": -18.6
     },
     "dropped": {
-     "n": 112,
+     "n": 113,
      "clusters": 16,
-     "avg": -0.061,
-     "clAvg": -0.228,
-     "sum": -6.78
+     "avg": -0.053,
+     "clAvg": -0.197,
+     "sum": -5.97
     },
     "verdict": "inconclusive",
     "why": "need ≥20 clusters on both arms (have 16/16)"
    },
    "flow: crowd L/S aligned (contrarian)": {
     "all": {
-     "n": 487,
+     "n": 489,
      "clusters": 16,
-     "avg": -0.164,
-     "clAvg": -0.225,
-     "sum": -79.7
+     "avg": -0.16,
+     "clAvg": -0.208,
+     "sum": -78.48
     },
     "kept": {
      "n": 264,
-     "clusters": 15,
-     "avg": -0.267,
-     "clAvg": -0.28,
-     "sum": -70.38
+     "clusters": 16,
+     "avg": -0.259,
+     "clAvg": -0.208,
+     "sum": -68.48
     },
     "dropped": {
-     "n": 223,
+     "n": 225,
      "clusters": 15,
-     "avg": -0.042,
-     "clAvg": -0.014,
-     "sum": -9.32
+     "avg": -0.044,
+     "clAvg": -0.008,
+     "sum": -10
     },
     "verdict": "inconclusive",
-    "why": "need ≥20 clusters on both arms (have 15/15)"
+    "why": "need ≥20 clusters on both arms (have 16/15)"
    },
    "flow: OI rising 1h": {
     "all": {
-     "n": 541,
+     "n": 543,
      "clusters": 16,
-     "avg": -0.134,
-     "clAvg": -0.196,
-     "sum": -72.69
+     "avg": -0.132,
+     "clAvg": -0.181,
+     "sum": -71.47
     },
     "kept": {
-     "n": 230,
+     "n": 233,
      "clusters": 16,
-     "avg": -0.14,
-     "clAvg": -0.223,
-     "sum": -32.29
+     "avg": -0.138,
+     "clAvg": -0.205,
+     "sum": -32.16
     },
     "dropped": {
-     "n": 311,
+     "n": 310,
      "clusters": 16,
-     "avg": -0.13,
-     "clAvg": -0.166,
-     "sum": -40.4
+     "avg": -0.127,
+     "clAvg": -0.163,
+     "sum": -39.31
     },
     "verdict": "inconclusive",
     "why": "need ≥20 clusters on both arms (have 16/16)"
    },
    "flow: taker 1h aligned": {
     "all": {
-     "n": 227,
+     "n": 229,
      "clusters": 16,
-     "avg": -0.123,
-     "clAvg": -0.136,
-     "sum": -27.86
+     "avg": -0.118,
+     "clAvg": -0.11,
+     "sum": -26.96
     },
     "kept": {
-     "n": 156,
+     "n": 157,
      "clusters": 16,
-     "avg": -0.107,
-     "clAvg": -0.184,
-     "sum": -16.65
+     "avg": -0.101,
+     "clAvg": -0.163,
+     "sum": -15.84
     },
     "dropped": {
-     "n": 71,
-     "clusters": 14,
-     "avg": -0.158,
-     "clAvg": -0.043,
-     "sum": -11.21
+     "n": 72,
+     "clusters": 15,
+     "avg": -0.154,
+     "clAvg": -0.034,
+     "sum": -11.12
     },
     "verdict": "inconclusive",
-    "why": "need ≥20 clusters on both arms (have 16/14)"
+    "why": "need ≥20 clusters on both arms (have 16/15)"
    },
    "session: exclude 16:00 UTC candle": {
     "all": {
@@ -96601,23 +96398,23 @@
     "all": {
      "n": 591,
      "clusters": 18,
-     "avg": -0.169,
-     "clAvg": -0.26,
-     "sum": -99.6
+     "avg": -0.165,
+     "clAvg": -0.252,
+     "sum": -97.38
     },
     "kept": {
-     "n": 458,
+     "n": 459,
      "clusters": 18,
-     "avg": -0.159,
-     "clAvg": -0.248,
-     "sum": -72.63
+     "avg": -0.16,
+     "clAvg": -0.252,
+     "sum": -73.3
     },
     "dropped": {
-     "n": 133,
+     "n": 132,
      "clusters": 16,
-     "avg": -0.203,
-     "clAvg": -0.13,
-     "sum": -26.97
+     "avg": -0.182,
+     "clAvg": -0.066,
+     "sum": -24.08
     },
     "verdict": "inconclusive",
     "why": "need ≥20 clusters on both arms (have 18/16)"
@@ -96626,23 +96423,23 @@
     "all": {
      "n": 597,
      "clusters": 18,
-     "avg": -0.172,
-     "clAvg": -0.268,
-     "sum": -102.56
+     "avg": -0.168,
+     "clAvg": -0.26,
+     "sum": -100.34
     },
     "kept": {
      "n": 339,
      "clusters": 18,
-     "avg": -0.042,
-     "clAvg": -0.109,
-     "sum": -14.25
+     "avg": -0.048,
+     "clAvg": -0.127,
+     "sum": -16.37
     },
     "dropped": {
      "n": 258,
      "clusters": 18,
-     "avg": -0.342,
-     "clAvg": -0.367,
-     "sum": -88.31
+     "avg": -0.325,
+     "clAvg": -0.335,
+     "sum": -83.97
     },
     "verdict": "inconclusive",
     "why": "need ≥20 clusters on both arms (have 18/18)"
@@ -96651,23 +96448,23 @@
     "all": {
      "n": 597,
      "clusters": 18,
-     "avg": -0.172,
-     "clAvg": -0.268,
-     "sum": -102.56
+     "avg": -0.168,
+     "clAvg": -0.26,
+     "sum": -100.34
     },
     "kept": {
-     "n": 300,
+     "n": 301,
      "clusters": 18,
-     "avg": -0.21,
-     "clAvg": -0.35,
-     "sum": -62.94
+     "avg": -0.206,
+     "clAvg": -0.338,
+     "sum": -62.13
     },
     "dropped": {
-     "n": 297,
+     "n": 296,
      "clusters": 18,
-     "avg": -0.133,
-     "clAvg": -0.109,
-     "sum": -39.62
+     "avg": -0.129,
+     "clAvg": -0.102,
+     "sum": -38.21
     },
     "verdict": "inconclusive",
     "why": "need ≥20 clusters on both arms (have 18/18)"
@@ -96676,23 +96473,23 @@
     "all": {
      "n": 600,
      "clusters": 18,
-     "avg": -0.176,
-     "clAvg": -0.272,
-     "sum": -105.73
+     "avg": -0.173,
+     "clAvg": -0.264,
+     "sum": -103.51
     },
     "kept": {
-     "n": 442,
+     "n": 443,
      "clusters": 18,
-     "avg": -0.194,
-     "clAvg": -0.254,
-     "sum": -85.76
+     "avg": -0.192,
+     "clAvg": -0.243,
+     "sum": -84.95
     },
     "dropped": {
-     "n": 158,
+     "n": 157,
      "clusters": 18,
-     "avg": -0.126,
-     "clAvg": 0.033,
-     "sum": -19.97
+     "avg": -0.118,
+     "clAvg": 0.038,
+     "sum": -18.56
     },
     "verdict": "inconclusive",
     "why": "need ≥20 clusters on both arms (have 18/18)"
@@ -96701,23 +96498,23 @@
     "all": {
      "n": 600,
      "clusters": 18,
-     "avg": -0.176,
-     "clAvg": -0.272,
-     "sum": -105.73
+     "avg": -0.173,
+     "clAvg": -0.264,
+     "sum": -103.51
     },
     "kept": {
-     "n": 438,
+     "n": 439,
      "clusters": 18,
-     "avg": -0.151,
-     "clAvg": -0.214,
-     "sum": -66.25
+     "avg": -0.148,
+     "clAvg": -0.21,
+     "sum": -65.08
     },
     "dropped": {
-     "n": 162,
+     "n": 161,
      "clusters": 17,
-     "avg": -0.244,
-     "clAvg": -0.371,
-     "sum": -39.48
+     "avg": -0.239,
+     "clAvg": -0.368,
+     "sum": -38.43
     },
     "verdict": "inconclusive",
     "why": "need ≥20 clusters on both arms (have 18/17)"
@@ -96726,23 +96523,23 @@
     "all": {
      "n": 589,
      "clusters": 18,
-     "avg": -0.169,
-     "clAvg": -0.266,
-     "sum": -99.64
+     "avg": -0.165,
+     "clAvg": -0.258,
+     "sum": -97.42
     },
     "kept": {
-     "n": 360,
+     "n": 359,
      "clusters": 18,
-     "avg": -0.206,
-     "clAvg": -0.349,
-     "sum": -74.03
+     "avg": -0.207,
+     "clAvg": -0.353,
+     "sum": -74.37
     },
     "dropped": {
-     "n": 229,
+     "n": 230,
      "clusters": 18,
-     "avg": -0.112,
-     "clAvg": -0.065,
-     "sum": -25.61
+     "avg": -0.1,
+     "clAvg": -0.043,
+     "sum": -23.05
     },
     "verdict": "inconclusive",
     "why": "need ≥20 clusters on both arms (have 18/18)"
@@ -96751,23 +96548,23 @@
     "all": {
      "n": 589,
      "clusters": 18,
-     "avg": -0.169,
-     "clAvg": -0.266,
-     "sum": -99.64
+     "avg": -0.165,
+     "clAvg": -0.258,
+     "sum": -97.42
     },
     "kept": {
      "n": 187,
      "clusters": 18,
-     "avg": -0.199,
-     "clAvg": -0.308,
-     "sum": -37.23
+     "avg": -0.189,
+     "clAvg": -0.286,
+     "sum": -35.37
     },
     "dropped": {
      "n": 402,
      "clusters": 18,
-     "avg": -0.155,
-     "clAvg": -0.228,
-     "sum": -62.41
+     "avg": -0.154,
+     "clAvg": -0.225,
+     "sum": -62.05
     },
     "verdict": "inconclusive",
     "why": "need ≥20 clusters on both arms (have 18/18)"
@@ -96884,103 +96681,103 @@
    },
    "flow: funding aligned (contrarian)": {
     "all": {
-     "n": 254,
+     "n": 252,
      "clusters": 18,
-     "avg": -0.101,
-     "clAvg": -0.122,
-     "sum": -25.76
+     "avg": -0.099,
+     "clAvg": -0.123,
+     "sum": -25.07
     },
     "kept": {
-     "n": 133,
+     "n": 130,
      "clusters": 17,
-     "avg": -0.178,
-     "clAvg": -0.07,
-     "sum": -23.61
+     "avg": -0.183,
+     "clAvg": -0.094,
+     "sum": -23.73
     },
     "dropped": {
-     "n": 121,
+     "n": 122,
      "clusters": 18,
-     "avg": -0.018,
-     "clAvg": -0.114,
-     "sum": -2.15
+     "avg": -0.011,
+     "clAvg": -0.087,
+     "sum": -1.34
     },
     "verdict": "inconclusive",
     "why": "need ≥20 clusters on both arms (have 17/18)"
    },
    "flow: crowd L/S aligned (contrarian)": {
     "all": {
-     "n": 518,
+     "n": 520,
      "clusters": 18,
      "avg": -0.19,
-     "clAvg": -0.288,
-     "sum": -98.66
+     "clAvg": -0.283,
+     "sum": -98.74
     },
     "kept": {
-     "n": 278,
-     "clusters": 17,
-     "avg": -0.288,
-     "clAvg": -0.347,
-     "sum": -79.99
+     "n": 279,
+     "clusters": 18,
+     "avg": -0.284,
+     "clAvg": -0.282,
+     "sum": -79.18
     },
     "dropped": {
-     "n": 240,
+     "n": 241,
      "clusters": 17,
-     "avg": -0.078,
-     "clAvg": -0.021,
-     "sum": -18.67
+     "avg": -0.081,
+     "clAvg": -0.024,
+     "sum": -19.56
     },
     "verdict": "inconclusive",
-    "why": "need ≥20 clusters on both arms (have 17/17)"
+    "why": "need ≥20 clusters on both arms (have 18/17)"
    },
    "flow: OI rising 1h": {
     "all": {
-     "n": 581,
+     "n": 582,
      "clusters": 18,
-     "avg": -0.161,
-     "clAvg": -0.245,
-     "sum": -93.49
+     "avg": -0.159,
+     "clAvg": -0.238,
+     "sum": -92.54
     },
     "kept": {
-     "n": 250,
+     "n": 252,
      "clusters": 18,
-     "avg": -0.178,
-     "clAvg": -0.291,
-     "sum": -44.47
+     "avg": -0.177,
+     "clAvg": -0.283,
+     "sum": -44.55
     },
     "dropped": {
-     "n": 331,
+     "n": 330,
      "clusters": 18,
-     "avg": -0.148,
-     "clAvg": -0.223,
-     "sum": -49.02
+     "avg": -0.145,
+     "clAvg": -0.222,
+     "sum": -47.99
     },
     "verdict": "inconclusive",
     "why": "need ≥20 clusters on both arms (have 18/18)"
    },
    "flow: taker 1h aligned": {
     "all": {
-     "n": 243,
+     "n": 244,
      "clusters": 18,
-     "avg": -0.156,
-     "clAvg": -0.198,
-     "sum": -37.89
+     "avg": -0.147,
+     "clAvg": -0.174,
+     "sum": -35.94
     },
     "kept": {
      "n": 167,
      "clusters": 18,
-     "avg": -0.127,
-     "clAvg": -0.231,
-     "sum": -21.14
+     "avg": -0.115,
+     "clAvg": -0.214,
+     "sum": -19.28
     },
     "dropped": {
-     "n": 76,
-     "clusters": 16,
-     "avg": -0.22,
-     "clAvg": -0.174,
-     "sum": -16.75
+     "n": 77,
+     "clusters": 17,
+     "avg": -0.216,
+     "clAvg": -0.158,
+     "sum": -16.66
     },
     "verdict": "inconclusive",
-    "why": "need ≥20 clusters on both arms (have 18/16)"
+    "why": "need ≥20 clusters on both arms (have 18/17)"
    },
    "session: exclude 16:00 UTC candle": {
     "all": {
@@ -97033,7 +96830,7 @@
     "why": "need ≥20 clusters on both arms (have 15/17)"
    }
   },
-  "weekN": 558,
+  "weekN": 560,
   "allN": 600,
   "note": "clustered by UTC day × side; verdicts are suggestions — change config only after a KEEP/DROP verdict repeats on two consecutive weekly reports"
  },
@@ -97088,22 +96885,22 @@
   }
  },
  "funnel": {
-  "at": "2026-12-23T02:52:25.451Z",
+  "at": "2026-12-23T03:01:29.313Z",
   "pairs": 186,
   "dataOk": 186,
   "dataFail": 0,
   "noPacket": 1,
   "rawNoms": 27,
   "chaseShadow": 5,
-  "seenSkipped": 20,
+  "seenSkipped": 18,
   "cooldownSkipped": 7,
-  "candidates": 0,
-  "deepPicked": 0,
+  "candidates": 2,
+  "deepPicked": 2,
   "deepDataFail": 0,
-  "labRejected": 0,
+  "labRejected": 1,
   "rulesRejected": 0,
   "htfRejected": 0,
-  "shadowOnly": 0,
+  "shadowOnly": 1,
   "aiRejected": 0,
   "published": 0,
   "activeNotOpened": 0,
@@ -97113,31 +96910,6 @@
   "shadowDeferred": 0
  },
  "funnelHistory": [
-  {
-   "at": "2026-12-22T15:46:01.443Z",
-   "pairs": 186,
-   "dataOk": 186,
-   "dataFail": 0,
-   "noPacket": 1,
-   "rawNoms": 19,
-   "chaseShadow": 9,
-   "seenSkipped": 11,
-   "cooldownSkipped": 7,
-   "candidates": 1,
-   "deepPicked": 1,
-   "deepDataFail": 0,
-   "labRejected": 0,
-   "rulesRejected": 1,
-   "htfRejected": 0,
-   "shadowOnly": 0,
-   "aiRejected": 0,
-   "published": 0,
-   "activeNotOpened": 0,
-   "paperOpened": 0,
-   "timeSkipped": 0,
-   "retried": 0,
-   "shadowDeferred": 0
-  },
   {
    "at": "2026-12-22T16:03:50.364Z",
    "pairs": 186,
@@ -98312,6 +98084,31 @@
    "timeSkipped": 0,
    "retried": 0,
    "shadowDeferred": 0
+  },
+  {
+   "at": "2026-12-23T03:01:29.313Z",
+   "pairs": 186,
+   "dataOk": 186,
+   "dataFail": 0,
+   "noPacket": 1,
+   "rawNoms": 27,
+   "chaseShadow": 5,
+   "seenSkipped": 18,
+   "cooldownSkipped": 7,
+   "candidates": 2,
+   "deepPicked": 2,
+   "deepDataFail": 0,
+   "labRejected": 1,
+   "rulesRejected": 0,
+   "htfRejected": 0,
+   "shadowOnly": 1,
+   "aiRejected": 0,
+   "published": 0,
+   "activeNotOpened": 0,
+   "paperOpened": 0,
+   "timeSkipped": 0,
+   "retried": 0,
+   "shadowDeferred": 0
   }
  ],
  "coverage": {
@@ -98359,1083 +98156,1083 @@
  "allCryptos": [
   {
    "sym": "BTCUSDT",
-   "usd": 9313368966
+   "usd": 9422207484
   },
   {
    "sym": "ETHUSDT",
-   "usd": 8035179308
+   "usd": 8125470736
   },
   {
    "sym": "ZECUSDT",
-   "usd": 2239364389
+   "usd": 2282643997
   },
   {
    "sym": "SOLUSDT",
-   "usd": 870485192
+   "usd": 879560724
   },
   {
    "sym": "INITUSDT",
-   "usd": 358783331
+   "usd": 371935123
   },
   {
    "sym": "XRPUSDT",
-   "usd": 273967778
+   "usd": 276074001
   },
   {
    "sym": "DOGEUSDT",
-   "usd": 225906455
+   "usd": 227395560
   },
   {
    "sym": "HYPEUSDT",
-   "usd": 222032578
+   "usd": 222453169
   },
   {
    "sym": "HOMEUSDT",
-   "usd": 219272537
+   "usd": 222401010
   },
   {
    "sym": "STRKUSDT",
-   "usd": 206216628
+   "usd": 206859111
   },
   {
    "sym": "WLDUSDT",
-   "usd": 153022976
+   "usd": 153585285
   },
   {
    "sym": "PEPEUSDT",
-   "usd": 126388084
+   "usd": 126721344
   },
   {
    "sym": "BTWUSDT",
-   "usd": 97564937
+   "usd": 95262408
   },
   {
    "sym": "NEARUSDT",
-   "usd": 90998819
+   "usd": 92160860
   },
   {
    "sym": "TRUMPUSDT",
-   "usd": 57846003
+   "usd": 58169680
   },
   {
    "sym": "ONDOUSDT",
-   "usd": 54764873
+   "usd": 55447309
   },
   {
    "sym": "ENAUSDT",
-   "usd": 46120921
+   "usd": 46692677
   },
   {
    "sym": "UNIUSDT",
-   "usd": 45995353
-  },
-  {
-   "sym": "SUIUSDT",
-   "usd": 44194539
+   "usd": 46426789
   },
   {
    "sym": "PUMPUSDT",
-   "usd": 43790106
+   "usd": 45306941
+  },
+  {
+   "sym": "SUIUSDT",
+   "usd": 44669856
   },
   {
    "sym": "BCHUSDT",
-   "usd": 42762737
+   "usd": 42967424
   },
   {
    "sym": "FILUSDT",
-   "usd": 40665349
+   "usd": 41289157
   },
   {
    "sym": "LTCUSDT",
-   "usd": 39732773
-  },
-  {
-   "sym": "RIVERUSDT",
-   "usd": 38660375
+   "usd": 39874790
   },
   {
    "sym": "BNBUSDT",
-   "usd": 38242798
+   "usd": 38441587
+  },
+  {
+   "sym": "RIVERUSDT",
+   "usd": 38407949
   },
   {
    "sym": "ADAUSDT",
-   "usd": 35667144
+   "usd": 36058234
   },
   {
    "sym": "LINKUSDT",
-   "usd": 35059083
+   "usd": 35214958
   },
   {
    "sym": "OUSDT",
-   "usd": 27539575
+   "usd": 27149490
   },
   {
    "sym": "AAVEUSDT",
-   "usd": 26832650
+   "usd": 27088204
   },
   {
    "sym": "LITUSDT",
-   "usd": 24010088
+   "usd": 24084495
   },
   {
    "sym": "TAOUSDT",
-   "usd": 22207376
+   "usd": 22373910
   },
   {
    "sym": "ARBUSDT",
-   "usd": 20140427
+   "usd": 20432670
   },
   {
    "sym": "AVAXUSDT",
-   "usd": 19817081
+   "usd": 19957830
   },
   {
    "sym": "ALGOUSDT",
-   "usd": 19652711
+   "usd": 19675629
   },
   {
    "sym": "OKBUSDT",
-   "usd": 19452635
+   "usd": 19436720
   },
   {
    "sym": "MMTUSDT",
-   "usd": 18826559
+   "usd": 18720461
   },
   {
    "sym": "VVVUSDT",
-   "usd": 17948364
+   "usd": 17921118
   },
   {
    "sym": "EDGEUSDT",
-   "usd": 17262265
+   "usd": 17294081
   },
   {
    "sym": "MEMEUSDT",
-   "usd": 16020399
+   "usd": 16038925
   },
   {
    "sym": "INJUSDT",
-   "usd": 12226816
+   "usd": 12375717
   },
   {
    "sym": "PONSUSDT",
-   "usd": 11576600
+   "usd": 11659620
   },
   {
    "sym": "DOTUSDT",
-   "usd": 11560376
+   "usd": 11627059
   },
   {
    "sym": "XPLUSDT",
-   "usd": 11396048
+   "usd": 11516452
   },
   {
    "sym": "OPUSDT",
-   "usd": 10618145
+   "usd": 10709998
   },
   {
    "sym": "XLMUSDT",
-   "usd": 10369688
+   "usd": 10421187
   },
   {
    "sym": "EDENUSDT",
-   "usd": 9915655
+   "usd": 9990563
   },
   {
    "sym": "WLFIUSDT",
-   "usd": 9046386
+   "usd": 9092864
   },
   {
    "sym": "TRXUSDT",
-   "usd": 8762237
+   "usd": 9022382
   },
   {
    "sym": "SHIBUSDT",
-   "usd": 8170449
+   "usd": 8257187
   },
   {
    "sym": "RESOLVUSDT",
-   "usd": 7922333
+   "usd": 7939512
   },
   {
    "sym": "LAYERUSDT",
-   "usd": 7632594
+   "usd": 7648068
   },
   {
    "sym": "ETCUSDT",
-   "usd": 6882213
+   "usd": 6885927
   },
   {
    "sym": "DASHUSDT",
-   "usd": 6675100
+   "usd": 6706384
   },
   {
    "sym": "HBARUSDT",
-   "usd": 6313946
+   "usd": 6368237
   },
   {
    "sym": "KATUSDT",
-   "usd": 6221357
+   "usd": 6180541
   },
   {
    "sym": "GRASSUSDT",
-   "usd": 5898578
+   "usd": 5941620
   },
   {
    "sym": "MONUSDT",
-   "usd": 5858563
+   "usd": 5869772
   },
   {
    "sym": "PENGUUSDT",
-   "usd": 5603829
+   "usd": 5673230
   },
   {
    "sym": "ICPUSDT",
-   "usd": 5537417
+   "usd": 5570403
   },
   {
    "sym": "UPUSDT",
-   "usd": 5081569
+   "usd": 5096790
   },
   {
    "sym": "GALAUSDT",
-   "usd": 5023588
+   "usd": 5086808
   },
   {
    "sym": "TIAUSDT",
-   "usd": 4925130
-  },
-  {
-   "sym": "CCUSDT",
-   "usd": 4869743
+   "usd": 4969798
   },
   {
    "sym": "ENSOUSDT",
-   "usd": 4836259
+   "usd": 4861561
+  },
+  {
+   "sym": "CCUSDT",
+   "usd": 4852641
   },
   {
    "sym": "GRAMUSDT",
-   "usd": 4778800
+   "usd": 4789979
   },
   {
    "sym": "APTUSDT",
-   "usd": 4725943
+   "usd": 4788316
   },
   {
    "sym": "ATOMUSDT",
-   "usd": 4424778
+   "usd": 4485224
   },
   {
    "sym": "ASTERUSDT",
-   "usd": 4191315
+   "usd": 4195657
   },
   {
    "sym": "FETUSDT",
-   "usd": 3989870
+   "usd": 4042673
   },
   {
    "sym": "STRNUSDT",
-   "usd": 3975242
+   "usd": 3928766
   },
   {
    "sym": "ALLOUSDT",
-   "usd": 3763500
+   "usd": 3776413
   },
   {
    "sym": "BASEDUSDT",
-   "usd": 3722206
+   "usd": 3751048
   },
   {
    "sym": "FARTCOINUSDT",
-   "usd": 3668368
+   "usd": 3725553
   },
   {
    "sym": "CRVUSDT",
-   "usd": 3629343
+   "usd": 3670058
   },
   {
    "sym": "CHZUSDT",
-   "usd": 3526423
+   "usd": 3538110
   },
   {
    "sym": "DOSUSDT",
-   "usd": 3401718
+   "usd": 3406389
   },
   {
    "sym": "DGAIUSDT",
-   "usd": 3367912
-  },
-  {
-   "sym": "DOODUSDT",
-   "usd": 3303850
+   "usd": 3363961
   },
   {
    "sym": "ETHFIUSDT",
-   "usd": 3296104
+   "usd": 3354405
+  },
+  {
+   "sym": "DOODUSDT",
+   "usd": 3345840
   },
   {
    "sym": "ZAMAUSDT",
-   "usd": 3239636
+   "usd": 3263914
   },
   {
    "sym": "DATAUSDT",
-   "usd": 3200495
+   "usd": 3208822
   },
   {
    "sym": "NIGHTUSDT",
-   "usd": 3172331
+   "usd": 3175681
   },
   {
    "sym": "WIFUSDT",
-   "usd": 3113080
+   "usd": 3139501
   },
   {
    "sym": "TRUSTUSDT",
-   "usd": 2995094
+   "usd": 2953264
   },
   {
    "sym": "AXISUSDT",
-   "usd": 2876429
-  },
-  {
-   "sym": "FOGOUSDT",
-   "usd": 2838822
+   "usd": 2874209
   },
   {
    "sym": "JTOUSDT",
-   "usd": 2814412
+   "usd": 2853680
+  },
+  {
+   "sym": "FOGOUSDT",
+   "usd": 2843705
   },
   {
    "sym": "ZROUSDT",
-   "usd": 2756450
+   "usd": 2784021
   },
   {
    "sym": "AEROUSDT",
-   "usd": 2707829
+   "usd": 2712772
   },
   {
    "sym": "CHIPUSDT",
-   "usd": 2628169
+   "usd": 2643066
   },
   {
    "sym": "LDOUSDT",
-   "usd": 2550292
+   "usd": 2580801
   },
   {
    "sym": "HUMAUSDT",
-   "usd": 2497801
-  },
-  {
-   "sym": "POLUSDT",
-   "usd": 2445981
+   "usd": 2503671
   },
   {
    "sym": "STXUSDT",
-   "usd": 2430065
+   "usd": 2461580
+  },
+  {
+   "sym": "POLUSDT",
+   "usd": 2455478
   },
   {
    "sym": "TRBUSDT",
-   "usd": 2343098
+   "usd": 2371063
   },
   {
    "sym": "JUPUSDT",
-   "usd": 2339635
+   "usd": 2361149
   },
   {
    "sym": "EIGENUSDT",
-   "usd": 2314218
+   "usd": 2338281
   },
   {
    "sym": "BERAUSDT",
-   "usd": 2258118
+   "usd": 2264784
   },
   {
    "sym": "SANDUSDT",
-   "usd": 2232070
-  },
-  {
-   "sym": "XDPUSDT",
-   "usd": 2158585
-  },
-  {
-   "sym": "LAUSDT",
-   "usd": 2144999
-  },
-  {
-   "sym": "ZKUSDT",
-   "usd": 2143701
-  },
-  {
-   "sym": "PENDLEUSDT",
-   "usd": 2134109
+   "usd": 2231810
   },
   {
    "sym": "BOMEUSDT",
-   "usd": 2121187
+   "usd": 2196305
+  },
+  {
+   "sym": "ZKUSDT",
+   "usd": 2174799
+  },
+  {
+   "sym": "XDPUSDT",
+   "usd": 2161540
+  },
+  {
+   "sym": "PENDLEUSDT",
+   "usd": 2156326
+  },
+  {
+   "sym": "LAUSDT",
+   "usd": 2154588
   },
   {
    "sym": "IMXUSDT",
-   "usd": 2098169
-  },
-  {
-   "sym": "PIUSDT",
-   "usd": 2086866
-  },
-  {
-   "sym": "BARDUSDT",
-   "usd": 2058203
-  },
-  {
-   "sym": "BSBUSDT",
-   "usd": 2057620
+   "usd": 2113606
   },
   {
    "sym": "KAITOUSDT",
-   "usd": 2048547
+   "usd": 2073266
   },
   {
-   "sym": "CTUSDT",
-   "usd": 2038386
+   "sym": "BSBUSDT",
+   "usd": 2069294
   },
   {
-   "sym": "LABUSDT",
-   "usd": 2007996
+   "sym": "PIUSDT",
+   "usd": 2069193
+  },
+  {
+   "sym": "BARDUSDT",
+   "usd": 2065787
   },
   {
    "sym": "EGLDUSDT",
-   "usd": 1997567
+   "usd": 2065112
+  },
+  {
+   "sym": "CTUSDT",
+   "usd": 2062257
+  },
+  {
+   "sym": "LABUSDT",
+   "usd": 2019017
   },
   {
    "sym": "MORPHOUSDT",
-   "usd": 1991884
+   "usd": 1997349
   },
   {
    "sym": "WETUSDT",
-   "usd": 1945841
+   "usd": 1953439
   },
   {
    "sym": "PROSUSDT",
-   "usd": 1913831
+   "usd": 1915123
   },
   {
    "sym": "CROUSDT",
-   "usd": 1864396
+   "usd": 1877381
   },
   {
    "sym": "RAYUSDT",
-   "usd": 1846896
+   "usd": 1857086
   },
   {
    "sym": "CFXUSDT",
-   "usd": 1831811
+   "usd": 1844997
   },
   {
    "sym": "NOTUSDT",
-   "usd": 1800780
+   "usd": 1806930
   },
   {
    "sym": "ORDIUSDT",
-   "usd": 1785129
+   "usd": 1798623
   },
   {
    "sym": "VIRTUALUSDT",
-   "usd": 1757371
+   "usd": 1769728
   },
   {
    "sym": "SEIUSDT",
-   "usd": 1663396
+   "usd": 1681519
   },
   {
    "sym": "ARUSDT",
-   "usd": 1598906
+   "usd": 1607429
   },
   {
    "sym": "AEONUSDT",
-   "usd": 1562430
+   "usd": 1573644
   },
   {
    "sym": "BATUSDT",
-   "usd": 1509667
+   "usd": 1522810
   },
   {
    "sym": "HUSDT",
-   "usd": 1507714
+   "usd": 1507603
   },
   {
    "sym": "BIGTIMEUSDT",
-   "usd": 1500785
+   "usd": 1507060
   },
   {
    "sym": "MAGICUSDT",
-   "usd": 1488108
+   "usd": 1495217
   },
   {
    "sym": "APRUSDT",
-   "usd": 1477771
-  },
-  {
-   "sym": "WUSDT",
-   "usd": 1455418
+   "usd": 1488352
   },
   {
    "sym": "BONKUSDT",
-   "usd": 1431338
+   "usd": 1461317
+  },
+  {
+   "sym": "WUSDT",
+   "usd": 1454059
   },
   {
    "sym": "ENSUSDT",
-   "usd": 1390906
+   "usd": 1400593
   },
   {
    "sym": "ZENUSDT",
-   "usd": 1334516
+   "usd": 1353504
   },
   {
    "sym": "AIUSDT",
-   "usd": 1328296
+   "usd": 1332119
   },
   {
    "sym": "BLURUSDT",
-   "usd": 1318681
+   "usd": 1324636
   },
   {
    "sym": "RAVEUSDT",
-   "usd": 1293885
+   "usd": 1298945
   },
   {
    "sym": "APEUSDT",
-   "usd": 1276076
+   "usd": 1283165
   },
   {
    "sym": "RENDERUSDT",
-   "usd": 1262775
+   "usd": 1269260
   },
   {
    "sym": "BILLUSDT",
-   "usd": 1256331
+   "usd": 1259331
   },
   {
    "sym": "LIGHTUSDT",
-   "usd": 1254512
+   "usd": 1252924
   },
   {
    "sym": "SPKUSDT",
-   "usd": 1242204
+   "usd": 1245560
   },
   {
    "sym": "GRVTUSDT",
-   "usd": 1236780
-  },
-  {
-   "sym": "ZETAUSDT",
-   "usd": 1181179
+   "usd": 1235030
   },
   {
    "sym": "PYTHUSDT",
-   "usd": 1177675
+   "usd": 1195304
+  },
+  {
+   "sym": "ZETAUSDT",
+   "usd": 1183252
   },
   {
    "sym": "DNAUSDT",
-   "usd": 1120604
+   "usd": 1130051
   },
   {
    "sym": "NESUSDT",
-   "usd": 1107039
+   "usd": 1107012
   },
   {
    "sym": "SKYUSDT",
-   "usd": 1087864
+   "usd": 1102999
   },
   {
    "sym": "ONEUSDT",
-   "usd": 1083963
-  },
-  {
-   "sym": "SENTUSDT",
-   "usd": 1037718
+   "usd": 1090301
   },
   {
    "sym": "CNPYUSDT",
-   "usd": 1037165
+   "usd": 1052601
+  },
+  {
+   "sym": "SENTUSDT",
+   "usd": 1042606
   },
   {
    "sym": "BLENDUSDT",
-   "usd": 1036395
-  },
-  {
-   "sym": "PEOPLEUSDT",
-   "usd": 1034123
+   "usd": 1036192
   },
   {
    "sym": "ZORAUSDT",
-   "usd": 1019306
+   "usd": 1028962
+  },
+  {
+   "sym": "PEOPLEUSDT",
+   "usd": 1021705
   },
   {
    "sym": "BICOUSDT",
-   "usd": 1014223
-  },
-  {
-   "sym": "AIXBTUSDT",
-   "usd": 1001756
+   "usd": 1020591
   },
   {
    "sym": "REUSDT",
-   "usd": 1000229
+   "usd": 1007395
+  },
+  {
+   "sym": "AIXBTUSDT",
+   "usd": 1003511
   },
   {
    "sym": "SOONUSDT",
-   "usd": 991104
+   "usd": 995997
   },
   {
    "sym": "MERLUSDT",
-   "usd": 976546
+   "usd": 982485
   },
   {
    "sym": "BABYUSDT",
-   "usd": 972955
+   "usd": 975750
   },
   {
    "sym": "ARXUSDT",
-   "usd": 970018
-  },
-  {
-   "sym": "IRYSUSDT",
-   "usd": 954933
+   "usd": 964524
   },
   {
    "sym": "DYDXUSDT",
-   "usd": 942345
+   "usd": 955890
+  },
+  {
+   "sym": "IRYSUSDT",
+   "usd": 953269
   },
   {
    "sym": "BIOUSDT",
-   "usd": 938694
+   "usd": 946939
   },
   {
    "sym": "LPTUSDT",
-   "usd": 909001
-  },
-  {
-   "sym": "AEVOUSDT",
-   "usd": 880343
-  },
-  {
-   "sym": "AXSUSDT",
-   "usd": 880181
-  },
-  {
-   "sym": "COREUSDT",
-   "usd": 877303
-  },
-  {
-   "sym": "GMTUSDT",
-   "usd": 875950
+   "usd": 913326
   },
   {
    "sym": "CELOUSDT",
-   "usd": 875185
+   "usd": 889415
+  },
+  {
+   "sym": "AXSUSDT",
+   "usd": 886383
+  },
+  {
+   "sym": "AEVOUSDT",
+   "usd": 883175
+  },
+  {
+   "sym": "COREUSDT",
+   "usd": 882281
+  },
+  {
+   "sym": "GMTUSDT",
+   "usd": 877357
   },
   {
    "sym": "API3USDT",
-   "usd": 873337
+   "usd": 875897
   },
   {
    "sym": "SLXUSDT",
-   "usd": 859383
+   "usd": 863208
   },
   {
    "sym": "SYRUPUSDT",
-   "usd": 855933
+   "usd": 855201
   },
   {
    "sym": "MUBARAKUSDT",
-   "usd": 832189
+   "usd": 837424
   },
   {
    "sym": "AGLDUSDT",
-   "usd": 831505
-  },
-  {
-   "sym": "MOODENGUSDT",
-   "usd": 825871
+   "usd": 836446
   },
   {
    "sym": "ROBOUSDT",
-   "usd": 824632
+   "usd": 825894
   },
   {
-   "sym": "LUNAUSDT",
-   "usd": 815433
+   "sym": "MOODENGUSDT",
+   "usd": 825823
   },
   {
    "sym": "OFCUSDT",
-   "usd": 811921
+   "usd": 810705
+  },
+  {
+   "sym": "LUNAUSDT",
+   "usd": 809174
   },
   {
    "sym": "COMPUSDT",
-   "usd": 795421
-  },
-  {
-   "sym": "AVNTUSDT",
-   "usd": 793834
-  },
-  {
-   "sym": "GRTUSDT",
-   "usd": 793821
-  },
-  {
-   "sym": "AUCTIONUSDT",
-   "usd": 787289
-  },
-  {
-   "sym": "NMRUSDT",
-   "usd": 786037
+   "usd": 805681
   },
   {
    "sym": "ZILUSDT",
-   "usd": 784112
+   "usd": 799275
+  },
+  {
+   "sym": "AVNTUSDT",
+   "usd": 798274
+  },
+  {
+   "sym": "GRTUSDT",
+   "usd": 798174
+  },
+  {
+   "sym": "AUCTIONUSDT",
+   "usd": 791724
+  },
+  {
+   "sym": "NMRUSDT",
+   "usd": 787452
   },
   {
    "sym": "SNXUSDT",
-   "usd": 775527
+   "usd": 784774
   },
   {
    "sym": "0GUSDT",
-   "usd": 739057
+   "usd": 737678
   },
   {
    "sym": "KMNOUSDT",
-   "usd": 724743
+   "usd": 729042
   },
   {
    "sym": "ZBTUSDT",
-   "usd": 705223
-  },
-  {
-   "sym": "CPUSDT",
-   "usd": 703944
+   "usd": 709791
   },
   {
    "sym": "SUSDT",
-   "usd": 699541
+   "usd": 703966
   },
   {
    "sym": "MASKUSDT",
-   "usd": 694285
+   "usd": 697816
+  },
+  {
+   "sym": "CPUSDT",
+   "usd": 687229
   },
   {
    "sym": "PARTIUSDT",
-   "usd": 682264
+   "usd": 683454
   },
   {
    "sym": "MINAUSDT",
-   "usd": 670996
-  },
-  {
-   "sym": "OPNUSDT",
-   "usd": 659009
+   "usd": 675450
   },
   {
    "sym": "BREVUSDT",
-   "usd": 653255
+   "usd": 661276
+  },
+  {
+   "sym": "OPNUSDT",
+   "usd": 654562
   },
   {
    "sym": "COAIUSDT",
-   "usd": 614930
+   "usd": 614835
   },
   {
    "sym": "IOTAUSDT",
-   "usd": 592657
+   "usd": 595953
   },
   {
    "sym": "SPACEUSDT",
-   "usd": 578289
-  },
-  {
-   "sym": "ENJUSDT",
-   "usd": 571367
+   "usd": 584475
   },
   {
    "sym": "SAPIENUSDT",
-   "usd": 570499
+   "usd": 580400
+  },
+  {
+   "sym": "ENJUSDT",
+   "usd": 574112
   },
   {
    "sym": "QNTUSDT",
-   "usd": 561824
+   "usd": 563310
   },
   {
    "sym": "GPSUSDT",
-   "usd": 560906
+   "usd": 560017
   },
   {
    "sym": "OLUSDT",
-   "usd": 545987
+   "usd": 546190
   },
   {
    "sym": "CVXUSDT",
-   "usd": 541123
-  },
-  {
-   "sym": "RECALLUSDT",
-   "usd": 526886
+   "usd": 543542
   },
   {
    "sym": "PLUMEUSDT",
-   "usd": 526552
+   "usd": 529758
+  },
+  {
+   "sym": "RECALLUSDT",
+   "usd": 528368
   },
   {
    "sym": "YGGUSDT",
-   "usd": 509405
+   "usd": 511838
   },
   {
    "sym": "BANDUSDT",
-   "usd": 505932
+   "usd": 507538
   },
   {
    "sym": "GMXUSDT",
-   "usd": 485672
+   "usd": 488185
   },
   {
    "sym": "ETHWUSDT",
-   "usd": 483318
+   "usd": 480555
   },
   {
    "sym": "WOOUSDT",
-   "usd": 473751
-  },
-  {
-   "sym": "WCTUSDT",
-   "usd": 465770
+   "usd": 474948
   },
   {
    "sym": "YBUSDT",
-   "usd": 465390
+   "usd": 472132
   },
   {
-   "sym": "BBUSDT",
-   "usd": 456699
+   "sym": "WCTUSDT",
+   "usd": 467929
   },
   {
    "sym": "IOSTUSDT",
-   "usd": 454567
+   "usd": 459604
+  },
+  {
+   "sym": "BBUSDT",
+   "usd": 458005
   },
   {
    "sym": "MEWUSDT",
-   "usd": 449182
-  },
-  {
-   "sym": "SSVUSDT",
-   "usd": 445011
-  },
-  {
-   "sym": "2ZUSDT",
-   "usd": 443865
-  },
-  {
-   "sym": "RSRUSDT",
-   "usd": 442980
+   "usd": 452038
   },
   {
    "sym": "FLOWUSDT",
-   "usd": 442910
+   "usd": 445241
+  },
+  {
+   "sym": "RSRUSDT",
+   "usd": 444491
+  },
+  {
+   "sym": "SSVUSDT",
+   "usd": 443721
+  },
+  {
+   "sym": "2ZUSDT",
+   "usd": 443415
   },
   {
    "sym": "FLOKIUSDT",
-   "usd": 439041
+   "usd": 438036
   },
   {
    "sym": "MEGAUSDT",
-   "usd": 434470
+   "usd": 435256
   },
   {
    "sym": "SUSHIUSDT",
-   "usd": 431387
+   "usd": 435185
   },
   {
    "sym": "ACTUSDT",
-   "usd": 422268
+   "usd": 420737
   },
   {
    "sym": "METUSDT",
-   "usd": 407713
+   "usd": 412121
   },
   {
    "sym": "JCTUSDT",
-   "usd": 391225
+   "usd": 384786
   },
   {
    "sym": "QTUMUSDT",
-   "usd": 377354
+   "usd": 380498
   },
   {
    "sym": "ZRXUSDT",
-   "usd": 367374
+   "usd": 368551
   },
   {
    "sym": "ONTUSDT",
-   "usd": 362260
-  },
-  {
-   "sym": "FLOCKUSDT",
-   "usd": 359105
+   "usd": 364296
   },
   {
    "sym": "WALUSDT",
-   "usd": 358090
+   "usd": 363022
   },
   {
-   "sym": "KSMUSDT",
-   "usd": 357494
+   "sym": "FLOCKUSDT",
+   "usd": 360198
   },
   {
    "sym": "SAHARAUSDT",
-   "usd": 355284
+   "usd": 359664
+  },
+  {
+   "sym": "KSMUSDT",
+   "usd": 359294
   },
   {
    "sym": "1INCHUSDT",
-   "usd": 348674
+   "usd": 350999
   },
   {
    "sym": "LINEAUSDT",
-   "usd": 346137
-  },
-  {
-   "sym": "STABLEUSDT",
-   "usd": 339705
+   "usd": 347864
   },
   {
    "sym": "SATSUSDT",
-   "usd": 338904
+   "usd": 342407
+  },
+  {
+   "sym": "STABLEUSDT",
+   "usd": 341369
   },
   {
    "sym": "THETAUSDT",
-   "usd": 332465
+   "usd": 334011
   },
   {
    "sym": "PROVEUSDT",
-   "usd": 318708
+   "usd": 322893
   },
   {
    "sym": "METISUSDT",
-   "usd": 314251
+   "usd": 315791
   },
   {
    "sym": "KITEUSDT",
-   "usd": 313218
-  },
-  {
-   "sym": "SHELLUSDT",
-   "usd": 282351
+   "usd": 314731
   },
   {
    "sym": "GASUSDT",
-   "usd": 281867
+   "usd": 284532
   },
   {
-   "sym": "ORDERUSDT",
-   "usd": 277059
+   "sym": "SHELLUSDT",
+   "usd": 282863
   },
   {
    "sym": "TURBOUSDT",
-   "usd": 276491
+   "usd": 279618
+  },
+  {
+   "sym": "ORDERUSDT",
+   "usd": 277338
   },
   {
    "sym": "TRIAUSDT",
-   "usd": 269618
+   "usd": 270966
   },
   {
    "sym": "XTZUSDT",
-   "usd": 259732
+   "usd": 260348
   },
   {
    "sym": "MANAUSDT",
-   "usd": 257196
-  },
-  {
-   "sym": "HMSTRUSDT",
-   "usd": 243131
+   "usd": 259515
   },
   {
    "sym": "YFIUSDT",
-   "usd": 241984
+   "usd": 244312
+  },
+  {
+   "sym": "HMSTRUSDT",
+   "usd": 242504
   },
   {
    "sym": "NEIROUSDT",
-   "usd": 239015
-  },
-  {
-   "sym": "RLSUSDT",
-   "usd": 237633
+   "usd": 241651
   },
   {
    "sym": "ATHUSDT",
-   "usd": 232490
+   "usd": 232989
   },
   {
    "sym": "FUSDT",
-   "usd": 230835
+   "usd": 231746
+  },
+  {
+   "sym": "RLSUSDT",
+   "usd": 226818
   },
   {
    "sym": "ANIMEUSDT",
-   "usd": 220337
+   "usd": 221001
   },
   {
    "sym": "MOVEUSDT",
-   "usd": 219957
+   "usd": 220204
   },
   {
    "sym": "MEUSDT",
-   "usd": 209229
+   "usd": 211035
   },
   {
    "sym": "AUSDT",
-   "usd": 208240
+   "usd": 210195
   },
   {
    "sym": "NEOUSDT",
-   "usd": 202902
-  },
-  {
-   "sym": "GLMUSDT",
-   "usd": 182083
+   "usd": 203609
   },
   {
    "sym": "KGENUSDT",
-   "usd": 181412
+   "usd": 184942
+  },
+  {
+   "sym": "GLMUSDT",
+   "usd": 182891
   },
   {
    "sym": "VANAUSDT",
-   "usd": 180131
+   "usd": 180866
   },
   {
    "sym": "ARKMUSDT",
-   "usd": 175200
+   "usd": 174508
   },
   {
    "sym": "UMAUSDT",
-   "usd": 172133
+   "usd": 173119
   },
   {
    "sym": "KIIUSDT",
-   "usd": 96070
+   "usd": 96090
   },
   {
    "sym": "ACHUSDT",
-   "usd": 94286
+   "usd": 94000
   },
   {
    "sym": "LQTYUSDT",
-   "usd": 73823
+   "usd": 73502
   },
   {
    "sym": "SIGNUSDT",
-   "usd": 57857
+   "usd": 57982
   },
   {
    "sym": "USDCUSDT",
-   "usd": 36479
+   "usd": 36589
   },
   {
    "sym": "ACNUSDT",
-   "usd": 31375
+   "usd": 31373
   },
   {
    "sym": "TEST002USDT",
@@ -101290,7 +101087,7 @@
   "seen": {},
   "log": [],
   "lastRun": {
-   "at": "2026-12-23T02:52:25.451Z",
+   "at": "2026-12-23T03:01:29.312Z",
    "status": "refused plaintext notes.json in GitHub Actions; use NOTES_JSON secret or encrypted notes.json",
    "source": "notes.json",
    "conditions": 0,
@@ -101342,7 +101139,7 @@
   "note": "time-of-day is a variable: if one session chops while the others trend, drop the session for a review period instead of changing the model"
  },
  "calibration": {
-  "n": 624,
+  "n": 628,
   "minN": 60,
   "duplicatesRemoved": 0,
   "invalidRows": 0,
@@ -101373,21 +101170,21 @@
     "bin": "70-79",
     "lo": 70,
     "hi": 80,
-    "n": 231,
+    "n": 234,
     "predicted": 73,
-    "hit": 37,
-    "gap": -36,
-    "avgR": -0.2
+    "hit": 38,
+    "gap": -35,
+    "avgR": -0.19
    },
    {
     "bin": "80-89",
     "lo": 80,
     "hi": 90,
-    "n": 152,
+    "n": 153,
     "predicted": 84,
-    "hit": 34,
-    "gap": -50,
-    "avgR": -0.31
+    "hit": 35,
+    "gap": -49,
+    "avgR": -0.3
    },
    {
     "bin": "90+",
@@ -101409,10 +101206,10 @@
    "hitRate": 34,
    "verdict": "AI confidence carries no information"
   },
-  "brier": 0.406,
-  "brierBase": 0.236,
-  "skill": -0.72,
-  "baseRate": 38,
+  "brier": 0.404,
+  "brierBase": 0.237,
+  "skill": -0.7,
+  "baseRate": 39,
   "overConfident": [
    "60-69",
    "70-79",
@@ -101498,14 +101295,14 @@
     "status": "COLLECTING (2/30)"
    },
    "LENS|1H": {
-    "n": 367,
-    "rollAvg": -0.458,
-    "rollPF": 0.37,
-    "threshold": -0.664,
+    "n": 371,
+    "rollAvg": -0.343,
+    "rollPF": 0.47,
+    "threshold": -0.667,
     "base": {
-     "mean": -0.157,
-     "sd": 1.389,
-     "src": "own history n=337"
+     "mean": -0.162,
+     "sd": 1.383,
+     "src": "own history n=341"
     },
     "status": "PAUSED since 2026-12-01"
    },
@@ -101700,7 +101497,7 @@
  },
  "dataQuality": {
   "status": "DEGRADED",
-  "assessedAt": "2026-12-23T02:52:25.478Z",
+  "assessedAt": "2026-12-23T03:01:29.337Z",
   "shadowClosed": {
    "retained": 600,
    "retentionLimit": 600,
